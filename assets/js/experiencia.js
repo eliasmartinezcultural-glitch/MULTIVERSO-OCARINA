@@ -75,6 +75,19 @@ document.querySelectorAll("[data-door-shortcut]").forEach(button=>button.addEven
  filterDoors();
  document.getElementById("projectGrid")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 })); 
+const surpriseButton=document.getElementById("surpriseDoor");
+surpriseButton?.addEventListener("click",()=>{
+ const visibleCards=doorCards.filter(card=>!card.hidden);
+ const pool=visibleCards.length?visibleCards:doorCards;
+ if(!pool.length)return;
+ const chosen=pool[Math.floor(Math.random()*pool.length)];
+ doorCards.forEach(card=>card.classList.remove("is-surprise-highlight"));
+ chosen.classList.add("is-surprise-highlight");
+ const name=chosen.querySelector(".project-content b")?.textContent?.trim()||"un mundo";
+ if(doorSearchStatus)doorSearchStatus.textContent="La sorpresa de hoy: "+name+". ¡Abrí esta puerta y descubrí qué hay!";
+ chosen.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+ chosen.focus({preventScroll:true});
+});
 doorSearch?.addEventListener("keydown",event=>{if(event.key==="Escape"&&doorSearch.value){doorSearch.value="";filterDoors();}});
 filterDoors();
 async function copyText(value){
