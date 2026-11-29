@@ -1,5 +1,6 @@
 (()=>{"use strict";
 const selector=document.getElementById("modo-selector");
+document.documentElement.dataset.ocarinaExperienceSystem="4.00";
 const choices=[...document.querySelectorAll("[data-mode-choice]")];
 const panels=[...document.querySelectorAll("[data-mode-panel]")];
 if(!selector||!choices.length||!panels.length)return;
