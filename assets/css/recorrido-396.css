@@ -1,0 +1,30 @@
+/* MULTIVERSO OCARINA 3.96 · CONSOLA DE RECORRIDO PERSONAL */
+.journey-console{position:relative;max-width:1180px;margin:clamp(28px,4vw,48px) auto 0;padding:clamp(20px,3vw,32px);overflow:hidden;border:1px solid #73e5dc45;border-radius:5px 24px 5px 24px;background:radial-gradient(ellipse at 92% 0%,#3ba9a044,transparent 42%),linear-gradient(135deg,#102a32,#091b22 78%);box-shadow:0 22px 60px #0004,inset 0 1px #d9fff01c}
+.journey-console:before{content:"";position:absolute;inset:9px;border:1px solid #a5e8df12;border-radius:2px 17px 2px 17px;pointer-events:none}
+.journey-console-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.journey-kicker{color:#e7c98c;font-size:.65rem;font-weight:900;letter-spacing:.19em}
+.journey-console h3{margin:9px 0 7px;color:#f0fffb;font:500 clamp(1.55rem,3.2vw,2.5rem)/1.08 Georgia,serif;letter-spacing:-.035em}
+.journey-console-head p{max-width:58ch;margin:0;color:#a9c5c1;font-size:.9rem;line-height:1.6}
+.journey-progress{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:112px;min-height:112px;padding:15px;border:1px solid #73e5dc66;border-radius:50%;background:radial-gradient(circle,#1a4a4b,#10262f 72%);box-shadow:0 0 28px #73e5dc1b,inset 0 0 18px #73e5dc16}
+.journey-progress strong{color:#9af2e3;font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.journey-progress span{max-width:75px;margin-top:5px;color:#b5d4ce;font-size:.61rem;text-align:center;line-height:1.25}
+.journey-content{position:relative;margin-top:22px}
+.journey-empty{margin:0;padding:18px 20px;border:1px dashed #75cfc05c;border-radius:4px 14px 4px 14px;color:#a9c5c1;background:#071a2080;font-size:.9rem;line-height:1.55}
+.journey-recent-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.journey-recent-link{display:flex;align-items:center;gap:11px;min-width:0;min-height:72px;padding:12px;border:1px solid #75cfc044;border-radius:4px 13px 4px 13px;background:linear-gradient(145deg,#173941,#10262e);color:#effffb;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.journey-recent-link:hover{transform:translateY(-3px);border-color:#73e5dc;box-shadow:0 10px 25px #0004,0 0 18px #73e5dc16}
+.journey-recent-number{color:#e7c98c;font-size:.7rem;font-weight:900;letter-spacing:.08em}
+.journey-recent-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.journey-recent-copy strong{overflow:hidden;color:#effffb;font-size:.82rem;text-overflow:ellipsis;white-space:nowrap}
+.journey-recent-copy small{overflow:hidden;color:#9ebbb6;font-size:.7rem;text-overflow:ellipsis;white-space:nowrap}
+.journey-recent-arrow{color:#8ce9dc;font-size:1rem}
+.journey-actions{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.journey-actions a{color:#9af2e3;font-size:.82rem;font-weight:850;text-decoration:none}
+.journey-actions a:hover{text-decoration:underline;text-underline-offset:4px}
+.journey-actions button{min-height:40px;padding:8px 13px;border:1px solid #c8a97866;border-radius:4px 11px 4px 11px;background:#2a3030;color:#e8d6b1;font-size:.75rem;font-weight:800}
+.journey-actions button:hover{border-color:#e7c98c;background:#403c32}
+.journey-actions button[hidden]{display:none}
+@media(max-width:760px){.journey-recent-list{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-progress{min-width:90px;min-height:90px}.journey-progress strong{font-size:1.45rem}}
+@media(max-width:480px){.journey-console{margin-top:22px;padding:18px 14px}.journey-console-head{align-items:flex-start;gap:12px}.journey-progress{min-width:72px;min-height:72px;padding:8px}.journey-progress strong{font-size:1.2rem}.journey-progress span{font-size:.54rem}.journey-recent-list{grid-template-columns:1fr}.journey-recent-link{min-height:64px}}
+@media(prefers-reduced-motion:reduce){.journey-recent-link{transition:none}}
+@media(forced-colors:active){.journey-console,.journey-recent-link,.journey-empty{border:1px solid CanvasText}}
