@@ -25,6 +25,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validar sintaxis del agente
+        run: python3 -m py_compile scripts/agente_gemini.py
       - name: Ejecutar auditor Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
