@@ -1,0 +1,118 @@
+name: Vigilancia autonoma del Multiverso
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vigilancia-multiverso
+  cancel-in-progress: true
+
+jobs:
+  auditoria:
+    name: Revision semanal de salud
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Comprobar sintaxis JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in assets/js/*.js; do
+            echo "Revisando $file"
+            node --check "$file"
+          done
+
+      - name: Verificar los nueve mundos
+        run: |
+          node -e 'global.window = {}; require("./assets/js/proyectos.js"); const expected = ["LIBRITO","OCARINA TV","OCARINA WILD","¿SABÍAS QUE?","CHAÑAR HUB","CÓDIGO CERO","YOUTUBE","RADIO ONLINE","OCARINA SOCIAL"]; const actual = window.OCARINA_PROJECTS.map(item => item.name); if (JSON.stringify(actual) !== JSON.stringify(expected)) { console.error("Catálogo inválido:", actual); process.exit(1); } console.log("OK: nueve mundos preservados.");'
+
+      - name: Auditar HTML, CSS, recursos y accesibilidad
+        id: audit
+        continue-on-error: true
+        run: python3 scripts/auditoria_estatica.py
+
+      - name: Registrar incidencia si hay fallos
+        if: steps.audit.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "Vigilancia: se detectaron problemas en Multiverso Ocarina";
+            const marker = "<!-- vigilancia-multiverso -->";
+            const body = [
+              marker,
+              "La auditoría automática semanal detectó uno o más problemas.",
+              "",
+              "No se modificó ningún archivo ni se publicó ningún cambio.",
+              "Revisá el registro de esta ejecución para conocer el detalle:",
+              process.env.RUN_URL,
+              "",
+              "Corregir y volver a ejecutar la auditoría antes de publicar."
+            ].join("\n");
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100
+            });
+            const existing = issues.find(issue => !issue.pull_request && issue.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: []
+              });
+            }
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+      - name: Cerrar incidencia si la auditoría vuelve a pasar
+        if: steps.audit.outcome == 'success'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const marker = "<!-- vigilancia-multiverso -->";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100
+            });
+            for (const issue of issues) {
+              if (!issue.pull_request && issue.body?.includes(marker)) {
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  state: "closed",
+                  state_reason: "completed"
+                });
+              }
+            }
+
+      - name: Fallar la ejecución si la auditoría detectó problemas
+        if: steps.audit.outcome == 'failure'
+        run: |
+          echo "La auditoría encontró problemas. Revisá la incidencia automática."
+          exit 1
