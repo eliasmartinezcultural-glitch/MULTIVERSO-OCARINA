@@ -11,7 +11,7 @@ El agente realiza una revisión estática semanal del portal y publica un inform
 1. Abrí el repositorio: https://github.com/eliasmartinezcultural-glitch/MULTIVERSO-OCARINA
 2. Entrá en **Settings → Secrets and variables → Actions**.
 3. Elegí **New repository secret**.
-4. Nombre exacto: \`GEMINI_API_KEY\`.
+4. Nombre exacto: `GEMINI_API_KEY`.
 5. Pegá la clave creada en Google AI Studio y guardá.
 6. No coloques la clave en archivos, commits, Issues ni mensajes públicos.
 
@@ -21,7 +21,7 @@ Google AI Studio: https://aistudio.google.com/app/apikey
 
 1. Ir a **Actions**.
 2. Seleccionar **Agente Gemini supervisado**.
-3. Pulsar **Run workflow** y confirmar la rama \`main\`.
+3. Pulsar **Run workflow** y confirmar la rama `main`.
 4. Al finalizar, revisar la incidencia **Informe Gemini: oportunidades de mejora de Multiverso Ocarina**.
 5. El informe también queda como artefacto descargable durante 30 días.
 
@@ -29,7 +29,7 @@ Programación semanal: miércoles 13:00 UTC (10:00 de Argentina). GitHub puede r
 
 ## Modelo y costos
 
-Modelo predeterminado: \`gemini-3.8-flash\`, configurable en \`GEMINI_MODEL\`. El uso depende de los límites y condiciones vigentes del nivel gratuito de Google AI Studio. No se garantiza gratuidad ilimitada ni disponibilidad permanente.
+Modelo predeterminado: `gemini-3.8-flash`, configurable en `GEMINI_MODEL`. El uso depende de los límites y condiciones vigentes del nivel gratuito de Google AI Studio. No se garantiza gratuidad ilimitada ni disponibilidad permanente.
 
 ## Límites y protección
 
@@ -42,4 +42,4 @@ Modelo predeterminado: \`gemini-3.8-flash\`, configurable en \`GEMINI_MODEL\`. E
 
 ## Próxima etapa
 
-Tras validar varios informes, se puede habilitar una segunda fase: generar propuestas de código en una rama separada, ejecutar auditorías y abrir un **pull request en borrador**. La rama \`main\` y GitHub Pages seguirán protegidos por aprobación humana.
+Tras validar varios informes, se puede habilitar una segunda fase: generar propuestas de código en una rama separada, ejecutar auditorías y abrir un **pull request en borrador**. La rama `main` y GitHub Pages seguirán protegidos por aprobación humana.
