@@ -52,3 +52,6 @@
 @media(max-width:820px){.mode-grid{grid-template-columns:1fr}.mode-card{min-height:260px}.mode-symbol{width:62px;height:62px;font-size:2rem}.library-banner{grid-template-columns:1fr}.library-illustration{min-height:150px}.library-book{height:120px}.library-book:nth-child(2){height:150px}.library-book:nth-child(3){height:135px}}
 @media(max-width:560px){.mode-selector{padding:20px 14px}.mode-card{min-height:245px;padding:20px}.mode-panel-head{align-items:flex-start;flex-direction:column}.mode-switch{align-self:flex-start}.family-links{grid-template-columns:1fr}.family-link{min-height:88px}.library-access{align-items:stretch;flex-direction:column}.library-access a{width:100%}}
 @media(prefers-reduced-motion:reduce){.mode-card,.family-link{transition:none}}
+
+.planetarium-heading h2{margin:12px 0 9px;color:#f1fcff;font:500 clamp(1.9rem,4.8vw,3.5rem)/1.04 Georgia,serif;letter-spacing:-.045em}
+.planetarium-heading h2 em{color:#e7c98c;font-weight:400}
