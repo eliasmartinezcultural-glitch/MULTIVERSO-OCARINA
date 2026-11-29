@@ -110,3 +110,31 @@ body[data-experience="librarian"] .mode-panel{border-color:#9f774c;background:li
 @media(max-width:850px){.mode-card{min-height:400px}.world-door-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mode-card{min-height:380px}.mode-art{height:160px}.world-door-grid{grid-template-columns:1fr}.world-door{min-height:76px}.all-worlds{padding:20px 14px}}
 @media(prefers-reduced-motion:reduce){.mode-card:before,.world-door{transition:none}}
+
+/* MULTIVERSO OCARINA 4.10 · ILUSTRACIÓN ORIGINAL Y PERSONALIDADES */
+.mode-selector{max-width:1380px;padding:clamp(22px,4.5vw,58px)}
+.mode-intro{max-width:1000px;margin-bottom:34px}
+.mode-intro h2{font-size:clamp(2.25rem,5vw,4.2rem)}
+.mode-intro p{max-width:850px;margin-inline:auto;font-size:clamp(1rem,1.45vw,1.2rem);line-height:1.8}
+.mode-grid{gap:22px}
+.mode-card{min-height:510px;padding:clamp(18px,2vw,27px);border-radius:24px;box-shadow:0 24px 64px #0004}
+.mode-art{height:230px;margin:0 0 22px;border-radius:18px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff25,0 12px 32px #0002}
+.mode-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mode-card:hover .mode-art img{transform:scale(1.055)}
+.mode-card.astronaut .mode-art{border:1px solid #8ddfff66;box-shadow:0 0 36px #5bbce72a}
+.mode-card.adventurer .mode-art{border:1px solid #f7e2ae;background:#e7d9a9}
+.mode-card.librarian .mode-art{border:1px solid #d7b27c;background:#38271f}
+.mode-card h3{min-height:2.2em;margin:0 0 8px}
+.mode-audience{display:block;min-height:2.8em;margin:0 0 10px;font-size:.76rem;line-height:1.4;font-weight:750;letter-spacing:.035em;opacity:.82}
+.mode-card.astronaut .mode-audience{color:#bceaff}
+.mode-card.adventurer .mode-audience{color:#fff0c9}
+.mode-card.librarian .mode-audience{color:#ead0a5}
+.mode-card p{max-width:38ch;line-height:1.65}
+.mode-cta{margin-top:auto;padding-top:18px}
+.mode-card.astronaut{--mode-bg:radial-gradient(ellipse at 75% 18%,#445ca8 0 16%,transparent 17%),linear-gradient(145deg,#07152e,#171b48 60%,#081723)}
+.mode-card.adventurer{--mode-bg:linear-gradient(160deg,#b9dfc6,#f5dfad 55%,#78a77b)}
+.mode-card.librarian{--mode-bg:repeating-linear-gradient(90deg,transparent 0 24px,#e2c18b0c 25px 28px),linear-gradient(145deg,#60422f,#2b211d 68%,#151e21)}
+.mode-card.adventurer:after{background:linear-gradient(180deg,#162e1a00 0%,#253b2bd9 96%)}
+.mode-card.librarian:after{background:linear-gradient(180deg,#1b110800 0%,#17100fe8 96%)}
+@media(max-width:900px){.mode-grid{grid-template-columns:1fr;max-width:680px;margin:auto}.mode-card{min-height:0}.mode-art{height:clamp(190px,42vw,300px)}.mode-card h3{min-height:0}.mode-audience{min-height:0}}
+@media(max-width:560px){.mode-selector{padding:22px 14px}.mode-card{padding:17px;border-radius:18px}.mode-art{height:190px}.mode-card h3{font-size:1.55rem}.mode-audience{font-size:.73rem}}
