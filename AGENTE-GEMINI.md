@@ -22,14 +22,14 @@ Google AI Studio: https://aistudio.google.com/app/apikey
 1. Ir a **Actions**.
 2. Seleccionar **Agente Gemini supervisado**.
 3. Pulsar **Run workflow** y confirmar la rama `main`.
-4. Al finalizar, revisar la incidencia **Informe Gemini: oportunidades de mejora de Multiverso Ocarina**.
+4. Al finalizar, revisar la incidencia **Informe Gemini: oportunidades de mejora de Multiverso Ocarina**. El repositorio es público: la incidencia y su informe también serán públicos.
 5. El informe también queda como artefacto descargable durante 30 días.
 
 Programación semanal: miércoles 13:00 UTC (10:00 de Argentina). GitHub puede retrasar ejecuciones programadas.
 
 ## Modelo y costos
 
-Modelo predeterminado: `gemini-3.8-flash`, configurable en `GEMINI_MODEL`. El uso depende de los límites y condiciones vigentes del nivel gratuito de Google AI Studio. No se garantiza gratuidad ilimitada ni disponibilidad permanente.
+Modelo predeterminado: `gemini-3.8-flash`, configurable en `GEMINI_MODEL`. La tabla oficial de precios muestra un nivel gratuito para Gemini 3.8 Flash, sujeto a límites y disponibilidad. No se garantiza gratuidad ilimitada ni disponibilidad permanente. En el nivel gratuito, Google indica que el contenido puede utilizarse para mejorar sus productos. Este agente envía únicamente archivos públicos seleccionados del portal; no debe ampliarse para enviar datos personales, claves ni material privado sin revisar antes las condiciones de privacidad.
 
 ## Límites y protección
 
