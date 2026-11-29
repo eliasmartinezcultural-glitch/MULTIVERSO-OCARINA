@@ -12,7 +12,7 @@ function stopAmbience(){
  soundNodes=[];
  if(audioContext){audioContext.close().catch(()=>{});audioContext=null;}
  activeSoundMode=null;
- document.querySelectorAll("[data-sound-toggle]").forEach(btn=>{btn.setAttribute("aria-pressed","false");btn.textContent="♫ Activar ambiente";});
+ document.querySelectorAll("[data-sound-toggle]").forEach(btn=>{btn.setAttribute("aria-pressed","false");btn.setAttribute("aria-label","Activar sonido ambiental opcional");btn.textContent="♫ Activar ambiente";});
 }
 function startAmbience(mode,button){
  const AudioCtx=window.AudioContext||window.webkitAudioContext;
@@ -27,7 +27,7 @@ function startAmbience(mode,button){
   const chirp=()=>{if(!audioContext||audioContext!==ctx)return;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=660+Math.random()*420;gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.025,ctx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.5);osc.connect(gain);gain.connect(master);osc.start();osc.stop(ctx.currentTime+.52);};
   soundTimer=setInterval(chirp,4200);
  }
- activeSoundMode=mode;button.setAttribute("aria-pressed","true");button.textContent="♫ Desactivar ambiente";
+ activeSoundMode=mode;button.setAttribute("aria-pressed","true");button.setAttribute("aria-label","Desactivar sonido ambiental");button.textContent="♫ Desactivar ambiente";
 }
 function installSoundControl(panel,mode){
  const head=panel.querySelector(".mode-panel-head");
@@ -50,6 +50,50 @@ function chooseAgain(){
  selector.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
  const first=choices[0];if(first)first.focus({preventScroll:true});
 }
+
+/* Microactividad infantil: consignas abiertas, sin puntajes ni presión. */
+const littleMissions=[
+"Mirá a tu alrededor: ¿cuántos colores distintos podés encontrar?",
+"Escuchá durante un ratito: ¿qué sonidos llegan hasta vos?",
+"Elegí una nube, una planta o una piedra. ¿Qué nombre divertido le pondrías?",
+"Compartí con alguien un recuerdo lindo de un lugar que conozcas.",
+"Buscá una forma curiosa en las hojas, las ramas o las sombras.",
+"Inventá una pregunta sobre algo que siempre te dio curiosidad."
+];
+let littleMissionIndex=0;
+const littleMissionText=document.getElementById("littleMissionText");
+const nextLittleMission=document.getElementById("nextLittleMission");
+if(nextLittleMission&&littleMissionText)nextLittleMission.addEventListener("click",()=>{
+ littleMissionIndex=(littleMissionIndex+1)%littleMissions.length;
+ littleMissionText.textContent=littleMissions[littleMissionIndex];
+});
+/* Catálogo de biblioteca: filtra solo las nueve puertas existentes. */
+const librarySearch=document.getElementById("librarySearch");
+const clearLibrarySearch=document.getElementById("clearLibrarySearch");
+const libraryDoors=[...document.querySelectorAll('[data-mode-panel="librarian"] .world-door[data-library-category]')];
+const libraryFilters=[...document.querySelectorAll("[data-library-filter]")];
+const libraryResults=document.getElementById("libraryResults");
+let activeLibraryFilter="all";
+function filterLibrary(){
+ const term=(librarySearch?.value||"").trim().toLocaleLowerCase("es");
+ let visible=0;
+ libraryDoors.forEach(door=>{
+  const haystack=(door.textContent||"").toLocaleLowerCase("es");
+  const categoryMatch=activeLibraryFilter==="all"||door.dataset.libraryCategory===activeLibraryFilter;
+  const textMatch=!term||haystack.includes(term);
+  const show=categoryMatch&&textMatch;
+  door.hidden=!show;if(show)visible++;
+ });
+ if(libraryResults)libraryResults.textContent=visible===1?"1 puerta encontrada.":visible+" puertas encontradas.";
+}
+librarySearch?.addEventListener("input",filterLibrary);
+clearLibrarySearch?.addEventListener("click",()=>{if(librarySearch){librarySearch.value="";librarySearch.focus();}activeLibraryFilter="all";libraryFilters.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.libraryFilter==="all")));filterLibrary();});
+libraryFilters.forEach(button=>button.addEventListener("click",()=>{
+ activeLibraryFilter=button.dataset.libraryFilter;
+ libraryFilters.forEach(btn=>btn.setAttribute("aria-pressed",String(btn===button)));
+ filterLibrary();
+}));
+filterLibrary();
 choices.forEach(button=>button.addEventListener("click",()=>showMode(button.dataset.modeChoice)));
 document.querySelectorAll("[data-mode-back]").forEach(button=>button.addEventListener("click",chooseAgain));
 window.addEventListener("pagehide",stopAmbience,{once:true});
