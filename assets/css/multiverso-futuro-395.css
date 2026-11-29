@@ -1,0 +1,86 @@
+/* MULTIVERSO OCARINA 3.95 · FUTURO TERRITORIAL
+   Capa visual progresiva: tecnología, profundidad y luz sin perder la raíz patagónica. */
+:root{
+ --f-night:#07151b;--f-deep:#0b2028;--f-panel:#102a31;--f-ice:#dff8f2;
+ --f-cyan:#73e5dc;--f-blue:#83b9ff;--f-violet:#b6a0ff;--f-gold:#e7c98c;
+ --f-line:rgba(145,224,218,.24);--f-glow:0 0 34px rgba(87,226,215,.13);
+}
+html{scroll-behavior:smooth}
+body.simple-multiverse{background:var(--f-night);color:var(--f-ice)}
+.simple-header{position:sticky;top:0;z-index:30;min-height:70px;background:rgba(5,19,25,.88);border-bottom:1px solid var(--f-line);backdrop-filter:blur(22px);box-shadow:0 12px 36px #0005}
+.simple-brand{color:#effffb;text-shadow:0 0 18px #73e5dc55}
+.simple-logo{position:relative;border:1px solid var(--f-cyan);border-radius:13px 4px 13px 4px;background:linear-gradient(145deg,#183c43,#09191f);color:var(--f-cyan);box-shadow:0 0 0 4px #73e5dc13,0 0 24px #73e5dc35}
+.header-actions :where(.simple-about,.portal-whatsapp-button,.accessibility-menu>summary){border:1px solid var(--f-line);border-radius:9px 3px 9px 3px;background:#102830;color:#e4fbf5}
+.header-actions .portal-whatsapp-button{border-color:#4dbfb5;background:linear-gradient(135deg,#1a7772,#174e55);box-shadow:0 0 20px #4edbd426}
+.simple-hero{min-height:clamp(500px,66vw,760px);overflow:hidden;background:#06161d}
+.simple-hero:before{z-index:1;background:
+ radial-gradient(ellipse at 76% 22%,#8beee044 0,transparent 22%),
+ radial-gradient(circle at 78% 24%,transparent 0 105px,#9debe82b 106px 107px,transparent 108px 146px,#9debe81a 147px 148px,transparent 149px 205px),
+ linear-gradient(90deg,#06151cf2 0%,#0a222bdc 42%,#102c32a1 72%,#0b202a66 100%),
+ linear-gradient(0deg,#07181ee8,transparent 70%)}
+.simple-hero:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:.34;background-image:linear-gradient(#a1f4e80b 1px,transparent 1px),linear-gradient(90deg,#a1f4e80b 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,#000,transparent 90%)}
+.hero-landscape{opacity:.86;filter:saturate(.72) contrast(1.12) hue-rotate(8deg);transform:scale(1.025)}
+.simple-hero-content{position:relative;z-index:2;width:min(790px,100%);border:1px solid #8ce9dc55;border-left:3px solid var(--f-cyan);border-radius:4px 28px 4px 28px;background:linear-gradient(135deg,rgba(5,23,30,.94),rgba(13,43,50,.78));box-shadow:0 30px 100px #0009,0 0 55px #59d8cf13;backdrop-filter:blur(18px)}
+.simple-eyebrow{color:var(--f-cyan);text-shadow:0 0 18px #73e5dc55}
+.simple-hero h1{color:#f0fffb;text-shadow:0 8px 42px #0008}
+.simple-hero h1 em{color:var(--f-gold);text-shadow:0 0 26px #e7c98c36}
+.simple-hero-content p{color:#d4e9e5}
+.hero-primary{border:1px solid #b6fff1;border-radius:5px 15px 5px 15px;background:linear-gradient(120deg,#8df0df,#9bbcff 65%,#c5aaff);color:#08232a;box-shadow:0 0 30px #73e5dc40,0 8px 26px #0005}
+.hero-primary:hover{box-shadow:0 0 42px #73e5dc66,0 14px 34px #0006}
+.hero-note{color:#b8d9d6}
+.simple-doors{background:radial-gradient(ellipse at 50% 0%,#1d55564d,transparent 52%),radial-gradient(#9debe80c .8px,transparent .8px) 0 0/24px 24px,linear-gradient(180deg,#091b22,#0c2028 58%,#081920);color:var(--f-ice)}
+.doors-intro .simple-eyebrow{color:var(--f-cyan)}
+.doors-intro h2{color:#edfffa;text-shadow:0 5px 35px #73e5dc18}
+.doors-intro p{color:#a9c5c1}
+.door-finder{border:1px solid var(--f-line);border-radius:5px 22px 5px 22px;background:linear-gradient(135deg,#102a32ed,#0b2028ed);box-shadow:var(--f-glow),0 20px 55px #0003}
+.door-finder>label,.door-quick-paths>span{color:var(--f-gold)}
+.door-search-line{border:1px solid #6fcac04d;border-radius:5px 14px 5px 14px;background:#071a20}
+.door-search-line input{background:transparent;color:#effffb}
+.door-search-line input::placeholder{color:#779994}
+.door-search-line:focus-within{outline:3px solid #73e5dc2d;border-color:var(--f-cyan)}
+#doorSearchStatus{color:#9abbb6}
+.door-quick-paths{border-color:#ffffff18}
+.door-quick-paths button{border:1px solid #75cfc044;border-radius:5px 13px 5px 13px;background:#15333a;color:#d8f2ed}
+.door-quick-paths button:hover,.door-quick-paths button[aria-pressed=true]{border-color:var(--f-cyan);background:#1b5c5c;color:#fff;box-shadow:0 0 20px #73e5dc24}
+.door-quick-paths .door-surprise-button,.door-surprise-button{border-color:#bca16d!important;background:linear-gradient(120deg,#f0d9a6,#c7b6ed)!important;color:#182b30!important;box-shadow:0 0 22px #e7c98c24}
+#projectGrid.doors-grid{gap:clamp(16px,2.2vw,27px)}
+#projectGrid .project-card,#projectGrid .project-card:nth-child(even),#projectGrid .project-card:nth-child(3n+2){border:1px solid #8edbd42e;border-radius:5px 22px 5px 22px;background:#10272e;box-shadow:0 12px 32px #0003;isolation:isolate}
+#projectGrid .project-card:before{height:3px;background:linear-gradient(90deg,var(--world-accent),var(--f-cyan),transparent)}
+#projectGrid .project-card:after{content:"";position:absolute;z-index:3;inset:7px;border:1px solid #d7fff00d;border-radius:2px 17px 2px 17px;pointer-events:none}
+#projectGrid .project-card:hover{transform:translateY(-7px);border-color:var(--f-cyan);box-shadow:0 24px 55px #0006,0 0 30px #73e5dc18}
+#projectGrid .project-art{background:var(--world-deep)}
+#projectGrid .project-art:before{background:linear-gradient(180deg,#06151c00 28%,#06151cbd 100%);opacity:1}
+#projectGrid .project-art:after{inset:10px;border:1px solid #dfffff55;box-shadow:inset 0 0 45px #06151c55,0 0 18px #73e5dc12}
+#projectGrid .door-art-image{filter:saturate(.82) contrast(1.12) brightness(.92)}
+#projectGrid .project-content{position:relative;border-top:1px solid color-mix(in srgb,var(--world-accent),transparent 20%);background:linear-gradient(145deg,#17343b,#0c2028 85%)!important}
+#projectGrid .project-content small{color:var(--f-cyan)}
+#projectGrid .project-content b{color:#f0fffb}
+#projectGrid .project-descriptor{color:#c9e4df}
+#projectGrid .project-story{color:#9ebbb6}
+#projectGrid .project-link{border:1px solid #72d9cf;border-radius:4px 12px 4px 12px;background:linear-gradient(120deg,#1d5a5b,#244a63);color:#f0fffb;box-shadow:0 0 18px #73e5dc1c}
+#projectGrid .project-card:hover .project-link{border-color:#b7fff2;background:linear-gradient(120deg,#247f78,#41658b);box-shadow:0 0 24px #73e5dc40}
+.doors-footnote{border-left-color:var(--f-gold);background:#102a31;color:#a9c5c1}
+.simple-origin{background:radial-gradient(ellipse at 50% 0%,#246a694d,transparent 52%),linear-gradient(135deg,#07171e,#102d35 58%,#172b42)}
+.origin-card{border:1px solid #b7e6d75c;border-radius:5px 26px 5px 26px;background:linear-gradient(145deg,#f7f5e9,#e9f0e7);box-shadow:0 30px 90px #0006,0 0 40px #73e5dc12}
+.origin-card .simple-eyebrow{color:#477f78}
+.origin-card h2{color:#234c46}
+.origin-card blockquote{border-left-color:#5a9f96;background:#dcebe5;color:#35564f}
+.dedication-portrait .portrait-halo{border-color:#6baaa1;box-shadow:0 0 0 7px #fff9,0 0 0 8px #6baaa133,0 0 30px #73e5dc30}
+.simple-footer{border-top:1px solid #73e5dc38;background:#05151b;color:#d8efea}
+.simple-footer .footer-mark{border-color:var(--f-cyan);color:var(--f-cyan);box-shadow:0 0 18px #73e5dc2a}
+.simple-footer>span:last-child{color:var(--f-gold)}
+.is-surprise-highlight{outline:3px solid var(--f-gold)!important;outline-offset:5px;box-shadow:0 0 0 10px #e7c98c20,0 0 45px #73e5dc28!important}
+.high-contrast .simple-doors,.high-contrast .simple-origin,.high-contrast .origin-card,.high-contrast .door-finder{background:#fff!important;color:#111!important}
+:where(a,button,input,summary):focus-visible{outline:3px solid var(--f-cyan);outline-offset:4px}
+@media(max-width:680px){
+ .simple-header{background:rgba(5,19,25,.96)}
+ .simple-hero{min-height:clamp(390px,112vw,540px);padding:13px}
+ .simple-hero:before{background:radial-gradient(ellipse at 80% 20%,#8beee033,transparent 28%),linear-gradient(90deg,#06151cf2,#0a222bd9 70%,#102c3277),linear-gradient(0deg,#07181ee8,transparent 70%)}
+ .simple-hero-content{padding:22px 18px}
+ .simple-hero h1{font-size:clamp(2.6rem,11.5vw,4rem)}
+ .simple-doors{padding:46px 13px 54px}
+ #projectGrid .project-card,#projectGrid .project-card:nth-child(even),#projectGrid .project-card:nth-child(3n+2){border-radius:5px 17px 5px 17px}
+ #projectGrid .project-content{background:linear-gradient(145deg,#17343b,#0c2028)!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#projectGrid .project-card,#projectGrid .door-art-image{transition:none!important}}
+@media(forced-colors:active){#projectGrid .project-card,.origin-card,.door-finder{border:1px solid CanvasText}}
