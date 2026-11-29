@@ -47,3 +47,5 @@
 @media(max-width:380px){.planetarium-stage{height:500px}.planet{width:68px}.planet-sphere{width:41px}.planet-label{font-size:.47rem}.star-core{width:96px}.planet-social{top:35%}.planetarium-caption{font-size:.43rem}}
 @media(prefers-reduced-motion:reduce){.planet-sphere,.planet-label{transition:none}.caption-dot{animation:none}}
 @media(forced-colors:active){.planetarium,.planet,.planet-label{border:1px solid CanvasText}.planet-sphere{forced-color-adjust:none}}
+
+#projectGrid .project-card.planet-target{outline:3px solid #8beee4;outline-offset:5px;box-shadow:0 0 0 10px #8beee41c,0 0 42px #8beee44d!important;transform:translateY(-4px)}
