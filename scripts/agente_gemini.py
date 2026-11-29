@@ -89,7 +89,7 @@ CONTENIDO DEL REPOSITORIO:
         print("ERROR: Gemini no devolvió texto. Revisá modelo, cuota y respuesta de API.", file=sys.stderr)
         return 5
     header = ("# Informe autónomo de Gemini — Multiverso Ocarina\n\n"
-        f"- Modelo solicitado: \`{MODEL}\`\n"
+        f"- Modelo solicitado: `{MODEL}`\n"
         "- Alcance: revisión estática de archivos seleccionados; sin navegación web ni pruebas de navegador.\n"
         "- Permisos: solo lectura; no modifica archivos ni publica cambios.\n\n---\n\n")
     REPORT.write_text(header + report + "\n", encoding="utf-8")
