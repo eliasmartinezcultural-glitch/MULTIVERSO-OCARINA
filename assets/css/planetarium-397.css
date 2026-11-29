@@ -1,0 +1,49 @@
+/* MULTIVERSO OCARINA 3.97 · OBSERVATORIO PLANETARIO */
+.planetarium{position:relative;max-width:1240px;margin:clamp(34px,5vw,62px) auto clamp(30px,4vw,48px);padding:clamp(18px,3vw,30px);overflow:hidden;border:1px solid #68dcd34d;border-radius:8px 30px 8px 30px;background:radial-gradient(ellipse at 50% 46%,#183c4d 0%,#0b1d2b 42%,#07131f 100%);box-shadow:0 30px 85px #0006,inset 0 1px #d7ffff20;color:#e9fbff;isolation:isolate}
+.planetarium:before{content:"";position:absolute;inset:9px;border:1px solid #a5e8df17;border-radius:4px 23px 4px 23px;pointer-events:none}
+.planetarium-heading{position:relative;z-index:2;text-align:center;padding:clamp(8px,2vw,20px) 10px 0}
+.planetarium-kicker{color:#8beee4;font-size:.64rem;font-weight:900;letter-spacing:.2em}
+.planetarium-heading h3{margin:12px 0 9px;color:#f1fcff;font:500 clamp(1.9rem,4.8vw,3.5rem)/1.04 Georgia,serif;letter-spacing:-.045em}
+.planetarium-heading h3 em{color:#e7c98c;font-weight:400}
+.planetarium-heading p{max-width:58ch;margin:0 auto;color:#a8c3d0;font-size:.9rem;line-height:1.6}
+.planetarium-stage{position:relative;width:min(100%,940px);height:clamp(530px,66vw,720px);margin:4px auto 0;overflow:hidden;isolation:isolate}
+.space-nebula{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 50%,#54b8b72b 0,transparent 23%),radial-gradient(ellipse at 20% 32%,#7555bd24 0,transparent 32%),radial-gradient(ellipse at 78% 67%,#3282a12b 0,transparent 28%),radial-gradient(#d8f9ff85 .7px,transparent 1.2px) 4% 8%/79px 73px,radial-gradient(#c3d7ff7a .8px,transparent 1.2px) 28% 21%/113px 97px,radial-gradient(#d8f9ff5c .6px,transparent 1px) 68% 49%/61px 89px}
+.orbit{position:absolute;z-index:-1;left:50%;top:50%;border:1px solid #8bd9e52c;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.orbit-one{width:29%;height:24%;box-shadow:0 0 22px #55c9df0b}
+.orbit-two{width:49%;height:41%;border-style:dashed;border-color:#8bd9e52b}
+.orbit-three{width:70%;height:59%;border-color:#8bd9e526}
+.orbit-four{width:91%;height:77%;border-style:dotted;border-color:#8bd9e51c}
+.star-core{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-content:center;width:clamp(112px,15vw,166px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #a5fff18c;border-radius:50%;background:radial-gradient(circle at 36% 30%,#b5fff2 0,#4dbeb9 10%,#145e70 34%,#0b263d 68%,#081728 100%);box-shadow:0 0 35px #65e8dd63,0 0 95px #4ab9db3c,inset -13px -15px 26px #020c1d99,inset 8px 7px 20px #d6fff244;text-align:center}
+.star-core:before,.star-core:after{content:"";position:absolute;inset:-12px;border:1px solid #87e6e35c;border-radius:50%;transform:rotate(-24deg) scaleY(.32)}
+.star-core:after{inset:-23px;border-color:#87e6e32c;transform:rotate(35deg) scaleY(.24)}
+.core-ring{position:absolute;inset:13%;border:1px solid #b7fff04f;border-radius:50%;box-shadow:0 0 20px #6ef0d42b}
+.core-label{position:relative;color:#eafffb;font-size:clamp(.58rem,1vw,.75rem);font-weight:800;letter-spacing:.16em;text-shadow:0 2px 9px #001}
+.core-label b{color:#e7d3a5;font-size:1.12em;letter-spacing:.22em}
+.planetary-system{position:absolute;inset:0}
+.planet{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;gap:9px;width:clamp(82px,12vw,120px);padding:8px 3px;border:0;background:transparent;color:#e9faff;cursor:pointer;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
+.planet-sphere{position:relative;display:block;width:clamp(44px,6.8vw,70px);aspect-ratio:1;border:1px solid #ffffff6e;border-radius:50%;background:var(--planet-surface);box-shadow:inset -12px -9px 17px #020a1c9c,inset 6px 5px 12px #ffffff42,0 0 22px var(--planet-glow);transition:transform .25s,filter .25s,box-shadow .25s}
+.planet-sphere:before{content:"";position:absolute;inset:7% 8% 8% 5%;border-radius:50%;background:linear-gradient(120deg,#ffffff4b,transparent 40%,#00152a6b 83%);filter:blur(1px)}
+.planet-sphere:after{content:"";position:absolute;left:12%;right:12%;top:45%;height:13%;border-radius:50%;background:#fff2;filter:blur(4px)}
+.planet-sphere i{position:absolute;inset:15% 9%;border-radius:50%;background:repeating-linear-gradient(160deg,transparent 0 7px,#ffffff20 8px 10px,transparent 11px 17px);opacity:.65;mix-blend-mode:screen}
+.planet-label{max-width:120px;padding:5px 8px;border:1px solid #9edee94c;border-radius:3px 10px 3px 10px;background:#061523c9;color:#e7f8ff;font-size:clamp(.53rem,.8vw,.66rem);font-weight:900;letter-spacing:.07em;text-align:center;white-space:nowrap;box-shadow:0 4px 14px #0005;backdrop-filter:blur(8px)}
+.planet:hover .planet-sphere,.planet:focus-visible .planet-sphere,.planet.is-selected .planet-sphere{transform:scale(1.18);filter:brightness(1.25);box-shadow:inset -12px -9px 17px #020a1c9c,inset 6px 5px 12px #ffffff42,0 0 0 5px #8beee41e,0 0 35px var(--planet-glow)}
+.planet:focus-visible{outline:2px solid #a7fff0;outline-offset:4px;border-radius:12px}
+.planet.is-selected .planet-label{border-color:#a7fff0;background:#15505b;color:#fff}
+.planet-library{left:50%;top:9%;--planet-glow:#d4b17c88;--planet-surface:radial-gradient(circle at 32% 28%,#f6e5b6,#a77b48 36%,#553a35 74%,#151d2c)}
+.planet-cinema{left:78%;top:19%;--planet-glow:#ff9b6c88;--planet-surface:radial-gradient(circle at 32% 28%,#ffd3a0,#c35c43 37%,#552c4d 76%,#151d2c)}
+.planet-wild{left:90%;top:49%;--planet-glow:#85e49d88;--planet-surface:radial-gradient(circle at 32% 28%,#d8f8b2,#5eae70 38%,#1c554b 76%,#101d2c)}
+.planet-curiosity{left:78%;top:79%;--planet-glow:#bd9cff88;--planet-surface:radial-gradient(circle at 32% 28%,#f4d5ff,#9a70c6 38%,#4a367b 76%,#151d2c)}
+.planet-hub{left:50%;top:91%;--planet-glow:#7ecaff88;--planet-surface:radial-gradient(circle at 32% 28%,#d5f5ff,#559bc8 38%,#254c7f 76%,#111a2c)}
+.planet-safety{left:22%;top:79%;--planet-glow:#ff9eb688;--planet-surface:radial-gradient(circle at 32% 28%,#ffe0e9,#c56d8b 38%,#633752 76%,#171a2c)}
+.planet-channel{left:10%;top:49%;--planet-glow:#ff8e8188;--planet-surface:radial-gradient(circle at 32% 28%,#ffd1b0,#d45d49 38%,#632c3c 76%,#171a2c)}
+.planet-radio{left:22%;top:19%;--planet-glow:#9ce9d588;--planet-surface:radial-gradient(circle at 32% 28%,#d5ffe6,#55a78c 38%,#285e70 76%,#111c2d)}
+.planet-social{left:35%;top:34%;--planet-glow:#d8a5ff88;--planet-surface:radial-gradient(circle at 32% 28%,#f1dcff,#9873bd 38%,#443b78 76%,#151a30)}
+.planet-social .planet-sphere:after{left:-10%;right:-10%;top:38%;height:24%;border:2px solid #e9d9ff99;background:transparent;transform:rotate(-24deg);filter:none}
+.planetarium-caption{position:absolute;bottom:9px;left:50%;display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:96%;transform:translateX(-50%);color:#91b3c2;font-size:.58rem;font-weight:850;letter-spacing:.12em;text-align:center}
+.caption-dot{width:7px;height:7px;border-radius:50%;background:#7ff2d6;box-shadow:0 0 12px #7ff2d6;animation:planet-pulse 2.4s ease-in-out infinite}
+.planetarium-hint{position:relative;z-index:2;min-height:40px;margin:0 auto;padding:10px 14px;border:1px solid #8bd9e52b;border-radius:4px 12px 4px 12px;background:#071b29a8;color:#a9c9d5;font-size:.78rem;text-align:center}
+@keyframes planet-pulse{50%{opacity:.35;box-shadow:0 0 3px #7ff2d6}}
+@media(max-width:680px){.planetarium{padding:16px 10px 13px;border-radius:5px 20px 5px 20px}.planetarium-stage{height:560px;margin-top:8px}.orbit-one{width:39%;height:21%}.orbit-two{width:65%;height:39%}.orbit-three{width:88%;height:57%}.orbit-four{width:116%;height:76%}.planet{width:75px;gap:7px}.planet-sphere{width:47px}.planet-label{max-width:83px;padding:4px 5px;font-size:.52rem;letter-spacing:.025em}.planet-library{left:50%;top:8%}.planet-cinema{left:82%;top:20%}.planet-wild{left:91%;top:49%}.planet-curiosity{left:82%;top:78%}.planet-hub{left:50%;top:91%}.planet-safety{left:18%;top:78%}.planet-channel{left:9%;top:49%}.planet-radio{left:18%;top:20%}.planet-social{left:50%;top:34%}.star-core{width:112px}.planetarium-caption{bottom:6px;gap:5px;font-size:.48rem;letter-spacing:.045em;white-space:normal}}
+@media(max-width:380px){.planetarium-stage{height:500px}.planet{width:68px}.planet-sphere{width:41px}.planet-label{font-size:.47rem}.star-core{width:96px}.planet-social{top:35%}.planetarium-caption{font-size:.43rem}}
+@media(prefers-reduced-motion:reduce){.planet-sphere,.planet-label{transition:none}.caption-dot{animation:none}}
+@media(forced-colors:active){.planetarium,.planet,.planet-label{border:1px solid CanvasText}.planet-sphere{forced-color-adjust:none}}
