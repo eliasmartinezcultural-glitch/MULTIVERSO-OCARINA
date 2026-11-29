@@ -281,3 +281,36 @@ body[data-experience="librarian"] .mode-sound-toggle{border:1px solid #a98255;bo
 body[data-experience="librarian"] .mode-sound-toggle[aria-pressed="true"]{background:#73502e;color:#fff0d0}
 @media(max-width:560px){.mode-sound-toggle{width:100%}}
 @media(prefers-reduced-motion:reduce){.mode-sound-toggle{transition:none}}
+
+
+/* 4.30 · Funciones esenciales: misión, aventura y catálogo */
+.mission-briefing{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;max-width:940px;margin:14px auto 0;padding:16px 18px;border:1px solid #6acde88c;border-radius:6px 16px 6px 16px;background:linear-gradient(110deg,#0a1b30,#153c55);color:#e9faff;box-shadow:0 10px 35px #0004}
+.mission-briefing[hidden]{display:none}
+.briefing-mark{display:grid;place-items:center;width:44px;height:44px;border:1px solid #a4eaff77;border-radius:50%;color:#a4eaff;font-size:1.5rem}
+.briefing-copy small{color:#8bdcf4;font-size:.6rem;font-weight:900;letter-spacing:.15em}
+.briefing-copy h3{margin:4px 0;color:#f2fbff;font:800 1.2rem/1.2 system-ui,sans-serif}
+.briefing-copy p{margin:0;color:#b5d4e5;font-size:.82rem;line-height:1.45}
+.mission-briefing button{padding:12px 16px;border:1px solid #9cecff;border-radius:4px 12px 4px 12px;background:#a5e9f3;color:#09233b;font-weight:900;cursor:pointer}
+.mission-briefing button:disabled{opacity:.5;cursor:not-allowed}
+.mission-briefing button:focus-visible{outline:3px solid white;outline-offset:3px}
+.little-mission{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:14px 16px 22px;padding:16px;border:2px dashed #c7b67e;border-radius:20px;background:#fff4d8;color:#526b48}
+.little-mission-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#e3edc9;color:#638b5d;font-size:1.8rem}
+.little-mission-copy small{color:#8b945c;font-size:.6rem;font-weight:950;letter-spacing:.13em}
+.little-mission-copy h3{margin:4px 0;color:#4c6b4b;font:900 1.1rem/1.2 ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+.little-mission-copy p{margin:0;color:#657650;font-size:.88rem;line-height:1.45}
+.little-mission button{padding:11px 14px;border:2px solid #b5c58e;border-radius:999px;background:#e8f0d8;color:#4f714c;font-weight:900;cursor:pointer}
+.little-mission button:hover,.little-mission button:focus-visible{background:#d8e8c2;outline:2px solid #6f945d;outline-offset:3px}
+.library-tools{max-width:850px;margin:0 auto 18px;padding:16px;border:1px solid #a9825577;background:#211a16}
+.library-search-label{display:block;margin-bottom:7px;color:#d9b77e;font-size:.62rem;font-weight:900;letter-spacing:.13em}
+.library-search-row{display:flex;gap:8px}
+.library-search-row input{flex:1;min-width:0;padding:12px 13px;border:1px solid #a98255;border-radius:2px;background:#f2e7d0;color:#35271d;font: .95rem Georgia,serif}
+.library-search-row input:focus-visible{outline:3px solid #e6c78e;outline-offset:2px}
+.library-search-row button{padding:10px 14px;border:1px solid #c6a16b;background:#3b2b20;color:#f0dfc2;font-family:Georgia,serif;cursor:pointer}
+.library-filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.library-filters button{padding:7px 11px;border:1px solid #8d6d4c;border-radius:2px;background:#30231b;color:#e7d5b6;font:.78rem Georgia,serif;cursor:pointer}
+.library-filters button[aria-pressed="true"]{background:#d8bd8c;color:#2a2119;border-color:#f0d9ad}
+.library-filters button:focus-visible,.library-search-row button:focus-visible{outline:2px solid #f0d9ad;outline-offset:3px}
+.library-results{margin:10px 0 0;color:#cbb996;font: .76rem Georgia,serif}
+[data-mode-panel="librarian"] .world-door[hidden]{display:none}
+@media(max-width:620px){.mission-briefing{grid-template-columns:auto 1fr}.mission-briefing button{grid-column:1/-1;width:100%}.little-mission{grid-template-columns:auto 1fr;margin:12px 10px 18px}.little-mission button{grid-column:1/-1;width:100%}.library-search-row{flex-direction:column}.library-search-row button{width:100%}}
+@media(prefers-reduced-motion:reduce){.mission-briefing,.little-mission,.library-filters button{transition:none}}
