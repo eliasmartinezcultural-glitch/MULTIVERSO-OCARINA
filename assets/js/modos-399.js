@@ -1,27 +1,56 @@
 (()=>{"use strict";
 const selector=document.getElementById("modo-selector");
-document.documentElement.dataset.ocarinaExperienceSystem="4.00";
+document.documentElement.dataset.ocarinaExperienceSystem="4.20";
 const choices=[...document.querySelectorAll("[data-mode-choice]")];
 const panels=[...document.querySelectorAll("[data-mode-panel]")];
 if(!selector||!choices.length||!panels.length)return;
 const panelFor=mode=>panels.find(panel=>panel.dataset.modePanel===mode);
+let audioContext=null, soundNodes=[], soundTimer=null, activeSoundMode=null;
+function stopAmbience(){
+ if(soundTimer){clearInterval(soundTimer);soundTimer=null;}
+ soundNodes.forEach(node=>{try{node.stop?.();}catch{} try{node.disconnect?.();}catch{}});
+ soundNodes=[];
+ if(audioContext){audioContext.close().catch(()=>{});audioContext=null;}
+ activeSoundMode=null;
+ document.querySelectorAll("[data-sound-toggle]").forEach(btn=>{btn.setAttribute("aria-pressed","false");btn.textContent="♫ Activar ambiente";});
+}
+function startAmbience(mode,button){
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx){button.textContent="Audio no disponible";return;}
+ stopAmbience();
+ audioContext=new AudioCtx();
+ const ctx=audioContext;
+ const master=ctx.createGain();master.gain.value=0.035;master.connect(ctx.destination);soundNodes.push(master);
+ const tones=mode==="astronaut"?[55,82.41,110]:mode==="adventurer"?[261.63,329.63,392]:[146.83,220,293.66];
+ tones.forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=mode==="astronaut"?"sine":mode==="adventurer"?"triangle":"sine";osc.frequency.value=freq;gain.gain.value=mode==="adventurer"?0.12:0.08;osc.connect(gain);gain.connect(master);osc.start();soundNodes.push(osc,gain);});
+ if(mode==="adventurer"){
+  const chirp=()=>{if(!audioContext||audioContext!==ctx)return;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=660+Math.random()*420;gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.025,ctx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.5);osc.connect(gain);gain.connect(master);osc.start();osc.stop(ctx.currentTime+.52);};
+  soundTimer=setInterval(chirp,4200);
+ }
+ activeSoundMode=mode;button.setAttribute("aria-pressed","true");button.textContent="♫ Desactivar ambiente";
+}
+function installSoundControl(panel,mode){
+ const head=panel.querySelector(".mode-panel-head");
+ if(!head||head.querySelector("[data-sound-toggle]"))return;
+ const button=document.createElement("button");button.type="button";button.className="mode-sound-toggle";button.dataset.soundToggle="";button.setAttribute("aria-pressed","false");button.textContent="♫ Activar ambiente";button.setAttribute("aria-label","Activar sonido ambiental opcional");
+ button.addEventListener("click",()=>{if(activeSoundMode===mode){stopAmbience();return;}startAmbience(mode,button);});
+ head.append(button);
+}
 function showMode(mode){
- const target=panelFor(mode);
- if(!target)return;
- selector.hidden=true;
+ const target=panelFor(mode);if(!target)return;
+ stopAmbience();selector.hidden=true;
  panels.forEach(panel=>{panel.hidden=panel!==target;});
- document.body.dataset.experience=mode;
+ document.body.dataset.experience=mode;installSoundControl(target,mode);
  target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
- const heading=target.querySelector("h2");
- if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
+ const heading=target.querySelector("h2");if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
 }
 function chooseAgain(){
- panels.forEach(panel=>panel.hidden=true);
- selector.hidden=false;
+ stopAmbience();panels.forEach(panel=>panel.hidden=true);selector.hidden=false;
  delete document.body.dataset.experience;
  selector.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
  const first=choices[0];if(first)first.focus({preventScroll:true});
 }
 choices.forEach(button=>button.addEventListener("click",()=>showMode(button.dataset.modeChoice)));
 document.querySelectorAll("[data-mode-back]").forEach(button=>button.addEventListener("click",chooseAgain));
+window.addEventListener("pagehide",stopAmbience,{once:true});
 })();
