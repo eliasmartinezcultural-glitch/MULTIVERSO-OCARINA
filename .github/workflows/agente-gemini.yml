@@ -52,7 +52,7 @@ jobs:
               report,
               "",
               "---",
-              `Ejecución: \${process.env.RUN_URL}`
+              `Ejecución: ${process.env.RUN_URL}`
             ].join("\n");
             const { data: issues } = await github.rest.issues.listForRepo({
               owner: context.repo.owner, repo: context.repo.repo,
@@ -64,12 +64,12 @@ jobs:
                 owner: context.repo.owner, repo: context.repo.repo,
                 issue_number: existing.number, title, body
               });
-              core.info(`Informe actualizado en #\${existing.number}`);
+              core.info(`Informe actualizado en #${existing.number}`);
             } else {
               const created = await github.rest.issues.create({
                 owner: context.repo.owner, repo: context.repo.repo, title, body
               });
-              core.info(`Informe creado en #\${created.data.number}`);
+              core.info(`Informe creado en #${created.data.number}`);
             }
       - name: Guardar informe descargable
         if: success()
