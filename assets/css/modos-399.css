@@ -266,3 +266,18 @@ body[data-experience="librarian"] .world-door-copy small{color:#c5b392}
 @media(max-width:760px){.mission-console-grid{grid-template-columns:1fr 1fr}.mission-copy{grid-column:1/-1}.reading-catalogue{grid-template-columns:1fr}.storybook-sky{min-height:350px}.storybook-hills{top:190px}}
 @media(max-width:520px){.mission-console-top{align-items:flex-start;flex-direction:column}.mission-console-grid{grid-template-columns:1fr}.mission-copy{grid-column:auto}.mission-signal{justify-content:flex-start;font-size:.53rem}.storybook-expedition{margin:10px}.storybook-title{padding:24px 18px 0}.storybook-stamp{width:58px;height:58px}.stamp-one{left:7%}.stamp-two{right:15%}.stamp-three{right:3%}.storybook-mascot{left:47%}.adventure-steps{align-items:flex-start;flex-direction:column;padding:13px 18px}}
 @media(prefers-reduced-motion:reduce){.storybook-cloud,.storybook-mascot,.storybook-stamp,.mission-console-top i{animation:none!important}}
+
+
+/* Controles ambientales y capas locales de los paneles */
+.mode-panel{position:relative}
+.mode-sound-toggle{flex:0 0 auto;padding:10px 15px;border:1px solid #8fded7;border-radius:999px;background:#102b35;color:#e8fffb;font:800 .76rem/1.2 system-ui,sans-serif;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.mode-sound-toggle:hover,.mode-sound-toggle:focus-visible{transform:translateY(-2px);background:#1b4a50;outline:2px solid #a7fff0;outline-offset:3px}
+.mode-sound-toggle[aria-pressed="true"]{border-color:#a7fff0;background:#1d665f;color:#fff;box-shadow:0 0 20px #73e5dc33}
+body[data-experience="astronaut"] .mode-sound-toggle{border-color:#5baed8;background:#0b2948;color:#bceeff}
+body[data-experience="astronaut"] .mode-sound-toggle[aria-pressed="true"]{background:#15577a;color:#fff}
+body[data-experience="adventurer"] .mode-sound-toggle{border:2px solid #b8c991;background:#fff2c9;color:#536b48;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+body[data-experience="adventurer"] .mode-sound-toggle[aria-pressed="true"]{background:#e0edc7;color:#3e6b45}
+body[data-experience="librarian"] .mode-sound-toggle{border:1px solid #a98255;border-radius:3px;background:#38291f;color:#ecd8b6;font-family:Georgia,"Times New Roman",serif}
+body[data-experience="librarian"] .mode-sound-toggle[aria-pressed="true"]{background:#73502e;color:#fff0d0}
+@media(max-width:560px){.mode-sound-toggle{width:100%}}
+@media(prefers-reduced-motion:reduce){.mode-sound-toggle{transition:none}}
