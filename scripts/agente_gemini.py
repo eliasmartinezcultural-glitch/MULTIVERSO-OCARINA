@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "agente-gemini-informe.md"
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MAX_FILE_CHARS, MAX_TOTAL_CHARS = 14000, 85000
 
