@@ -1,0 +1,16 @@
+/* Explorador sorpresa · versión 3.93 */
+.door-surprise-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+ border:1px solid rgba(115,83,43,.3);border-radius:999px;
+ padding:.72rem 1.05rem;background:linear-gradient(135deg,#fff8e8,#f4e4c6);
+ color:#60471f;font-weight:750;letter-spacing:.015em;cursor:pointer;
+ box-shadow:0 4px 14px rgba(77,54,22,.08);
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.door-surprise-button span{font-size:1.15em;color:#b58032}
+.door-surprise-button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(77,54,22,.13);background:#fff5df}
+.door-surprise-button:focus-visible{outline:3px solid #9c6b2c;outline-offset:3px}
+.project-card.is-surprise-highlight{position:relative;outline:3px solid #b68a45;outline-offset:4px;animation:surpriseReveal 1.1s ease-out 2}
+.project-card.is-surprise-highlight::after{content:"✦ TU PRÓXIMA AVENTURA";position:absolute;top:.7rem;left:.7rem;z-index:3;padding:.4rem .65rem;border-radius:999px;background:#fff7e5;color:#63471d;font-size:.72rem;font-weight:850;letter-spacing:.06em;box-shadow:0 3px 12px rgba(0,0,0,.1)}
+@keyframes surpriseReveal{0%,100%{box-shadow:0 0 0 0 rgba(182,138,69,0)}50%{box-shadow:0 0 0 10px rgba(182,138,69,.16)}}
+@media(prefers-reduced-motion:reduce){.door-surprise-button,.project-card.is-surprise-highlight{animation:none;transition:none}}
