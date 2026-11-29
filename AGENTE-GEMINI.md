@@ -29,7 +29,7 @@ Programación semanal: miércoles 13:00 UTC (10:00 de Argentina). GitHub puede r
 
 ## Modelo y costos
 
-Modelo predeterminado: \`gemini-2.5-flash\`, configurable en \`GEMINI_MODEL\`. El uso depende de los límites y condiciones vigentes del nivel gratuito de Google AI Studio. No se garantiza gratuidad ilimitada ni disponibilidad permanente.
+Modelo predeterminado: \`gemini-3.8-flash\`, configurable en \`GEMINI_MODEL\`. El uso depende de los límites y condiciones vigentes del nivel gratuito de Google AI Studio. No se garantiza gratuidad ilimitada ni disponibilidad permanente.
 
 ## Límites y protección
 
