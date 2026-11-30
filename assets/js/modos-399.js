@@ -75,7 +75,8 @@ const libraryFilters=[...document.querySelectorAll("[data-library-filter]")];
 const libraryResults=document.getElementById("libraryResults");
 let activeLibraryFilter="all";
 function filterLibrary(){
- const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("es");\n const term=normalize(librarySearch?.value||"").trim();
+ const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es");
+ const term=normalize(librarySearch?.value||"").trim();
  let visible=0;
  libraryDoors.forEach(door=>{
   const haystack=normalize(door.textContent||"");
