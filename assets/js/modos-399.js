@@ -5,7 +5,7 @@ const choices=[...document.querySelectorAll("[data-mode-choice]")];
 const panels=[...document.querySelectorAll("[data-mode-panel]")];
 if(!selector||!choices.length||!panels.length)return;
 const panelFor=mode=>panels.find(panel=>panel.dataset.modePanel===mode);
-let audioContext=null, soundNodes=[], soundTimer=null, activeSoundMode=null;
+let audioContext=null, soundNodes=[], soundTimer=null, activeSoundMode=null, lastChosenButton=null;
 function stopAmbience(){
  if(soundTimer){clearInterval(soundTimer);soundTimer=null;}
  soundNodes.forEach(node=>{try{node.stop?.();}catch{} try{node.disconnect?.();}catch{}});
@@ -38,7 +38,7 @@ function installSoundControl(panel,mode){
 }
 function showMode(mode){
  const target=panelFor(mode);if(!target)return;
- stopAmbience();selector.hidden=true;
+ stopAmbience();lastChosenButton=choices.find(button=>button.dataset.modeChoice===mode)||null;selector.hidden=true;
  panels.forEach(panel=>{panel.hidden=panel!==target;});
  document.body.dataset.experience=mode;installSoundControl(target,mode);
  target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
@@ -48,7 +48,7 @@ function chooseAgain(){
  stopAmbience();panels.forEach(panel=>panel.hidden=true);selector.hidden=false;
  delete document.body.dataset.experience;
  selector.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
- const first=choices[0];if(first)first.focus({preventScroll:true});
+ const restore=lastChosenButton||choices[0];if(restore)restore.focus({preventScroll:true});lastChosenButton=null;
 }
 
 /* Microactividad infantil: consignas abiertas, sin puntajes ni presión. */
@@ -75,10 +75,10 @@ const libraryFilters=[...document.querySelectorAll("[data-library-filter]")];
 const libraryResults=document.getElementById("libraryResults");
 let activeLibraryFilter="all";
 function filterLibrary(){
- const term=(librarySearch?.value||"").trim().toLocaleLowerCase("es");
+ const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("es");\n const term=normalize(librarySearch?.value||"").trim();
  let visible=0;
  libraryDoors.forEach(door=>{
-  const haystack=(door.textContent||"").toLocaleLowerCase("es");
+  const haystack=normalize(door.textContent||"");
   const categoryMatch=activeLibraryFilter==="all"||door.dataset.libraryCategory===activeLibraryFilter;
   const textMatch=!term||haystack.includes(term);
   const show=categoryMatch&&textMatch;
@@ -96,5 +96,5 @@ libraryFilters.forEach(button=>button.addEventListener("click",()=>{
 filterLibrary();
 choices.forEach(button=>button.addEventListener("click",()=>showMode(button.dataset.modeChoice)));
 document.querySelectorAll("[data-mode-back]").forEach(button=>button.addEventListener("click",chooseAgain));
-window.addEventListener("pagehide",stopAmbience,{once:true});
+window.addEventListener("keydown",event=>{if(event.key!=="Escape"||event.defaultPrevented||document.querySelector("dialog[open]"))return;const target=event.target;if(target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;const activePanel=panels.find(panel=>!panel.hidden);if(activePanel){event.preventDefault();chooseAgain();}});\nwindow.addEventListener("pagehide",stopAmbience,{once:true});
 })();
