@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const selector=document.getElementById("modo-selector");
-document.documentElement.dataset.ocarinaExperienceSystem="4.40";
+document.documentElement.dataset.ocarinaExperienceSystem="4.50";
 const choices=[...document.querySelectorAll("[data-mode-choice]")];
 const panels=[...document.querySelectorAll("[data-mode-panel]")];
 if(!selector||!choices.length||!panels.length)return;
@@ -54,17 +54,35 @@ function installWayfinder(panel,mode){
  const head=panel.querySelector(".mode-panel-head");
  if(head)head.insertAdjacentElement("afterend",nav);
 }
+function announce(message){const live=document.getElementById("experienceLiveRegion");if(live)live.textContent=message;}
+async function shareExperience(mode){
+ const names={general:"Multiverso Ocarina",astronaut:"Multiverso Ocarina · Exploración cósmica",adventurer:"Multiverso Ocarina · Aventura y descubrimiento",librarian:"Multiverso Ocarina · Lectura y memoria"};
+ const payload={title:names[mode]||names.general,text:"Nueve mundos conectados. Una misma raíz, un horizonte sin límites.",url:window.location.href};
+ try{
+  if(navigator.share){await navigator.share(payload);announce("Gracias por compartir Multiverso Ocarina.");return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(payload.url);announce("Enlace copiado. Ya podés compartirlo.");return;}
+  announce("Copiá el enlace de la barra de direcciones para compartir esta experiencia.");
+ }catch(error){if(error&&error.name==="AbortError")return;announce("No se pudo compartir automáticamente. Podés copiar el enlace desde la barra de direcciones.");}
+}
+function installShareControl(panel,mode){
+ const head=panel.querySelector(".mode-panel-head");
+ if(!head||head.querySelector("[data-share-mode]"))return;
+ const button=document.createElement("button");button.type="button";button.className="universe-share panel-share";button.dataset.shareMode=mode;button.innerHTML='Compartir este recorrido <span aria-hidden="true">↗</span>';
+ button.addEventListener("click",()=>shareExperience(mode));
+ head.append(button);
+}
+document.querySelectorAll("[data-share-mode]").forEach(button=>button.addEventListener("click",()=>shareExperience(button.dataset.shareMode)));
 function showMode(mode){
  const target=panelFor(mode);if(!target)return;
  stopAmbience();lastChosenButton=choices.find(button=>button.dataset.modeChoice===mode)||null;selector.hidden=true;
  panels.forEach(panel=>{panel.hidden=panel!==target;});
- document.body.dataset.experience=mode;installSoundControl(target,mode);installWayfinder(target,mode);
+ document.body.dataset.experience=mode;installSoundControl(target,mode);installWayfinder(target,mode);installShareControl(target,mode);announce("Experiencia activa: "+({astronaut:"exploración cósmica",adventurer:"aventura y descubrimiento",librarian:"lectura y memoria"}[mode]||mode)+".");
  target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
  const heading=target.querySelector("h2");if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
 }
 function chooseAgain(){
  stopAmbience();panels.forEach(panel=>panel.hidden=true);selector.hidden=false;
- delete document.body.dataset.experience;
+ delete document.body.dataset.experience;announce("Volviste al selector. Elegí cualquiera de los tres caminos para recorrer los nueve mundos.");
  selector.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
  const restore=lastChosenButton||choices[0];if(restore)restore.focus({preventScroll:true});lastChosenButton=null;
 }
