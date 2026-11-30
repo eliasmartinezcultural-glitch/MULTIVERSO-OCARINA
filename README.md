@@ -218,3 +218,11 @@ San Patricio del Chañar · Neuquén · Argentina
 - Los paneles internos adoptan paletas y tratamientos visuales coherentes con cada recorrido; se mejora la orientación y la presentación de las nueve puertas.
 - Se ajusta el diseño para móvil, teclado, contraste forzado y preferencia de movimiento reducido.
 - La capa se agrega sin eliminar los contenidos ni cambiar los destinos de los nueve mundos.
+
+
+## Versión 4.80 · inmersión y navegación sencilla
+- Las tres puertas reciben una composición cinematográfica de imagen completa, capas de luz, profundidad, foco visual y llamadas a la acción legibles.
+- Cada recorrido incorpora atmósferas y transiciones diferenciadas, con respeto por la preferencia de movimiento reducido.
+- Se incorpora búsqueda rápida de mundos en los tres recorridos, integrada con el filtro editorial existente de la biblioteca.
+- Se refuerzan orientación, navegación por teclado y presentación adaptable.
+- Se corrige el salto de línea accidental en la referencia de estilos de la portada.
