@@ -85,3 +85,11 @@
 @media(max-width:560px){.mode-selector{margin:18px 8px;padding:28px 13px 22px;border-radius:18px 18px 6px 18px}.mode-intro h2{font-size:2.05rem}.mode-intro p{font-size:.9rem;line-height:1.6}.mode-card{min-height:350px;padding:19px;border-radius:16px 16px 5px 16px}.mode-card:after{inset:8px}.mode-card h3{font-size:1.65rem}.mode-card p{font-size:.82rem;line-height:1.5}.mode-panel{margin:14px 7px;padding:12px;border-radius:17px 17px 5px 17px}.mode-panel-head{padding:18px 14px}.mode-panel-head h2{font-size:1.8rem}.mode-panel-head p{font-size:.87rem}.mode-panel .all-worlds{padding:14px 10px}.mode-panel .world-door-grid{grid-template-columns:1fr}.mode-panel .world-door{min-height:82px}.mode-panel .mode-switch,.mode-panel .mode-sound-toggle{flex:1 1 auto}.mode-wayfinder{padding:13px}.mode-wayfinder .wayfinder-actions{flex-direction:column;align-items:stretch}.wayfinder-search{width:100%}}
 @media(prefers-reduced-motion:reduce){.mode-selector:before{animation:none}.mode-card,.mode-card:after,.mode-art img,.mode-cta span,.mode-panel .world-door,.mode-panel .mode-switch,.mode-panel .mode-sound-toggle{transition:none!important}.mode-card:hover,.mode-panel .world-door:hover,.mode-panel .mode-switch:hover{transform:none}.mode-panel{animation:none}}
 @media(forced-colors:active){.mode-selector,.mode-card,.mode-panel,.mode-panel-head,.mode-wayfinder,.world-door{border:1px solid CanvasText}.mode-card:focus-visible,.world-door:focus-visible{outline:2px solid Highlight}}
+
+.wayfinder-search-wrap{display:flex;flex-direction:column;gap:4px;min-width:min(240px,100%)}
+.wayfinder-search-label{display:block}
+.wayfinder-search-status{font-size:.64rem;line-height:1.2;opacity:.75}
+.mode-panel[data-mode-panel="astronaut"] .wayfinder-search-status{color:#bfeaf4}
+.mode-panel[data-mode-panel="adventurer"] .wayfinder-search-status{color:#526746}
+.mode-panel[data-mode-panel="librarian"] .wayfinder-search-status{color:#64482f}
+@media(max-width:900px){.wayfinder-search-wrap{width:100%}}
