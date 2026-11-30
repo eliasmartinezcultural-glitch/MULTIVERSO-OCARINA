@@ -1,9 +1,10 @@
 (()=>{"use strict";
 const selector=document.getElementById("modo-selector");
-document.documentElement.dataset.ocarinaExperienceSystem="4.50";
+document.documentElement.dataset.ocarinaExperienceSystem="4.60";
 const choices=[...document.querySelectorAll("[data-mode-choice]")];
 const panels=[...document.querySelectorAll("[data-mode-panel]")];
 if(!selector||!choices.length||!panels.length)return;
+document.documentElement.dataset.ocarinaModesReady="true";
 const panelFor=mode=>panels.find(panel=>panel.dataset.modePanel===mode);
 let audioContext=null, soundNodes=[], soundTimer=null, activeSoundMode=null, lastChosenButton=null;
 function stopAmbience(){
