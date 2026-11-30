@@ -1,0 +1,11 @@
+/* MULTIVERSO OCARINA 4.60 · ESTABILIDAD SIN RUIDO VISUAL */
+.stability-notice{position:fixed;z-index:12000;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:11px;width:min(94vw,690px);padding:13px 14px;border:1px solid #c7b17d;border-radius:12px;background:#fff8e9;color:#29271f;box-shadow:0 16px 55px #0005;font:600 .88rem/1.45 system-ui,sans-serif}
+.stability-notice[hidden]{display:none}
+.stability-mark{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#e8d7b3;color:#493d29;font-weight:900}
+.stability-copy{flex:1;min-width:0}
+.stability-dismiss,.stability-retry{min-height:38px;padding:8px 11px;border:1px solid #9c895f;border-radius:8px;background:#fff;color:#2e2a21;font:750 .78rem system-ui,sans-serif;cursor:pointer}
+.stability-dismiss{flex:0 0 36px;width:36px;padding:0;font-size:1.2rem}
+.stability-retry{background:#3a4b3e;color:#fff;border-color:#3a4b3e;white-space:nowrap}
+.stability-notice button:focus-visible{outline:3px solid #176c78;outline-offset:3px}
+@media(max-width:520px){.stability-notice{align-items:flex-start;flex-wrap:wrap;gap:8px;padding:12px}.stability-copy{flex:1 1 calc(100% - 42px)}.stability-retry{margin-left:35px}}
+@media(forced-colors:active){.stability-notice,.stability-notice button{border:1px solid CanvasText}}
