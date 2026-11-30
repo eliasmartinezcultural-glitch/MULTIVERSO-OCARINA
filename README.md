@@ -193,3 +193,11 @@ Multiverso Ocarina nace desde San Patricio del Chañar para conectar conocimient
 
 **Ocarina Producciones · Elías Martínez**  
 San Patricio del Chañar · Neuquén · Argentina
+
+
+## Versión 4.50 · experiencia compartible y accesible
+- Acceso rápido por teclado para saltar directamente al selector de experiencias.
+- Compartir el portal o el recorrido activo mediante el menú nativo del dispositivo; si no está disponible, copia el enlace.
+- Mensajes accesibles para anunciar cambios de experiencia y resultado de compartir.
+- Cierre editorial unificado con identidad, procedencia y acceso rápido al selector.
+- Capa visual responsive, foco visible y respeto por la preferencia de movimiento reducido.
