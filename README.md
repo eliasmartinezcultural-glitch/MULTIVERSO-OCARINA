@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión de la experiencia: 4.32**  
+**Versión de la experiencia: 4.40**  
 **Portal central de Ocarina Producciones · San Patricio del Chañar, Neuquén, Argentina**
 
 > Historias, personas y territorio.  
@@ -103,6 +103,16 @@ Antes de publicar una modificación:
 - [ ] La versión de portada, recursos y documentación coincide.
 
 ## Registro de mantenimiento
+
+### Versión 4.40 — 30 de noviembre de 2026
+
+- Se incorpora una nueva capa de dirección de arte responsive para portada, selector de experiencias, paneles, navegación contextual, planetario, mapa de mundos y homenaje.
+- Se refuerzan las identidades visuales: astronauta con lenguaje de observatorio espacial; aventurero con estética ilustrada, cálida y familiar; biblioteca con lenguaje editorial y de archivo.
+- Cada modo incorpora una barra de orientación con su identidad y un acceso directo al mapa de los nueve mundos.
+- Se conservan los nueve destinos, los proyectos externos independientes, los controles de sonido opcional, la búsqueda y la navegación accesible.
+- Se sincronizan versión, documentación y referencias de caché en la portada.
+
+
 
 ### Versión 4.32 — 30 de noviembre de 2026
 
