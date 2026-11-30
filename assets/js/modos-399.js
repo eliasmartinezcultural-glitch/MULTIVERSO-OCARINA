@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const selector=document.getElementById("modo-selector");
-document.documentElement.dataset.ocarinaExperienceSystem="4.20";
+document.documentElement.dataset.ocarinaExperienceSystem="4.40";
 const choices=[...document.querySelectorAll("[data-mode-choice]")];
 const panels=[...document.querySelectorAll("[data-mode-panel]")];
 if(!selector||!choices.length||!panels.length)return;
@@ -36,11 +36,29 @@ function installSoundControl(panel,mode){
  button.addEventListener("click",()=>{if(activeSoundMode===mode){stopAmbience();return;}startAmbience(mode,button);});
  head.append(button);
 }
+function installWayfinder(panel,mode){
+ if(panel.querySelector(".mode-wayfinder"))return;
+ const names={astronaut:"Exploración cósmica",adventurer:"Aventura y descubrimiento",librarian:"Lectura y memoria"};
+ const map=panel.querySelector(".all-worlds");
+ if(!map)return;
+ map.id=map.id||"world-map-"+mode;
+ const nav=document.createElement("nav");
+ nav.className="mode-wayfinder";
+ nav.setAttribute("aria-label","Orientación de la experiencia");
+ nav.innerHTML='<div class="wayfinder-identity"><span class="wayfinder-orbit" aria-hidden="true">✦</span><span class="wayfinder-copy"><small>ESTÁS EXPLORANDO</small><strong>'+names[mode]+'</strong><span>Nueve mundos conectados · un mismo universo</span></span></div><button class="wayfinder-map" type="button">Ver los nueve mundos ↓</button>';
+ nav.querySelector("button").addEventListener("click",()=>{
+  map.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  const heading=map.querySelector("h3");
+  if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
+ });
+ const head=panel.querySelector(".mode-panel-head");
+ if(head)head.insertAdjacentElement("afterend",nav);
+}
 function showMode(mode){
  const target=panelFor(mode);if(!target)return;
  stopAmbience();lastChosenButton=choices.find(button=>button.dataset.modeChoice===mode)||null;selector.hidden=true;
  panels.forEach(panel=>{panel.hidden=panel!==target;});
- document.body.dataset.experience=mode;installSoundControl(target,mode);
+ document.body.dataset.experience=mode;installSoundControl(target,mode);installWayfinder(target,mode);
  target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
  const heading=target.querySelector("h2");if(heading){heading.setAttribute("tabindex","-1");heading.focus({preventScroll:true});}
 }
