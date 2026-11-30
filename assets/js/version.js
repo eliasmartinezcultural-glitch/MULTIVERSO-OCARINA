@@ -1,1 +1,1 @@
-(()=>{"use strict";const VERSION="4.31";window.OCARINA_VERSION=VERSION;document.documentElement.dataset.ocarinaVersion=VERSION;})();
+(()=>{"use strict";const VERSION="4.32";window.OCARINA_VERSION=VERSION;document.documentElement.dataset.ocarinaVersion=VERSION;})();
