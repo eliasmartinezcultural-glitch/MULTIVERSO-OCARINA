@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión de la experiencia: 4.40**  
+**Versión de la experiencia: 4.70**  
 **Portal central de Ocarina Producciones · San Patricio del Chañar, Neuquén, Argentina**
 
 > Historias, personas y territorio.  
@@ -210,3 +210,11 @@ San Patricio del Chañar · Neuquén · Argentina
 - Recuperación al volver desde caché del navegador y limpieza de avisos obsoletos.
 - Auditoría técnica discreta de anclas internas e identificadores duplicados.
 - Carga ordenada del sistema de estabilidad después de los módulos principales.
+
+
+## Versión 4.70 · rediseño de las tres puertas
+- Se refuerza la presentación inicial con tres tarjetas de entrada claramente diferenciadas: exploración cósmica, aventura familiar y biblioteca editorial.
+- Cada puerta recibe una dirección de arte propia, jerarquía tipográfica, imagen protagonista, llamada a la acción y estados de interacción.
+- Los paneles internos adoptan paletas y tratamientos visuales coherentes con cada recorrido; se mejora la orientación y la presentación de las nueve puertas.
+- Se ajusta el diseño para móvil, teclado, contraste forzado y preferencia de movimiento reducido.
+- La capa se agrega sin eliminar los contenidos ni cambiar los destinos de los nueve mundos.
