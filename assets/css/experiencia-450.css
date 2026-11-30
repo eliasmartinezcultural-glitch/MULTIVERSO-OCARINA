@@ -1,0 +1,29 @@
+/* MULTIVERSO OCARINA 4.50 · CAPA DE CALIDAD, ACCESIBILIDAD Y CIERRE EDITORIAL */
+.skip-link{position:fixed;z-index:9999;top:12px;left:12px;transform:translateY(-160%);padding:13px 18px;border:2px solid #f2d9a5;border-radius:8px;background:#fff3d6;color:#1e2a25;font-weight:900;box-shadow:0 8px 28px #0005}
+.skip-link:focus{transform:translateY(0);outline:3px solid #fff;outline-offset:3px}
+.universe-share{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;margin-top:14px;padding:12px 17px;border:1px solid #c7a978;border-radius:5px 15px 5px 15px;background:linear-gradient(135deg,#f0dfba,#d9c18f);color:#30281e;font:850 .78rem/1.2 system-ui,sans-serif;letter-spacing:.035em;cursor:pointer;box-shadow:0 8px 22px #0002;transition:transform .2s,box-shadow .2s,filter .2s}
+.universe-share span{display:grid;place-items:center;width:25px;height:25px;border:1px solid #745b38;border-radius:50%;font-size:.9rem}
+.universe-share:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 12px 26px #0003}
+.universe-share:focus-visible{outline:3px solid #a7f4e9;outline-offset:4px}
+.panel-share{margin:0;flex:0 0 auto}
+.experience-live-region{position:fixed;z-index:10000;left:12px;bottom:12px;max-width:min(90vw,420px);padding:0;border:0;background:transparent;color:transparent;pointer-events:none}
+.universe-footer{display:flex;align-items:center;justify-content:center;gap:18px;padding:32px clamp(18px,5vw,70px);border-top:1px solid #9bded333;background:linear-gradient(115deg,#102a30,#0a1a22 72%);color:#d9e9e4}
+.footer-emblem{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:1px solid #c9ad78;border-radius:50%;color:#e6d2a9;font-size:1.35rem;box-shadow:0 0 0 6px #d5c29a10}
+.universe-footer>div:nth-child(2){max-width:560px}
+.universe-footer strong{font-size:.72rem;letter-spacing:.17em;color:#e8d7b5}
+.universe-footer p{margin:6px 0;color:#c3d5d2;font-size:.82rem;line-height:1.55}
+.universe-footer small{color:#93b2ae;font-size:.7rem}
+.universe-footer>a{margin-left:clamp(12px,4vw,48px);padding:11px 14px;border:1px solid #8acfc366;border-radius:4px 12px 4px 12px;color:#d9f4ed;text-decoration:none;font-size:.75rem;font-weight:850;white-space:nowrap}
+.universe-footer>a:hover{background:#1b4147}
+body[data-experience="astronaut"] .universe-footer{border-color:#5ebce555;background:linear-gradient(115deg,#0b2946,#091827);color:#dff4ff}
+body[data-experience="adventurer"] .universe-footer{border-color:#9aaa78;background:linear-gradient(115deg,#405c40,#2b4035);color:#fff5d9}
+body[data-experience="librarian"] .universe-footer{border-color:#9b7953;background:linear-gradient(115deg,#392a20,#211a16);color:#f1e2c7}
+@media(max-width:620px){
+ .universe-footer{align-items:flex-start;flex-wrap:wrap;justify-content:flex-start;padding:25px 18px;gap:12px}
+ .universe-footer>div:nth-child(2){flex:1 1 calc(100% - 62px)}
+ .universe-footer>a{margin:5px 0 0 58px}
+ .panel-share{width:100%;margin:0}
+ .universe-share{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.skip-link,.universe-share{transition:none}}
+@media(forced-colors:active){.skip-link,.universe-share,.universe-footer>a{border:1px solid ButtonText}}
