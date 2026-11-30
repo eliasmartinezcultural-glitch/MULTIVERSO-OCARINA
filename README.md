@@ -195,9 +195,18 @@ Multiverso Ocarina nace desde San Patricio del Chañar para conectar conocimient
 San Patricio del Chañar · Neuquén · Argentina
 
 
-## Versión 4.50 · experiencia compartible y accesible
+## Versión 4.60 · experiencia compartible y accesible
 - Acceso rápido por teclado para saltar directamente al selector de experiencias.
 - Compartir el portal o el recorrido activo mediante el menú nativo del dispositivo; si no está disponible, copia el enlace.
 - Mensajes accesibles para anunciar cambios de experiencia y resultado de compartir.
 - Cierre editorial unificado con identidad, procedencia y acceso rápido al selector.
 - Capa visual responsive, foco visible y respeto por la preferencia de movimiento reducido.
+
+
+## Versión 4.60 · estabilización y recuperación
+- Vigilancia de fallos críticos de scripts y hojas de estilo, con aviso de recuperación comprensible.
+- Detección de carga incompleta del selector de experiencias y opción de reintento.
+- Estado de conexión sin bloquear la navegación cuando se pierde Internet.
+- Recuperación al volver desde caché del navegador y limpieza de avisos obsoletos.
+- Auditoría técnica discreta de anclas internas e identificadores duplicados.
+- Carga ordenada del sistema de estabilidad después de los módulos principales.
