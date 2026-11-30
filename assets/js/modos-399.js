@@ -97,5 +97,6 @@ libraryFilters.forEach(button=>button.addEventListener("click",()=>{
 filterLibrary();
 choices.forEach(button=>button.addEventListener("click",()=>showMode(button.dataset.modeChoice)));
 document.querySelectorAll("[data-mode-back]").forEach(button=>button.addEventListener("click",chooseAgain));
-window.addEventListener("keydown",event=>{if(event.key!=="Escape"||event.defaultPrevented||document.querySelector("dialog[open]"))return;const target=event.target;if(target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;const activePanel=panels.find(panel=>!panel.hidden);if(activePanel){event.preventDefault();chooseAgain();}});\nwindow.addEventListener("pagehide",stopAmbience,{once:true});
+window.addEventListener("keydown",event=>{if(event.key!=="Escape"||event.defaultPrevented||document.querySelector("dialog[open]"))return;const target=event.target;if(target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;const activePanel=panels.find(panel=>!panel.hidden);if(activePanel){event.preventDefault();chooseAgain();}});
+window.addEventListener("pagehide",stopAmbience,{once:true});
 })();
