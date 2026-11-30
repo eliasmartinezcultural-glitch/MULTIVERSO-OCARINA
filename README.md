@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión de la experiencia: 3.89**  
+**Versión de la experiencia: 4.31**  
 **Portal central de Ocarina Producciones · San Patricio del Chañar, Neuquén, Argentina**
 
 > Historias, personas y territorio.  
@@ -103,6 +103,14 @@ Antes de publicar una modificación:
 - [ ] La versión de portada, recursos y documentación coincide.
 
 ## Registro de mantenimiento
+
+### Versión 4.31 — 30 de noviembre de 2026
+
+- El selector planetario ahora abre primero la sala integrada del mundo elegido dentro de Multiverso Ocarina, en lugar de sacar inmediatamente a la persona hacia otro sitio.
+- Se conserva el acceso al proyecto completo como alternativa de respaldo si no existe una puerta interna disponible.
+- Se sincronizan la versión visible y las referencias de caché de la portada con la versión 4.31.
+
+
 
 ### Versión 3.89 — 27 de noviembre de 2026
 
