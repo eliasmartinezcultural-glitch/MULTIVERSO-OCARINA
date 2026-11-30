@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión de la experiencia: 4.31**  
+**Versión de la experiencia: 4.32**  
 **Portal central de Ocarina Producciones · San Patricio del Chañar, Neuquén, Argentina**
 
 > Historias, personas y territorio.  
@@ -103,6 +103,14 @@ Antes de publicar una modificación:
 - [ ] La versión de portada, recursos y documentación coincide.
 
 ## Registro de mantenimiento
+
+### Versión 4.32 — 30 de noviembre de 2026
+
+- Mejora de accesibilidad: la tecla Escape permite volver al selector desde cualquiera de los tres modos, sin interferir con cuadros de diálogo abiertos ni con campos de edición.
+- Al volver al selector, el foco regresa al modo que se había elegido, en lugar de saltar siempre al primer botón.
+- La búsqueda de la biblioteca ahora ignora diferencias entre letras acentuadas y no acentuadas, facilitando encontrar puertas y contenidos.
+
+
 
 ### Versión 4.31 — 30 de noviembre de 2026
 
