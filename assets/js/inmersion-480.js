@@ -14,14 +14,14 @@ function enhanceWayfinder(nav){
  form.className="wayfinder-search-wrap";
  form.setAttribute("role","search");
  const label=document.createElement("label");
- label.className="sr-only";
- label.textContent="Buscar entre los nueve mundos";
+ label.className="wayfinder-search-label";
+ const labelText=document.createElement("span");labelText.className="sr-only";labelText.textContent="Buscar entre los nueve mundos";
  const input=document.createElement("input");
  input.type="search";input.className="wayfinder-search";input.placeholder="Buscar un mundo…";
  input.autocomplete="off";input.setAttribute("aria-label","Buscar entre los nueve mundos");
  const status=document.createElement("span");
  status.className="wayfinder-search-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
- label.append(input);form.append(label,status);
+ label.append(labelText,input);form.append(label,status);
  if(action){action.parentNode.insertBefore(wrapper,action);wrapper.append(form,action);}
  else nav.append(form);
  const doors=[...grid.querySelectorAll(".world-door")];
