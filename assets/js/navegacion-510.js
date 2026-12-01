@@ -76,7 +76,7 @@ function init(){
   if(active)active.querySelector("[data-mode-back]")?.click();
  });
  document.addEventListener("click",event=>{
-  const selectorLink=event.target.closest?.('a[href="#modo-selector"]');
+  const selectorLink=event.target.closest?.('a[href="#modo-selector"]:not([data-room-open])');
   const activePanel=document.querySelector(".mode-panel:not([hidden])");
   if(selectorLink&&activePanel){event.preventDefault();activePanel.querySelector("[data-mode-back]")?.click();return;}
   const back=event.target.closest?.("[data-mode-back]");
