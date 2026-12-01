@@ -285,3 +285,15 @@ San Patricio del Chañar · Neuquén · Argentina
 - La nueva capa se carga al final de las hojas anteriores para neutralizar conflictos de transformaciones sin alterar las salas ni sus destinos.
 - Se actualizan los recursos con control de caché y la versión visible a 5.50.
 - La corrección estática queda incorporada; la comprobación visual en navegador debe realizarse después de publicar.
+
+
+## Versión 5.60 · recorrido universal y regalitos gratuitos
+- Se ordena la experiencia completa en cuatro momentos: introducción, puertas, regalitos y dedicatoria final.
+- Los tres modos conservan sus puertas y su personalidad, pero comparten una misma sección de regalitos con idéntica función y tres descargas gratuitas.
+- Cada modo ambienta los regalos con su propia identidad: espacial, ilustrada o editorial, sin duplicar la lógica ni pedir registros o datos personales.
+- Los visitantes pueden llevarse una postal, un fondo vertical para el teléfono o una tarjeta para compartir. Los archivos SVG se generan localmente en el dispositivo, sin servicios pagos ni dependencias externas.
+- Se incorpora una descarga alternativa para navegadores sin soporte de URL de objeto.
+- La capa correctora verifica los tres modos, repara la ausencia de una sección de regalos, normaliza accesibilidad, revisa anclas, vigila imágenes y deja enlaces directos de respaldo si una sala integrada no inicia.
+- La auditoría automática comprueba la presencia de los cuatro recursos nuevos, las tres secciones, los nueve botones de descarga, el orden de navegación y la sincronización de versión.
+- Se mantiene la dedicatoria final a Rosa Benita Bustos como cierre común de la experiencia.
+- La validación visual en dispositivos reales debe completarse después de la publicación; las descargas y las integraciones de terceros requieren prueba práctica en navegador.
