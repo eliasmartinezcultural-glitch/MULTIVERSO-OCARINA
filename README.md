@@ -275,3 +275,13 @@ San Patricio del Chañar · Neuquén · Argentina
 - Se suma una capa de diseño de sala: cabecera editorial, orientación, superficies y ritmos visuales por mundo, accesibilidad táctil, foco visible y adaptación móvil.
 - La auditoría estática verifica la presencia de la capa 5.40, las nueve rutas internas y que no queden métricas históricas fijas en la presentación.
 - Las integraciones de terceros dependen de sus políticas de inserción; el portal informa el respaldo sin simular que controla esas plataformas.
+
+
+## Versión 5.50 · planetas estables y respuesta táctil clara
+- Se corrige la causa del desplazamiento: los estilos de hover, foco y selección ya no reemplazan la transformación que centra cada planeta en su posición orbital.
+- Los nueve planetas conservan exactamente su ubicación al tocar, hacer clic, enfocar con teclado o mantener el puntero encima.
+- La respuesta de interacción se traslada al halo del planeta; no hay rebotes, escalados ni saltos del objeto o de su etiqueta.
+- Se evita el estado de hover pegado en pantallas táctiles y se mantienen áreas de toque, foco visible, contraste forzado y movimiento reducido.
+- La nueva capa se carga al final de las hojas anteriores para neutralizar conflictos de transformaciones sin alterar las salas ni sus destinos.
+- Se actualizan los recursos con control de caché y la versión visible a 5.50.
+- La corrección estática queda incorporada; la comprobación visual en navegador debe realizarse después de publicar.
