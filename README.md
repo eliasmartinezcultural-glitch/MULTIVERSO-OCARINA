@@ -245,3 +245,12 @@ San Patricio del Chañar · Neuquén · Argentina
 - Se incorporan microanimaciones suaves que respetan la preferencia del sistema por movimiento reducido.
 - Se conserva la navegación, el contenido y los destinos existentes; no se añaden pasos de uso.
 \n\n## Versión 5.10 · navegación universal y continuidad\n- Cada modo incorpora una única barra de orientación persistente con salida clara al selector.\n- El botón de retorno funciona con clic, tecla Escape y navegación atrás/adelante del navegador.\n- Los mundos y enlaces externos se abren en una pestaña nueva para conservar el Multiverso y el recorrido activo.\n- El destino seleccionado en el planetario incorpora un cierre explícito y recupera el foco de forma accesible.\n- Se conservan los contenidos, los nueve destinos y las tres identidades visuales.\n- La capa respeta móvil, teclado, contraste forzado y movimiento reducido.\n- Verificación estática de referencias y sintaxis; no se certifica render visual en navegador.\n
+
+## Versión 5.20 · reconexión directa de los nueve mundos
+- Los nueve planetas pasan a ser enlaces reales: abrir el destino ya no depende de ejecutar JavaScript ni de confirmar un segundo botón.
+- Cada planeta apunta al mismo destino que sus puertas equivalentes en los recorridos de aventura y biblioteca.
+- Se elimina el paso intermedio de selección y lanzamiento: un toque abre el mundo en otra pestaña y conserva el Multiverso abierto.
+- Se corrige la jerarquía tipográfica del título planetario y se refuerzan área táctil, foco, etiquetas, indicación de apertura y adaptación móvil.
+- Radio Online dirige a la página de la emisora en Zeno, no a la URL cruda del flujo de audio.
+- Los enlaces externos del portal abren en pestaña nueva y preservan el recorrido original.
+- Validación estática de los nueve destinos, estructura, referencias y enlaces; la prueba visual en navegador queda pendiente.
