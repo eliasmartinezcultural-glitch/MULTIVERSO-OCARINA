@@ -8,7 +8,7 @@
 .planetary-system .planet-open-mark{position:absolute;right:2px;top:0;display:grid;place-items:center;width:20px;height:20px;border:1px solid #b9f5ff88;border-radius:50%;background:#06243beF;color:#fff;font:900 .72rem/1 system-ui,sans-serif;opacity:.92;box-shadow:0 3px 10px #0007}
 .planetary-system .planet-label{display:block;max-width:130px;white-space:normal;line-height:1.2;pointer-events:none}
 .planetary-system .planet:hover,.planetary-system .planet:focus-visible,.planetary-system .planet.is-selected{z-index:9}
-.planetarium-hint{display:block;max-width:740px;margin:14px auto 0;padding:13px 18px;border:1px solid #68d5e888;border-radius:14px;background:linear-gradient(120deg,#071d30,#103d56);color:#eafaff!important;font-size:.88rem;font-weight:750;line-height:1.5;text-align:center;box-shadow:0 10px 28px #0004}
+.planet-hub{top:85%!important}\n.planetarium-hint{display:block;max-width:740px;margin:14px auto 0;padding:13px 18px;border:1px solid #68d5e888;border-radius:14px;background:linear-gradient(120deg,#071d30,#103d56);color:#eafaff!important;font-size:.88rem;font-weight:750;line-height:1.5;text-align:center;box-shadow:0 10px 28px #0004}
 .planetarium-hint:before{content:"↗";display:inline-grid;place-items:center;width:24px;height:24px;margin-right:9px;border:1px solid #8ee9ff88;border-radius:50%;color:#8ee9ff}
 .planetarium .planet:focus-visible{outline:3px solid #f7d78b!important;outline-offset:5px}
 .planetarium .planet:active .planet-sphere{transform:scale(1.08)}
@@ -16,7 +16,7 @@
 .mode-panel[data-mode-panel="astronaut"] .planetarium-hint{color:#effbff!important}
 @media(max-width:600px){
  .planetarium{padding:13px 10px!important}
- .planetarium-stage{height:clamp(470px,142vw,610px)!important;margin-top:12px}
+ .planetarium-stage{height:clamp(470px,142vw,610px)!important;margin-top:12px}\n .planet-hub{top:81%!important}
  .planetary-system .planet{width:74px;min-width:70px;min-height:72px;padding:5px 1px;gap:6px}
  .planetary-system .planet-sphere{width:44px}
  .planetary-system .planet-label{max-width:78px;padding:5px 4px;font-size:.53rem;white-space:normal}
