@@ -1,0 +1,43 @@
+/* MULTIVERSO OCARINA 5.60 · REGALITOS UNIVERSALES */
+.universal-gifts{
+ --gift-ink:#28352e;--gift-muted:#627067;--gift-paper:#fffdf7;--gift-accent:#638c72;--gift-glow:#dcebdc;
+ position:relative;isolation:isolate;overflow:hidden;
+ margin:clamp(28px,5vw,64px) auto clamp(28px,5vw,60px);
+ padding:clamp(24px,4.5vw,54px);
+ width:min(1180px,calc(100% - 28px));
+ border:1px solid color-mix(in srgb,var(--gift-accent),transparent 72%);
+ border-radius:30px;
+ background:radial-gradient(ellipse at 8% 0%,var(--gift-glow),transparent 42%),var(--gift-paper);
+ color:var(--gift-ink);
+ box-shadow:0 24px 65px #15251b12;
+ scroll-margin-top:24px;
+}
+.universal-gifts:before{content:"";position:absolute;z-index:-1;width:280px;height:280px;right:-90px;top:-120px;border:1px solid color-mix(in srgb,var(--gift-accent),transparent 72%);border-radius:50%;box-shadow:0 0 0 22px color-mix(in srgb,var(--gift-accent),transparent 94%),0 0 0 48px color-mix(in srgb,var(--gift-accent),transparent 97%);pointer-events:none}
+.gifts-heading{max-width:760px;margin:0 auto 28px;text-align:center}
+.gifts-kicker,.gift-type{display:block;color:var(--gift-accent);font-size:.66rem;font-weight:900;letter-spacing:.16em}
+.gifts-heading h2{margin:12px 0;color:var(--gift-ink);font:clamp(2rem,4vw,3.3rem)/1.04 Georgia,serif;text-wrap:balance}
+.gifts-heading p{max-width:640px;margin:0 auto;color:var(--gift-muted);font-size:clamp(.94rem,1.5vw,1.08rem);line-height:1.65}
+.gifts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.gift-card{display:flex;min-width:0;min-height:285px;flex-direction:column;align-items:flex-start;padding:22px;border:1px solid color-mix(in srgb,var(--gift-accent),transparent 78%);border-radius:22px;background:color-mix(in srgb,var(--gift-paper),white 34%);box-shadow:0 12px 32px #17241a0c}
+.gift-art{display:grid;width:56px;height:56px;place-items:center;margin-bottom:20px;border-radius:18px;background:var(--gift-glow);color:var(--gift-accent);font-size:1.8rem}
+.gift-copy{flex:1}
+.gift-copy h3{margin:8px 0;color:var(--gift-ink);font:1.45rem/1.12 Georgia,serif}
+.gift-copy p{margin:0 0 18px;color:var(--gift-muted);font-size:.9rem;line-height:1.6}
+.gift-card button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--gift-accent);border-radius:999px;background:var(--gift-accent);color:white;font:800 .83rem/1.2 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.gift-card button:hover{filter:brightness(1.06)}
+.gift-card button:active{filter:brightness(.96)}
+.gift-card button:focus-visible{outline:3px solid var(--gift-ink);outline-offset:4px}
+.gift-card button:disabled{opacity:.65;cursor:wait}
+.gifts-note{margin:20px 0 0;color:var(--gift-muted);font-size:.78rem;line-height:1.55;text-align:center}
+[data-mode-panel="astronaut"] .universal-gifts{--gift-ink:#e9f6ff;--gift-muted:#b8cbdc;--gift-paper:#101f35;--gift-accent:#64cce0;--gift-glow:#244c68;background:radial-gradient(ellipse at 8% 0%,#285578,transparent 46%),#101f35;border-color:#64cce044;box-shadow:0 24px 65px #0005}
+[data-mode-panel="astronaut"] .gift-card{background:#162a43;border-color:#64cce044}
+[data-mode-panel="astronaut"] .gift-card button{color:#071a2b}
+[data-mode-panel="adventurer"] .universal-gifts{--gift-ink:#34442f;--gift-muted:#65735c;--gift-paper:#fff9e9;--gift-accent:#6f985e;--gift-glow:#e4efcf;background:radial-gradient(ellipse at 8% 0%,#e4efcf,transparent 46%),#fff9e9}
+[data-mode-panel="adventurer"] .gift-card{background:#fffdf5}
+[data-mode-panel="librarian"] .universal-gifts{--gift-ink:#443523;--gift-muted:#78694f;--gift-paper:#f7eedc;--gift-accent:#98764a;--gift-glow:#ead9b9;background:repeating-linear-gradient(90deg,transparent 0 34px,#98764a08 35px 36px),radial-gradient(ellipse at 8% 0%,#ead9b9,transparent 46%),#f7eedc;border-radius:8px}
+[data-mode-panel="librarian"] .gift-card{background:#fff9ec;border-radius:8px}
+[data-mode-panel="librarian"] .gift-card button{border-radius:5px}
+@media(max-width:800px){.gifts-grid{grid-template-columns:1fr}.gift-card{min-height:0;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:15px;align-items:start;padding:17px}.gift-art{grid-row:1/3;margin:0}.gift-copy{grid-column:2}.gift-card button{grid-column:2;margin-top:12px}}
+@media(max-width:520px){.universal-gifts{width:calc(100% - 20px);padding:22px 16px;border-radius:22px}.gifts-heading{text-align:left}.gifts-heading p{margin:0}.gift-card{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:15px}.gift-art{width:44px;height:44px;border-radius:14px}.gift-copy h3{font-size:1.25rem}.gift-card button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.universal-gifts *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){.universal-gifts,.gift-card,.gift-card button{border:1px solid CanvasText}.gift-card button{color:ButtonText;background:ButtonFace}}
