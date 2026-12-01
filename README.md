@@ -297,3 +297,13 @@ San Patricio del Chañar · Neuquén · Argentina
 - La auditoría automática comprueba la presencia de los cuatro recursos nuevos, las tres secciones, los nueve botones de descarga, el orden de navegación y la sincronización de versión.
 - Se mantiene la dedicatoria final a Rosa Benita Bustos como cierre común de la experiencia.
 - La validación visual en dispositivos reales debe completarse después de la publicación; las descargas y las integraciones de terceros requieren prueba práctica en navegador.
+
+
+## Versión 5.70 · descargas más claras y auditoría tolerante a errores
+- Los tres regalitos ahora incluyen título y descripción accesibles dentro de cada SVG, además de conservar sus dimensiones y paletas según el modo elegido.
+- Se escapan los caracteres especiales del texto insertado en el SVG para evitar que un cambio editorial rompa el archivo.
+- La descarga informa que el archivo fue preparado y dónde buscarlo; no afirma que el navegador lo guardó, porque eso depende del dispositivo y de sus permisos.
+- Se refuerza la limpieza de las URL temporales y se comunica el estado de preparación a tecnologías de asistencia.
+- La auditoría estructural ya no se interrumpe si encuentra un enlace con codificación porcentual inválida.
+- La auditoría automática incorpora controles para comprobar los metadatos accesibles de los regalos, la comunicación honesta del estado de descarga y la tolerancia a fragmentos mal formados.
+- Se sincronizan versión, recursos con caché y documentación. La prueba visual y la descarga real deben verificarse en navegador y teléfono.
