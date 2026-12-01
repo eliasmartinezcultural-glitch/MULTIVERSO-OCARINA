@@ -219,7 +219,7 @@ if index_path.is_file():
     stable_css = ROOT / "assets/css/planetas-estables-550.css"
     if not stable_css.is_file():
         errors.append("Falta la capa de posiciones estables de los planetas 5.50.")
-    elif "assets/css/planetas-estables-550.css?v=5.50" not in index_html:
+    elif "assets/css/planetas-estables-550.css?v=5.60" not in index_html:
         errors.append("La capa de planetas estables 5.50 no está enlazada desde index.html.")
     else:
         stable_source = stable_css.read_text(encoding="utf-8")
@@ -233,6 +233,54 @@ if index_path.is_file():
             errors.append("La esfera del planeta no tiene neutralizadas las transformaciones de interacción.")
         if "\\\\n" in stable_source:
             errors.append("La hoja planetaria 5.50 contiene secuencias de escape de salto de línea inválidas.")
+
+# Universal journey: introduction, three door experiences, free gifts, and final dedication.
+if index_path.is_file():
+    gift_assets = (
+        "assets/css/regalos-560.css",
+        "assets/css/corrector-universal-560.css",
+        "assets/js/regalos-560.js",
+        "assets/js/corrector-universal-560.js",
+    )
+    for asset in gift_assets:
+        if not (ROOT / asset).is_file():
+            errors.append(f"Falta un recurso de la experiencia universal 5.60: {asset}")
+        if asset not in index_html:
+            errors.append(f"El recurso universal 5.60 no está conectado desde index.html: {asset}")
+    mode_blocks = re.findall(
+        r'<section class="mode-panel" data-mode-panel="(astronaut|adventurer|librarian)"[\\s\\S]*?(?=<section class="mode-panel"|<section class="simple-origin")',
+        index_html,
+    )
+    if len(mode_blocks) != 3 or set(mode_blocks) != {"astronaut", "adventurer", "librarian"}:
+        errors.append("La experiencia debe conservar exactamente los tres modos principales.")
+    for mode in ("astronaut", "adventurer", "librarian"):
+        match = re.search(
+            rf'<section class="mode-panel" data-mode-panel="{mode}"[\\s\\S]*?(?=<section class="mode-panel"|<section class="simple-origin")',
+            index_html,
+        )
+        block = match.group(0) if match else ""
+        if block.count("data-gift-section") != 1:
+            errors.append(f"El modo {mode} debe contener una sola sección de regalitos.")
+        if block.count("data-gift-download") != 3:
+            errors.append(f"El modo {mode} debe ofrecer exactamente tres regalitos descargables.")
+        if block.find("data-gift-section") < block.find("data-room-open"):
+            errors.append(f"Los regalitos del modo {mode} deben aparecer después de las puertas.")
+    if index_html.find('id="dedicatoria"') < index_html.find('data-mode-panel="librarian"'):
+        errors.append("La dedicatoria final debe aparecer después de los tres recorridos.")
+    if "no necesitás registrarte" not in index_html.lower():
+        errors.append("La sección de regalitos debe aclarar que no requiere registro ni datos personales.")
+    gifts_source = (ROOT / "assets/js/regalos-560.js").read_text(encoding="utf-8")
+    for gift_type in ("postcard", "wallpaper", "message"):
+        if f"{gift_type}:" not in gifts_source:
+            errors.append(f"Falta el regalito descargable: {gift_type}.")
+    if "createObjectURL" not in gifts_source or "data:image/svg+xml" not in gifts_source:
+        errors.append("Las descargas deben contar con mecanismo principal y respaldo compatible.")
+    corrector_source = (ROOT / "assets/js/corrector-universal-560.js").read_text(encoding="utf-8")
+    for check in ("repairGiftSections", "repairDoorFallbacks", "repairImages", "audit"):
+        if check not in corrector_source:
+            errors.append(f"El corrector universal no implementa la comprobación: {check}.")
+    if 'content="5.60"' not in index_html or 'VERSION="5.60"' not in version_source:
+        errors.append("La versión 5.60 debe estar sincronizada entre HTML y JavaScript.")
 
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
