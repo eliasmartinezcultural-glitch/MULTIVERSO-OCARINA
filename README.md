@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión de la experiencia: 5.00**  
+**Versión de la experiencia: 5.30**  
 **Portal central de Ocarina Producciones · San Patricio del Chañar, Neuquén, Argentina**
 
 > Historias, personas y territorio.  
@@ -254,3 +254,13 @@ San Patricio del Chañar · Neuquén · Argentina
 - Radio Online dirige a la página de la emisora en Zeno, no a la URL cruda del flujo de audio.
 - Los enlaces externos del portal abren en pestaña nueva y preservan el recorrido original.
 - Validación estática de los nueve destinos, estructura, referencias y enlaces; la prueba visual en navegador queda pendiente.
+
+
+## Versión 5.30 · exploración integrada dentro del Multiverso
+- Se recupera y activa el sistema de salas internas: los nueve mundos se abren como experiencias dentro del portal, con cierre y regreso al recorrido.
+- Se cargan el catálogo de proyectos y el motor de salas, junto con sus estilos específicos; antes estaban desarrollados pero no conectados a la portada.
+- Los planetas, puertas del modo aventurero y puertas de biblioteca dejan de enviar a otra pestaña y abren la sala correspondiente.
+- LIBRITO, OCARINA WILD, ¿SABÍAS QUE?, CHAÑAR HUB y CÓDIGO CERO se muestran mediante vistas integradas; OCARINA TV y YOUTUBE permiten reproducir videos dentro del portal; RADIO ONLINE conserva su reproductor interno; las redes muestran sus vistas insertables cuando la plataforma lo permite.
+- Se mantiene el acceso al proyecto original únicamente como alternativa de respaldo cuando una plataforma impide insertar o mostrar un contenido.
+- Se amplía la navegación para que las puertas funcionen desde todos los modos y no dependan de una grilla antigua que ya no está en la portada.
+- La versión se sincroniza en metadatos, recursos y documentación. La prueba visual en navegador debe completarse después de la publicación.
