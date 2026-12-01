@@ -60,16 +60,18 @@ function installBriefingClose(){
  close.addEventListener("click",closeBriefing);
  briefing.append(close);
 }
+let restoringHistory=false;
 function init(){
  document.querySelectorAll("[data-mode-panel]").forEach(installReturn);
  preservePortal();installBriefingClose();
  document.querySelectorAll("[data-mode-choice]").forEach(button=>button.addEventListener("click",()=>{
   const mode=button.dataset.modeChoice;
+  if(restoringHistory){restoringHistory=false;return;}
   try{history.pushState({ocarinaMode:mode},"","#experiencia-"+mode);}catch{}
  },{capture:true}));
  window.addEventListener("popstate",()=>{
   const mode=history.state?.ocarinaMode;
-  if(mode){document.querySelector('[data-mode-choice="'+mode+'"]')?.click();return;}
+  if(mode){restoringHistory=true;document.querySelector('[data-mode-choice="'+mode+'"]')?.click();return;}
   const active=document.querySelector(".mode-panel:not([hidden])");
   if(active)active.querySelector("[data-mode-back]")?.click();
  });
