@@ -56,7 +56,8 @@ function download(type,button){
  if(!gift){status(panel,"Este regalito no está disponible en este momento.");return;}
  const markup=svgFor(type,palette);
  const blob=new Blob([markup],{type:"image/svg+xml;charset=utf-8"});
- const canBlob=typeof URL!=="undefined"&&typeof URL.createObjectURL==="function";\n const url=canBlob?URL.createObjectURL(blob):"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(markup);
+ const canBlob=typeof URL!=="undefined"&&typeof URL.createObjectURL==="function";
+ const url=canBlob?URL.createObjectURL(blob):"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(markup);
  const link=document.createElement("a");
  link.href=url;link.download=gift.file;link.rel="noopener";
  link.style.position="fixed";link.style.left="-9999px";
