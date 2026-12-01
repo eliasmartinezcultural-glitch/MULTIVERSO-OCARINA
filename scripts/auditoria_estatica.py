@@ -219,7 +219,7 @@ if index_path.is_file():
     stable_css = ROOT / "assets/css/planetas-estables-550.css"
     if not stable_css.is_file():
         errors.append("Falta la capa de posiciones estables de los planetas 5.50.")
-    elif "assets/css/planetas-estables-550.css?v=5.60" not in index_html:
+    elif "assets/css/planetas-estables-550.css?v=5.70" not in index_html:
         errors.append("La capa de planetas estables 5.50 no está enlazada desde index.html.")
     else:
         stable_source = stable_css.read_text(encoding="utf-8")
@@ -289,7 +289,7 @@ if index_path.is_file():
         if check not in corrector_source:
             errors.append(f"El corrector universal no implementa la comprobación: {check}.")
     if 'content="5.70"' not in index_html or 'VERSION="5.70"' not in version_source:
-        errors.append("La versión 5.60 debe estar sincronizada entre HTML y JavaScript.")
+        errors.append("La versión 5.70 debe estar sincronizada entre HTML y JavaScript.")
 
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
