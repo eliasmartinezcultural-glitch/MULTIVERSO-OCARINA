@@ -206,6 +206,10 @@ if index_path.is_file():
         if match.group(1) not in project_names:
             errors.append(f"Puerta interna sin mundo registrado: {match.group(1)}")
     room_source = (ROOT / "assets/js/salas.js").read_text(encoding="utf-8")
+    if 'https://stream.zeno.fm/amfjjcz4tlgtv' in (ROOT / "assets/js/proyectos.js").read_text(encoding="utf-8"):
+        errors.append("La dirección de streaming no debe usarse como destino público de la puerta de radio.")
+    if 'Abrir la señal directa' in room_source:
+        errors.append("La sala de radio debe ofrecer la página de la emisora, no el flujo crudo.")
     for stale in ("176</b>", "205</b>", "71</b>", "47 EPISODIOS PUBLICADOS", "39</b>"):
         if stale in room_source:
             errors.append(f"Quedó una cifra de catálogo fija que debe provenir del proyecto vivo: {stale}")
