@@ -14,3 +14,6 @@
  html:focus-within{scroll-behavior:auto!important}
  *,*:before,*:after{scroll-behavior:auto!important}
 }
+
+.asset-fallback{background:linear-gradient(135deg,#d9e7dd,#f6f1e5);color:#25382e}
+.asset-fallback img[data-asset-failed="true"]{display:block;max-width:100%;min-height:100px;object-fit:contain}
