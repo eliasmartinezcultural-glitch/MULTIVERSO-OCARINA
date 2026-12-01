@@ -1,0 +1,68 @@
+/* MULTIVERSO OCARINA 5.50 · PLANETAS ESTABLES
+   La posición del planeta nunca cambia al tocar, enfocar o pasar el puntero.
+   La respuesta visual ocurre en el halo, no desplazando el objeto. */
+.planetarium-stage .planetary-system .planet{
+  transform:translate3d(-50%,-50%,0)!important;
+  transition:none!important;
+  animation:none!important;
+  will-change:auto!important;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.planetarium-stage .planet:hover,
+.planetarium-stage .planet:focus,
+.planetarium-stage .planet:focus-visible,
+.planetarium-stage .planet:active,
+.planetarium-stage .planet.is-selected{
+  transform:translate3d(-50%,-50%,0)!important;
+  filter:none!important;
+}
+.planetarium-stage .planet .planet-sphere,
+.planetarium-stage .planet:hover .planet-sphere,
+.planetarium-stage .planet:focus .planet-sphere,
+.planetarium-stage .planet:focus-visible .planet-sphere,
+.planetarium-stage .planet:active .planet-sphere,
+.planetarium-stage .planet.is-selected .planet-sphere{
+  transform:none!important;
+  transition:none!important;
+  filter:none!important;
+}
+.planetarium-stage .planet:hover .planet-sphere,
+.planetarium-stage .planet:focus-visible .planet-sphere,
+.planetarium-stage .planet.is-selected .planet-sphere{
+  box-shadow:inset -12px -9px 17px #020a1c9c,inset 6px 5px 12px #ffffff42,0 0 0 5px #8beee42b,0 0 30px var(--planet-glow)!important;
+}
+.planetarium-stage .planet:focus-visible{
+  outline:3px solid #f7d78b!important;
+  outline-offset:5px;
+  border-radius:14px;
+}
+.planetarium-stage .planet-label{
+  transform:none!important;
+  transition:none!important;
+  pointer-events:none;
+}
+.planetarium-stage .planet-open-mark{
+  pointer-events:none;
+}
+.planetarium-stage .planetary-system{
+  pointer-events:none;
+}
+.planetarium-stage .planetary-system .planet{
+  pointer-events:auto;
+}
+@media(hover:none){
+  .planetarium-stage .planet:hover .planet-sphere{
+    box-shadow:inset -12px -9px 17px #020a1c9c,inset 6px 5px 12px #ffffff42,0 0 22px var(--planet-glow)!important;
+  }
+}
+@media(max-width:600px){
+  .planetarium-stage .planet{min-width:70px;min-height:72px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .planetarium-stage .planet,
+  .planetarium-stage .planet *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+@media(forced-colors:active){
+  .planetarium-stage .planet:focus-visible{outline:3px solid Highlight!important;}
+}
