@@ -17,7 +17,7 @@ function svgFor(type,p){
  const footerY=h-(portrait?190:105);
  const lines=type==="message"?["La curiosidad también es","una forma de viajar."]:type==="wallpaper"?["El mundo siempre guarda","una historia"]:["Historias, personas","y territorio."];
  const lineY=portrait?cy+250:cy+190;
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="gift-title gift-description"><title id="gift-title">${xmlEscape(g.title)} · ${xmlEscape(p.name)}</title><desc id="gift-description">${xmlEscape(g.subtitle)}. Un regalo gratuito de Universo Ocarina, San Patricio del Chañar.</desc>
  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.bg}"/><stop offset="1" stop-color="${p.mid}"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.accent}"/><stop offset="1" stop-color="${p.mid}"/></linearGradient></defs>
  <rect width="100%" height="100%" fill="url(#bg)"/>
  <circle cx="${w*.82}" cy="${h*.16}" r="${Math.min(w,h)*.12}" fill="${p.accent}" opacity=".18"/>
