@@ -248,15 +248,17 @@ if index_path.is_file():
         if asset not in index_html:
             errors.append(f"El recurso universal 5.60 no está conectado desde index.html: {asset}")
     mode_blocks = re.findall(
-        r'<section class="mode-panel" data-mode-panel="(astronaut|adventurer|librarian)"[\\s\\S]*?(?=<section class="mode-panel"|<section class="simple-origin")',
+        r'<section class="mode-panel" data-mode-panel="(astronaut|adventurer|librarian)".*?(?=<section class="mode-panel"|<section class="simple-origin")',
         index_html,
+        re.S,
     )
     if len(mode_blocks) != 3 or set(mode_blocks) != {"astronaut", "adventurer", "librarian"}:
         errors.append("La experiencia debe conservar exactamente los tres modos principales.")
     for mode in ("astronaut", "adventurer", "librarian"):
         match = re.search(
-            rf'<section class="mode-panel" data-mode-panel="{mode}"[\\s\\S]*?(?=<section class="mode-panel"|<section class="simple-origin")',
+            rf'<section class="mode-panel" data-mode-panel="{mode}".*?(?=<section class="mode-panel"|<section class="simple-origin")',
             index_html,
+            re.S,
         )
         block = match.group(0) if match else ""
         if block.count("data-gift-section") != 1:
