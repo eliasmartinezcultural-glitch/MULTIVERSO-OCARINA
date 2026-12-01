@@ -193,6 +193,23 @@ if index_path.is_file():
     if not version_meta or not version_code or version_meta.group(1) != version_code.group(1):
         errors.append("La versión declarada en HTML y JavaScript debe coincidir.")
 
+# Integrity of the integrated presentation layer and its nine internal destinations.
+if index_path.is_file():
+    required_assets = ("assets/css/salas-540.css", "assets/js/salas-540.js")
+    for asset in required_assets:
+        if not (ROOT / asset).is_file():
+            errors.append(f"Falta la capa correctora 5.40: {asset}")
+        elif asset not in index_html:
+            errors.append(f"La capa correctora 5.40 no está conectada desde index.html: {asset}")
+    project_names = set(expected)
+    for match in re.finditer(r'data-room-open="([^"]+)"', index_html):
+        if match.group(1) not in project_names:
+            errors.append(f"Puerta interna sin mundo registrado: {match.group(1)}")
+    room_source = (ROOT / "assets/js/salas.js").read_text(encoding="utf-8")
+    for stale in ("176</b>", "205</b>", "71</b>", "47 EPISODIOS PUBLICADOS", "39</b>"):
+        if stale in room_source:
+            errors.append(f"Quedó una cifra de catálogo fija que debe provenir del proyecto vivo: {stale}")
+
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
