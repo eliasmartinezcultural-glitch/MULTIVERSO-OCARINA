@@ -33,7 +33,8 @@
 [data-mode-panel="astronaut"] .gift-card{background:#162a43;border-color:#64cce044}
 [data-mode-panel="astronaut"] .gift-card button{color:#071a2b}
 [data-mode-panel="adventurer"] .universal-gifts{--gift-ink:#34442f;--gift-muted:#65735c;--gift-paper:#fff9e9;--gift-accent:#6f985e;--gift-glow:#e4efcf;background:radial-gradient(ellipse at 8% 0%,#e4efcf,transparent 46%),#fff9e9}
-[data-mode-panel="adventurer"] .gift-card{background:#fffdf5}\n[data-mode-panel="adventurer"] .gift-card button{color:#182a1d}
+[data-mode-panel="adventurer"] .gift-card{background:#fffdf5}
+[data-mode-panel="adventurer"] .gift-card button{color:#182a1d}
 [data-mode-panel="librarian"] .universal-gifts{--gift-ink:#443523;--gift-muted:#78694f;--gift-paper:#f7eedc;--gift-accent:#98764a;--gift-glow:#ead9b9;background:repeating-linear-gradient(90deg,transparent 0 34px,#98764a08 35px 36px),radial-gradient(ellipse at 8% 0%,#ead9b9,transparent 46%),#f7eedc;border-radius:8px}
 [data-mode-panel="librarian"] .gift-card{background:#fff9ec;border-radius:8px}
 [data-mode-panel="librarian"] .gift-card button{border-radius:5px;color:#261d12}
