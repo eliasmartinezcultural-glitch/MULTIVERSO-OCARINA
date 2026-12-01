@@ -1,0 +1,74 @@
+/* 5.00 · Contraste y atmósferas inmersivas por puerta */
+:root{--space-ink:#f3f9ff;--space-muted:#c8e0ed;--adventure-ink:#263d2c;--adventure-muted:#465d42;--archive-ink:#39291e;--archive-muted:#59432e}
+.mode-panel[data-mode-panel="astronaut"]{color:var(--space-ink)!important;background:#061624!important;background-image:radial-gradient(ellipse at 15% 12%,#1b779055,transparent 36%),radial-gradient(ellipse at 90% 28%,#254e8a55,transparent 40%),linear-gradient(145deg,#061624,#0b2b43 55%,#071827)!important}
+.mode-panel[data-mode-panel="adventurer"]{color:var(--adventure-ink)!important;background:#e5edcf!important;background-image:radial-gradient(ellipse at 8% 0%,#fff9d9,transparent 40%),radial-gradient(ellipse at 92% 35%,#a8c68a66,transparent 38%),linear-gradient(155deg,#f4f1d9,#dce8c9 58%,#c5d8b3)!important}
+.mode-panel[data-mode-panel="librarian"]{color:var(--archive-ink)!important;background:#ead9bc!important;background-image:radial-gradient(ellipse at 12% 0%,#fff7e8,transparent 42%),radial-gradient(ellipse at 90% 45%,#bd936333,transparent 40%),repeating-linear-gradient(0deg,#7b583108 0 1px,transparent 1px 7px),linear-gradient(150deg,#f4e8d2,#e5d1b0 62%,#d4bd98)!important}
+/* Texto: cada sala recibe tinta propia, no hereda colores accidentales. */
+.mode-panel[data-mode-panel="astronaut"] :is(.mode-panel-head,.mode-wayfinder,.all-worlds,.mission-console,.planetarium,.mission-briefing){color:var(--space-ink)!important}
+.mode-panel[data-mode-panel="adventurer"] :is(.mode-panel-head,.mode-wayfinder,.all-worlds,.family-world,.family-banner,.storybook-expedition,.little-mission,.family-links){color:var(--adventure-ink)!important}
+.mode-panel[data-mode-panel="librarian"] :is(.mode-panel-head,.mode-wayfinder,.all-worlds,.library-world,.library-banner,.reading-room,.library-tools){color:var(--archive-ink)!important}
+.mode-panel[data-mode-panel="astronaut"] :is(h2,h3,h4,p,small,strong,label,.mode-kicker,.wayfinder-copy,.world-door,.world-door-copy,.mission-copy,.mission-readout,.mission-coordinates,.mission-signal,.planetarium-heading,.planet-label,.planetarium-caption,.planetarium-hint,.briefing-copy){color:var(--space-ink)!important}
+.mode-panel[data-mode-panel="adventurer"] :is(h2,h3,h4,p,small,strong,label,.mode-kicker,.wayfinder-copy,.world-door,.world-door-copy,.family-banner,.storybook-title,.adventure-steps,.little-mission-copy,.family-link){color:var(--adventure-ink)!important}
+.mode-panel[data-mode-panel="librarian"] :is(h2,h3,h4,p,small,strong,label,.mode-kicker,.wayfinder-copy,.world-door,.world-door-copy,.library-banner,.reading-room,.library-tools){color:var(--archive-ink)!important}
+.mode-panel[data-mode-panel="astronaut"] .mode-panel-head{background:linear-gradient(115deg,#061c31f5,#164a67f2)!important;border:1px solid #8ce8f577!important;box-shadow:0 18px 55px #020a18aa,inset 0 1px #ffffff20}
+.mode-panel[data-mode-panel="adventurer"] .mode-panel-head{background:linear-gradient(115deg,#fffbedf5,#e1edcef5)!important;border:1px solid #8da477!important;box-shadow:0 16px 42px #49633b20,inset 0 1px #fff}
+.mode-panel[data-mode-panel="librarian"] .mode-panel-head{background:linear-gradient(115deg,#fff8eaf5,#e8d5b5f5)!important;border:1px solid #ad8b60!important;box-shadow:0 16px 42px #684a2a20,inset 0 1px #fff}
+.mode-panel[data-mode-panel="astronaut"] :is(.mode-wayfinder,.all-worlds){background:linear-gradient(145deg,#061b2df5,#103954f5)!important;border-color:#61cce5!important}
+.mode-panel[data-mode-panel="adventurer"] :is(.mode-wayfinder,.all-worlds){background:linear-gradient(145deg,#fffbedf5,#e5efcff5)!important;border-color:#93a77b!important}
+.mode-panel[data-mode-panel="librarian"] :is(.mode-wayfinder,.all-worlds){background:linear-gradient(145deg,#fff9edf5,#ead9bdf5)!important;border-color:#b18f64!important}
+.mode-panel[data-mode-panel="astronaut"] .world-door{background:linear-gradient(125deg,#164361,#09263c)!important;border-color:#66cce5!important;color:#f4fbff!important;box-shadow:0 10px 28px #020c1d77,inset 0 1px #ffffff20}
+.mode-panel[data-mode-panel="adventurer"] .world-door{background:linear-gradient(125deg,#fffef3,#e6efd6)!important;border-color:#9bad82!important;color:#263d2c!important;box-shadow:0 10px 26px #405b351b,inset 0 1px #fff}
+.mode-panel[data-mode-panel="librarian"] .world-door{background:linear-gradient(125deg,#fffaf0,#ecddc5)!important;border-color:#b89a70!important;color:#39291e!important;box-shadow:0 10px 26px #62472c18,inset 0 1px #fff}
+.mode-panel[data-mode-panel="astronaut"] .world-door-copy small{color:#c6e2ef!important;opacity:1}
+.mode-panel[data-mode-panel="adventurer"] .world-door-copy small{color:#4b6246!important;opacity:1}
+.mode-panel[data-mode-panel="librarian"] .world-door-copy small{color:#624b34!important;opacity:1}
+.mode-panel[data-mode-panel="astronaut"] :is(.family-banner,.library-banner,.reading-room){background:#0c2b43!important;border:1px solid #65cde2!important;color:var(--space-ink)!important}
+.mode-panel[data-mode-panel="adventurer"] :is(.family-banner,.little-mission,.family-link){background:linear-gradient(135deg,#fffdf0,#e8f0d9)!important;border:1px solid #99ad80!important;color:var(--adventure-ink)!important}
+.mode-panel[data-mode-panel="librarian"] :is(.library-banner,.reading-room,.library-tools){background:linear-gradient(135deg,#fffaf0,#f0e2c9)!important;border:1px solid #b89a70!important;color:var(--archive-ink)!important}
+.mode-panel[data-mode-panel="adventurer"] :is(.family-link small,.little-mission p){color:#465d42!important;opacity:1}
+.mode-panel[data-mode-panel="librarian"] :is(.reading-room small,.library-tools small){color:#59432e!important;opacity:1}
+.mode-panel[data-mode-panel="astronaut"] :is(input,textarea,select){background:#061a2b!important;color:#f3f9ff!important;border:1px solid #68cfe6!important}
+.mode-panel[data-mode-panel="adventurer"] :is(input,textarea,select){background:#fffdf0!important;color:#263d2c!important;border:1px solid #8da477!important}
+.mode-panel[data-mode-panel="librarian"] :is(input,textarea,select){background:#fffaf0!important;color:#39291e!important;border:1px solid #a9875b!important}
+.mode-panel :is(input,textarea,select)::placeholder{color:currentColor!important;opacity:.72!important}
+.mode-panel :is(button,a,input,textarea,select):focus-visible{outline:3px solid #e4b95f!important;outline-offset:3px!important}
+.mode-panel[data-mode-panel="astronaut"] .mission-console{border:1px solid #4bbbd766;border-radius:18px;background:linear-gradient(130deg,#061a2b,#103b56 60%,#071d31)!important;box-shadow:0 25px 70px #020b18aa,inset 0 1px #a9e9f333}
+.mode-panel[data-mode-panel="astronaut"] .planetarium-stage{border:1px solid #70d9ef55;box-shadow:0 0 80px #38b9df22,inset 0 0 80px #061222aa}
+.mode-panel[data-mode-panel="astronaut"] .planetarium-heading,.mode-panel[data-mode-panel="astronaut"] .planetarium-heading h2{color:#f2faff!important}
+.mode-panel[data-mode-panel="astronaut"] :is(.planetarium-heading p,.planetarium-caption,.planetarium-hint){color:#c7e2ed!important}
+.mode-panel[data-mode-panel="adventurer"] .storybook-expedition{border:1px solid #8ea77b!important;border-radius:22px!important;background:#f8f4df;box-shadow:0 22px 60px #45613b30,inset 0 1px #fff}
+.mode-panel[data-mode-panel="adventurer"] .storybook-title{padding:14px 18px;border-radius:14px;background:#fff9e8ef;box-shadow:0 10px 30px #3f59302a}
+.mode-panel[data-mode-panel="adventurer"] .adventure-steps{background:#fffbed;border:1px solid #a6b78b;border-radius:0 0 16px 16px}
+.mode-panel[data-mode-panel="librarian"] .reading-room{background:repeating-linear-gradient(0deg,#fffaf0,#fffaf0 38px,#e6d7c0 39px)!important;box-shadow:0 22px 60px #61472d20,inset 0 1px #fff}
+.mode-panel[data-mode-panel="librarian"] .library-tools,.mode-panel[data-mode-panel="librarian"] .library-banner{box-shadow:0 12px 30px #61472d15,inset 0 1px #fff}
+.mode-panel .wayfinder-search-status{color:inherit!important;opacity:.88}
+.mode-panel .world-door[hidden]{display:none!important}
+/* Tarjetas de entrada: letras siempre separadas de la ilustración por una base oscura. */
+.mode-card .mode-number{color:#fff1c9!important;text-shadow:0 2px 8px #06131dcc}
+.mode-card h3{color:#fff!important;text-shadow:0 3px 16px #06131de8}
+.mode-card .mode-audience{color:#fff7e8!important;text-shadow:0 2px 10px #06131de8}
+.mode-card p{color:#f4f7f3!important;text-shadow:0 2px 10px #06131de8}
+.mode-card .mode-cta{color:#fff!important;background:#071a2bdc!important;border:1px solid #ffffffb0!important;box-shadow:0 7px 22px #020a1880}
+.mode-card.astronaut .mode-cta{background:#07324bef!important;border-color:#91e6f4!important}
+.mode-card.adventurer .mode-cta{background:#294a32f2!important;border-color:#f7e7b9!important}
+.mode-card.librarian .mode-cta{background:#39271cf2!important;border-color:#f0d4a4!important}
+.mode-card :is(h3,p,.mode-audience,.mode-number,.mode-cta){position:relative;z-index:4}
+.mode-panel :is(.mode-switch,.mode-sound-toggle,.wayfinder-map){font-weight:850;box-shadow:0 5px 18px #06111d18}
+.mode-panel[data-mode-panel="astronaut"] :is(.mode-switch,.mode-sound-toggle,.wayfinder-map){background:#0b3149!important;color:#effbff!important;border-color:#77d7ec!important}
+.mode-panel[data-mode-panel="adventurer"] :is(.mode-switch,.mode-sound-toggle,.wayfinder-map){background:#fffbed!important;color:#29402e!important;border-color:#91a77a!important}
+.mode-panel[data-mode-panel="librarian"] :is(.mode-switch,.mode-sound-toggle,.wayfinder-map){background:#fff8e9!important;color:#493522!important;border-color:#b18f64!important}
+@media(max-width:700px){.mode-panel .world-door-copy{min-width:0}.mode-panel .world-door-copy strong,.mode-panel .world-door-copy small{overflow-wrap:anywhere}.mode-card{min-height:430px}}
+@media(prefers-reduced-motion:no-preference){
+ .mode-panel[data-mode-panel="astronaut"] .planetarium-stage .planet{animation:ocarina-planet-glow 7s ease-in-out infinite alternate}
+ .mode-panel[data-mode-panel="astronaut"] .planetarium-stage .planet:nth-child(2n){animation-delay:-3s}
+ .mode-panel[data-mode-panel="adventurer"] .storybook-sun{animation:ocarina-sun-glow 5s ease-in-out infinite alternate}
+ .mode-panel[data-mode-panel="adventurer"] .storybook-cloud{animation:ocarina-cloud-drift 36s linear infinite alternate}
+ .mode-panel[data-mode-panel="adventurer"] .storybook-mascot{animation:ocarina-mascot-bob 3.8s ease-in-out infinite}
+ .mode-panel[data-mode-panel="librarian"] .library-illustration{filter:drop-shadow(0 12px 16px #76512b35)}
+}
+@keyframes ocarina-planet-glow{from{filter:drop-shadow(0 0 5px #68d7f355)}to{filter:drop-shadow(0 0 19px #68d7f399)}}
+@keyframes ocarina-sun-glow{from{filter:drop-shadow(0 0 4px #efc76b66)}to{filter:drop-shadow(0 0 20px #efc76baa)}}
+@keyframes ocarina-cloud-drift{from{transform:translateX(-8px)}to{transform:translateX(18px)}}
+@keyframes ocarina-mascot-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.mode-panel[data-mode-panel="astronaut"] .planetarium-stage .planet,.mode-panel[data-mode-panel="adventurer"] .storybook-sun,.mode-panel[data-mode-panel="adventurer"] .storybook-cloud,.mode-panel[data-mode-panel="adventurer"] .storybook-mascot{animation:none!important}}
+@media(forced-colors:active){.mode-panel :is(button,a,input,textarea,select,.world-door){forced-color-adjust:auto;color:CanvasText!important;background:Canvas!important;border:1px solid CanvasText!important}}
