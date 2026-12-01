@@ -1,0 +1,115 @@
+/* MULTIVERSO OCARINA 5.40 · dirección de arte, orientación y continuidad de sala */
+.world-room{width:min(1180px,calc(100vw - 30px));max-width:1180px;max-height:min(95dvh,1120px);border:1px solid color-mix(in srgb,var(--room-accent),transparent 58%);border-radius:30px;overflow:hidden;background:var(--room-bg);box-shadow:0 36px 120px #09151070}
+.world-room .room-content{max-height:min(95dvh,1120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.world-room .room-hero{position:relative;isolation:isolate;min-height:290px;overflow:hidden;grid-template-columns:minmax(220px,.78fr) minmax(0,1.22fr);gap:clamp(20px,4vw,54px);padding:clamp(28px,4vw,48px) clamp(22px,5vw,62px) 30px;background:radial-gradient(ellipse at 18% 12%,color-mix(in srgb,var(--room-accent),transparent 70%),transparent 52%),linear-gradient(130deg,var(--room-bg),var(--room-paper))}
+.world-room .room-hero:after{content:"";position:absolute;z-index:-1;right:-8%;top:-40%;width:42%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--room-accent),transparent 80%);border-radius:50%;box-shadow:0 0 0 26px color-mix(in srgb,var(--room-accent),transparent 94%),0 0 0 58px color-mix(in srgb,var(--room-accent),transparent 96%)}
+.world-room .room-art{height:clamp(180px,22vw,260px);border-radius:26px 52% 26px 52%;box-shadow:0 22px 55px #15271b22}
+.world-room .room-world-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.84;mix-blend-mode:multiply}
+.world-room.theme-cinema .room-world-image{mix-blend-mode:normal;opacity:.9}
+.world-room.theme-channel .room-world-image{mix-blend-mode:multiply}
+.world-room .room-heading{z-index:1}
+.world-room .room-universe{display:inline-flex;align-items:center;gap:8px;margin-bottom:13px;padding:7px 11px;border:1px solid color-mix(in srgb,var(--room-accent),transparent 65%);border-radius:999px;background:color-mix(in srgb,var(--room-paper),transparent 12%);color:var(--room-muted);font-size:.58rem;font-weight:900;letter-spacing:.16em}
+.world-room .room-kicker{font-size:.68rem;letter-spacing:.2em}
+.world-room .room-heading h2{font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:.92;text-wrap:balance}
+.world-room .room-headline{max-width:520px;font-size:clamp(1rem,1.8vw,1.22rem);font-weight:600}
+.room-journey-bar{position:relative;z-index:3;display:grid;grid-template-columns:minmax(145px,.7fr) minmax(90px,.55fr) minmax(0,1.35fr);align-items:center;gap:16px;margin:0;padding:15px clamp(18px,4vw,46px);border-top:1px solid color-mix(in srgb,var(--room-accent),transparent 82%);border-bottom:1px solid color-mix(in srgb,var(--room-accent),transparent 82%);background:color-mix(in srgb,var(--room-paper),var(--room-bg) 24%)}
+.room-journey-identity{display:grid;gap:3px;min-width:0}
+.room-journey-kicker{color:var(--room-muted);font-size:.55rem;font-weight:900;letter-spacing:.16em}
+.room-journey-current{overflow:hidden;color:var(--room-deep);font-size:.84rem;letter-spacing:.02em;text-overflow:ellipsis;white-space:nowrap}
+.room-journey-progress{display:grid;gap:5px;min-width:0}
+.room-journey-track{height:5px;overflow:hidden;border-radius:99px;background:color-mix(in srgb,var(--room-accent),transparent 84%)}
+.room-journey-fill{display:block;height:100%;border-radius:inherit;background:var(--room-accent);transition:width .35s ease}
+.room-journey-count{color:var(--room-muted);font-size:.57rem;font-variant-numeric:tabular-nums;text-align:right}
+.room-journey-actions{display:flex;justify-content:flex-end;align-items:center;gap:7px;flex-wrap:wrap}
+.room-journey-step,.room-journey-all{min-height:38px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--room-accent),transparent 68%);border-radius:999px;background:var(--room-paper);color:var(--room-ink);font:700 .68rem/1.2 "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.room-journey-step:hover,.room-journey-all:hover{transform:translateY(-2px);border-color:var(--room-accent)}
+.room-journey-next{background:var(--room-deep);color:var(--room-bg);border-color:var(--room-deep)}
+.room-journey-step:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.room-journey-all{background:transparent}
+.world-room .room-body{padding:clamp(20px,3vw,34px) clamp(18px,5vw,62px) 42px}
+.world-room .room-experience{position:relative;min-width:0;margin:0 auto 24px}
+.world-room .experience-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;color:var(--room-muted);font-size:.62rem;font-weight:900;letter-spacing:.12em}
+.world-room .experience-topline b{color:var(--room-accent)}
+.world-room .library-intro,.world-room .tv-cinema-heading,.world-room .wild-direct-heading,.world-room .quiz-universe-heading,.world-room .hub-room-heading,.world-room .zero-room-heading,.world-room .channel-simple-head,.world-room .social-gallery-heading{max-width:900px;margin:0 auto 20px}
+.world-room .library-intro h3,.world-room .tv-cinema-heading h3,.world-room .wild-direct-heading h3,.world-room .quiz-universe-heading h3,.world-room .hub-room-heading h3,.world-room .zero-room-heading h3,.world-room .channel-simple-head h3,.world-room .social-gallery-heading h3{font-size:clamp(1.55rem,3vw,2.3rem);line-height:1.08;text-wrap:balance}
+.world-room .library-intro p,.world-room .tv-cinema-heading p,.world-room .wild-direct-heading p,.world-room .quiz-universe-heading p,.world-room .hub-room-heading p,.world-room .zero-room-heading p,.world-room .channel-simple-head p,.world-room .social-gallery-heading p{max-width:700px;line-height:1.7}
+.world-room .room-bridge,.world-room .room-value-gift{margin-top:22px;padding:clamp(17px,3vw,28px);border-radius:22px;border:1px solid color-mix(in srgb,var(--room-accent),transparent 78%);background:var(--room-paper);box-shadow:0 12px 32px #1b2b2010}
+.world-room .room-bridge-head h3,.world-room .value-gift-copy h3{font-size:clamp(1.35rem,2.5vw,1.9rem);line-height:1.12;text-wrap:balance}
+.world-room .room-bridge-head p,.world-room .value-gift-copy p{max-width:780px;line-height:1.72}
+.world-room .room-bridge-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.world-room .room-bridge-links a,.world-room .room-complete-link,.world-room .room-share-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:11px 16px;border:1px solid color-mix(in srgb,var(--room-accent),transparent 68%);border-radius:999px;background:color-mix(in srgb,var(--room-accent),var(--room-paper) 90%);color:var(--room-deep);font-size:.73rem;font-weight:800;text-decoration:none;cursor:pointer}
+.world-room .room-bridge-links a:hover,.world-room .room-complete-link:hover,.world-room .room-share-link:hover{border-color:var(--room-accent);transform:translateY(-2px)}
+.world-room .room-bridge-next{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;min-height:60px;margin-top:18px;padding:14px 17px;border:0;border-radius:16px;background:var(--room-deep);color:var(--room-bg);text-align:left;cursor:pointer}
+.world-room .room-bridge-next span{font-size:.56rem;letter-spacing:.14em;opacity:.75}
+.world-room .room-bridge-next b{font-size:.8rem}
+.world-room .room-complete{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:26px;padding:clamp(18px,3vw,26px);border:1px solid color-mix(in srgb,var(--room-accent),transparent 62%);border-radius:22px;background:linear-gradient(125deg,color-mix(in srgb,var(--room-accent),var(--room-paper) 90%),var(--room-paper))}
+.world-room .room-complete-copy{display:grid;gap:8px}
+.world-room .room-complete-copy>span:first-child{color:var(--room-muted);font-size:.58rem;font-weight:900;letter-spacing:.15em}
+.world-room .room-complete-copy h3{margin:0;color:var(--room-deep);font:clamp(1.3rem,2.4vw,1.8rem)/1.1 "DM Serif Display",Georgia,serif}
+.world-room .room-complete-link{flex:none;background:var(--room-deep);color:var(--room-bg);border-color:var(--room-deep)}
+.world-room .room-embed-help{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0 22px;padding:12px 15px;border:1px dashed color-mix(in srgb,var(--room-accent),transparent 55%);border-radius:13px;background:var(--room-paper);color:var(--room-muted)}
+.world-room .room-embed-help-copy{font-size:.7rem;line-height:1.5}
+.world-room .room-embed-help-link{flex:none;color:var(--room-deep);font-size:.7rem;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.world-room .experience-frame,.world-room .quiz-inline-frame,.world-room .hub-inline-frame,.world-room .zero-inline-frame{border-color:color-mix(in srgb,var(--room-accent),transparent 68%);border-radius:19px;box-shadow:0 18px 45px #14251c18}
+.world-room .video-screen{border-radius:19px;box-shadow:0 18px 45px #10191530}
+.world-room .video-choices,.world-room .channel-video-list{gap:10px}
+.world-room .video-choice{min-height:72px;border-radius:14px}
+.world-room .video-choice:focus-visible,.world-room button:focus-visible,.world-room a:focus-visible{outline:3px solid var(--room-accent);outline-offset:3px}
+.world-room.theme-cinema{background:linear-gradient(160deg,#171b1c,#282725);--room-bg:#1b2021;--room-paper:#292e2f;--room-ink:#f3ede4;--room-muted:#c1b8aa;--room-accent:#c99a68;--room-deep:#f1d6b5}
+.world-room.theme-cinema .room-hero{background:radial-gradient(ellipse at 15% 15%,#b98d5c35,transparent 50%),linear-gradient(130deg,#1c2021,#30302d)}
+.world-room.theme-cinema .room-art{background:radial-gradient(circle at 50% 45%,#e3bd8855,transparent 40%),linear-gradient(145deg,#3d3932,#181b1c)}
+.world-room.theme-cinema .room-world-image{mix-blend-mode:screen;opacity:.72}
+.world-room.theme-wild .room-hero{background:radial-gradient(ellipse at 15% 15%,#779c5933,transparent 55%),linear-gradient(130deg,#e7efe0,#f8f9ed)}
+.world-room.theme-wild .room-art{background:radial-gradient(ellipse at 50% 90%,#789a5b77,transparent 52%),linear-gradient(145deg,#e4efdb,#cadfc5)}
+.world-room.theme-library .room-hero{background:repeating-linear-gradient(90deg,transparent 0 22px,#9c80510b 23px 24px),linear-gradient(130deg,#eee4cf,#fffaf0)}
+.world-room.theme-library .room-art{background:repeating-linear-gradient(90deg,#8c70411c 0 15px,transparent 16px 31px),linear-gradient(145deg,#e4d4b6,#f9f0dc)}
+.world-room.theme-curiosity .room-hero{background:radial-gradient(circle at 80% 20%,#bca3dc44,transparent 32%),linear-gradient(130deg,#eee6f6,#fffaff)}
+.world-room.theme-curiosity .room-art{background:radial-gradient(circle at 28% 24%,#fff 0 5%,transparent 6%),radial-gradient(circle at 72% 66%,#c5afe0 0 12%,transparent 13%),linear-gradient(140deg,#ded1ee,#faf3ff)}
+.world-room.theme-hub .room-hero{background:radial-gradient(circle at 80% 20%,#6f9da833,transparent 34%),linear-gradient(130deg,#dcebed,#f8fcfc)}
+.world-room.theme-hub .room-art{background:radial-gradient(circle at 50% 50%,#fff 0 6%,transparent 7%),radial-gradient(circle at 20% 20%,#6f9da8 0 3px,transparent 4px),linear-gradient(145deg,#d0e5e9,#f7fbfa)}
+.world-room.theme-safety .room-hero{background:linear-gradient(135deg,#dce7f1,#f8fbfe)}
+.world-room.theme-safety .room-art{background:radial-gradient(circle at 50% 50%,#fff 0 10%,transparent 11%),linear-gradient(145deg,#d1e0ed,#f9fbfd)}
+.world-room.theme-channel .room-hero{background:radial-gradient(circle at 80% 20%,#d28b7a33,transparent 35%),linear-gradient(130deg,#f1ded9,#fff8f5)}
+.world-room.theme-channel .room-art{background:radial-gradient(circle at 50% 50%,#fff 0 14%,transparent 15%),linear-gradient(145deg,#e6bdb4,#fff5f0)}
+.world-room.theme-radio .room-hero{background:repeating-radial-gradient(ellipse at 20% 50%,transparent 0 20px,#bd945418 21px 22px),linear-gradient(130deg,#eee1c4,#fff9ed)}
+.world-room.theme-radio .room-art{background:repeating-radial-gradient(ellipse at center,transparent 0 12px,#bd945433 13px 14px),linear-gradient(140deg,#54442d,#9a7746)}
+.world-room.theme-social .room-hero{background:radial-gradient(circle at 80% 20%,#b59bd333,transparent 35%),linear-gradient(130deg,#e9dff0,#fffaff)}
+.world-room.theme-social .room-art{background:radial-gradient(circle at 50% 50%,#fff 0 8%,transparent 9%),linear-gradient(145deg,#d7c5e8,#fff4fb)}
+.world-room.theme-cinema .room-journey-bar{background:#222829;border-color:#5d554a}
+.world-room.theme-cinema .room-journey-current{color:#f1d6b5}
+.world-room.theme-cinema .room-journey-step,.world-room.theme-cinema .room-journey-all{background:#303536;color:#f3e9dc;border-color:#76644f}
+.world-room.theme-cinema .room-journey-next{background:#c99a68;color:#211c18;border-color:#c99a68}
+.world-room.theme-cinema .room-bridge,.world-room.theme-cinema .room-value-gift,.world-room.theme-cinema .room-complete{background:#292e2f;border-color:#625747}
+.world-room.theme-cinema .room-complete-copy h3{color:#f1d6b5}
+.world-room.theme-cinema .room-bridge-links a{background:#343a3b;color:#f1d6b5}
+.world-room.theme-cinema .room-complete-link{background:#c99a68;color:#201c17}
+.world-room.theme-cinema .room-embed-help{background:#292e2f;border-color:#76644f;color:#d6cbbd}
+@media(max-width:760px){
+ .world-room{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+ .world-room .room-content{max-height:100dvh}
+ .world-room .room-hero{grid-template-columns:1fr;min-height:0;gap:12px;padding:27px 18px 20px}
+ .world-room .room-art{height:150px;width:min(100%,260px);margin:0 auto}
+ .world-room .room-heading{text-align:center;padding:7px 0}
+ .world-room .room-heading h2{font-size:clamp(2.55rem,12vw,3.8rem)}
+ .room-journey-bar{grid-template-columns:1fr auto;gap:10px;padding:12px 14px}
+ .room-journey-progress{grid-column:1/-1;grid-row:2}
+ .room-journey-actions{grid-column:1/-1;justify-content:stretch}
+ .room-journey-step,.room-journey-all{flex:1;min-width:0;min-height:42px}
+ .world-room .room-body{padding:18px 14px 32px}
+ .world-room .room-complete{align-items:stretch;flex-direction:column}
+ .world-room .room-complete-link{width:100%}
+ .world-room .room-embed-help{align-items:stretch;flex-direction:column}
+ .world-room .room-embed-help-link{min-height:40px;display:flex;align-items:center}
+}
+@media(max-width:420px){
+ .world-room .room-heading h2{font-size:2.55rem}
+ .room-journey-actions{gap:6px}
+ .room-journey-step,.room-journey-all{padding:8px 9px;font-size:.62rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-room *, .world-room *:before,.world-room *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(forced-colors:active){
+ .room-journey-bar,.room-embed-help,.world-room .room-bridge,.world-room .room-complete{border:1px solid CanvasText}
+ .room-journey-step,.room-journey-all,.room-embed-help-link{color:LinkText;border:1px solid ButtonText}
+}
