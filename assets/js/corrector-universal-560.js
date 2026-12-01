@@ -23,7 +23,7 @@ function repairGiftSections(){
 }
 function repairDoorFallbacks(){
  const projects=Array.isArray(window.OCARINA_PROJECTS)?window.OCARINA_PROJECTS:[];
- $$("[data-room-open]").forEach(link=>{
+ $("a[data-room-open]").forEach(link=>{
   const project=projects.find(item=>item.name===link.dataset.roomOpen);
   if(!project||!project.url)return;
   if(!link.getAttribute("href")||link.getAttribute("href")==="#modo-selector")link.setAttribute("href",project.url);
