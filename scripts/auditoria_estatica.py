@@ -214,6 +214,26 @@ if index_path.is_file():
         if stale in room_source:
             errors.append(f"Quedó una cifra de catálogo fija que debe provenir del proyecto vivo: {stale}")
 
+# The orbital map must keep each planet anchored through every interaction state.
+if index_path.is_file():
+    stable_css = ROOT / "assets/css/planetas-estables-550.css"
+    if not stable_css.is_file():
+        errors.append("Falta la capa de posiciones estables de los planetas 5.50.")
+    elif "assets/css/planetas-estables-550.css?v=5.50" not in index_html:
+        errors.append("La capa de planetas estables 5.50 no está enlazada desde index.html.")
+    else:
+        stable_source = stable_css.read_text(encoding="utf-8")
+        required_states = (":hover", ":focus-visible", ":active", ".is-selected")
+        for state in required_states:
+            if state not in stable_source:
+                errors.append(f"La capa planetaria 5.50 no contempla el estado {state}.")
+        if "transform:translate3d(-50%,-50%,0)!important" not in stable_source:
+            errors.append("La capa planetaria 5.50 no conserva el anclaje central de cada planeta.")
+        if "transform:none!important" not in stable_source:
+            errors.append("La esfera del planeta no tiene neutralizadas las transformaciones de interacción.")
+        if "\\\\n" in stable_source:
+            errors.append("La hoja planetaria 5.50 contiene secuencias de escape de salto de línea inválidas.")
+
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
