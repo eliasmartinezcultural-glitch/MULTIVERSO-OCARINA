@@ -51,6 +51,16 @@ function enhance(){
 }
 const observer=new MutationObserver(enhance);observer.observe(document.documentElement,{subtree:true,childList:true});
 document.addEventListener("click",event=>{
+ const section=event.target.closest?.("[data-librito-path]");
+ const video=event.target.closest?.("[data-video-id],[data-channel-video]");
+ if(!section&&!video)return;
+ requestAnimationFrame(()=>{
+  const dialog=document.getElementById("worldDialog");
+  if(section){const frame=dialog?.querySelector("#libritoFrame");const link=frame?.closest(".experience-frame")?.nextElementSibling?.querySelector(".room-embed-help-link");if(frame&&link){link.href=frame.src;link.textContent="Abrir esta sección de LIBRITO ↗";}}
+  if(video){const frame=dialog?.querySelector("#ocarinaVideoFrame,#channelVideoFrame");const link=frame?.closest(".video-screen")?.nextElementSibling?.querySelector(".room-embed-help-link");if(frame&&link){const match=frame.src.match(/\/embed\/([\w-]{11})/);if(match){link.href="https://www.youtube.com/watch?v="+match[1];link.textContent="Ver este video en YouTube ↗";}}}
+ });
+},true);
+document.addEventListener("click",event=>{
  const link=event.target.closest?.("a[href]");if(!link||link.hasAttribute("data-room-open"))return;
  let url;try{url=new URL(link.href,location.href);}catch{return;}
  const active=currentName();
