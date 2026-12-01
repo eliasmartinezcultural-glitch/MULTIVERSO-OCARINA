@@ -1,0 +1,37 @@
+/* 5.20 · Reparación directa del mapa planetario y enlaces de destino */
+.planetarium-heading h2{display:block;margin:12px 0 9px;color:#f1fcff!important;font:800 clamp(1.9rem,4.8vw,3.5rem)/1.04 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.045em;text-align:center}
+.planetarium-heading h2 em{color:#8ee9ff!important;font-style:normal}
+.planetarium-stage{isolation:isolate;touch-action:pan-y}
+.planetary-system{z-index:4;pointer-events:none}
+.planetary-system .planet{pointer-events:auto;display:flex;align-items:center;justify-content:flex-start;min-width:76px;min-height:76px;text-decoration:none!important;color:#e9faff!important;touch-action:manipulation;cursor:pointer;z-index:5}
+.planetary-system .planet:visited{color:#e9faff!important}
+.planetary-system .planet-open-mark{position:absolute;right:2px;top:0;display:grid;place-items:center;width:20px;height:20px;border:1px solid #b9f5ff88;border-radius:50%;background:#06243beF;color:#fff;font:900 .72rem/1 system-ui,sans-serif;opacity:.92;box-shadow:0 3px 10px #0007}
+.planetary-system .planet-label{display:block;max-width:130px;white-space:normal;line-height:1.2;pointer-events:none}
+.planetary-system .planet:hover,.planetary-system .planet:focus-visible,.planetary-system .planet.is-selected{z-index:9}
+.planetarium-hint{display:block;max-width:740px;margin:14px auto 0;padding:13px 18px;border:1px solid #68d5e888;border-radius:14px;background:linear-gradient(120deg,#071d30,#103d56);color:#eafaff!important;font-size:.88rem;font-weight:750;line-height:1.5;text-align:center;box-shadow:0 10px 28px #0004}
+.planetarium-hint:before{content:"↗";display:inline-grid;place-items:center;width:24px;height:24px;margin-right:9px;border:1px solid #8ee9ff88;border-radius:50%;color:#8ee9ff}
+.planetarium .planet:focus-visible{outline:3px solid #f7d78b!important;outline-offset:5px}
+.planetarium .planet:active .planet-sphere{transform:scale(1.08)}
+.mode-panel[data-mode-panel="astronaut"] .planetarium .planet-label{color:#f2fbff!important;background:#041a2df2!important;border-color:#91e9f4!important}
+.mode-panel[data-mode-panel="astronaut"] .planetarium-hint{color:#effbff!important}
+@media(max-width:600px){
+ .planetarium{padding:13px 10px!important}
+ .planetarium-stage{height:clamp(470px,142vw,610px)!important;margin-top:12px}
+ .planetary-system .planet{width:74px;min-width:70px;min-height:72px;padding:5px 1px;gap:6px}
+ .planetary-system .planet-sphere{width:44px}
+ .planetary-system .planet-label{max-width:78px;padding:5px 4px;font-size:.53rem;white-space:normal}
+ .planetary-system .planet-open-mark{right:0;top:0;width:18px;height:18px;font-size:.65rem}
+ .planetarium-hint{font-size:.82rem;padding:12px 13px}
+}
+@media(max-width:390px){
+ .planetary-system .planet{width:68px;min-width:66px}
+ .planetary-system .planet-sphere{width:40px}
+ .planetary-system .planet-label{font-size:.49rem;max-width:70px}
+ .planet-library,.planet-social,.planet-hub{left:50%!important}
+ .planet-cinema,.planet-curiosity{left:84%!important}
+ .planet-wild{left:88%!important}
+ .planet-safety,.planet-radio{left:16%!important}
+ .planet-channel{left:12%!important}
+}
+@media(prefers-reduced-motion:reduce){.planetary-system .planet-sphere{transition:none!important}}
+@media(forced-colors:active){.planetarium .planet{forced-color-adjust:auto;color:LinkText!important;border:1px solid LinkText!important}.planetarium-hint{forced-color-adjust:auto;color:CanvasText!important;background:Canvas!important}}
