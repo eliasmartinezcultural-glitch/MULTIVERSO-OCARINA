@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión de la experiencia: 5.30**  
+**Versión de la experiencia: 5.40**  
 **Portal central de Ocarina Producciones · San Patricio del Chañar, Neuquén, Argentina**
 
 > Historias, personas y territorio.  
@@ -256,7 +256,7 @@ San Patricio del Chañar · Neuquén · Argentina
 - Validación estática de los nueve destinos, estructura, referencias y enlaces; la prueba visual en navegador queda pendiente.
 
 
-## Versión 5.30 · exploración integrada dentro del Multiverso
+## Versión 5.40 · exploración integrada dentro del Multiverso
 - Se recupera y activa el sistema de salas internas: los nueve mundos se abren como experiencias dentro del portal, con cierre y regreso al recorrido.
 - Se cargan el catálogo de proyectos y el motor de salas, junto con sus estilos específicos; antes estaban desarrollados pero no conectados a la portada.
 - Los planetas, puertas del modo aventurero y puertas de biblioteca dejan de enviar a otra pestaña y abren la sala correspondiente.
@@ -264,3 +264,14 @@ San Patricio del Chañar · Neuquén · Argentina
 - Se mantiene el acceso al proyecto original únicamente como alternativa de respaldo cuando una plataforma impide insertar o mostrar un contenido.
 - Se amplía la navegación para que las puertas funcionen desde todos los modos y no dependan de una grilla antigua que ya no está en la portada.
 - La versión se sincroniza en metadatos, recursos y documentación. La prueba visual en navegador debe completarse después de la publicación.
+
+
+## Versión 5.40 · salas inmersivas, rutas corregidas y capa de estabilidad
+- Se unifica la navegación de sala: orientación de recorrido, progreso entre los nueve mundos y accesos anterior/siguiente, sin perder el botón de cierre.
+- Los enlaces a la raíz de otro proyecto del universo se convierten en navegación interna; las subpáginas documentales y los enlaces de respaldo conservan su comportamiento explícito.
+- La radio publica como destino la página de la emisora en Zeno; la URL de streaming queda reservada para el reproductor de audio.
+- Se eliminan cifras de catálogo antiguas o no sincronizadas de las salas. El contenido vivo de cada proyecto es la referencia.
+- Cada marco integrado incorpora una salida de respaldo contextual si el proveedor bloquea la inserción o el navegador no muestra el contenido.
+- Se suma una capa de diseño de sala: cabecera editorial, orientación, superficies y ritmos visuales por mundo, accesibilidad táctil, foco visible y adaptación móvil.
+- La auditoría estática verifica la presencia de la capa 5.40, las nueve rutas internas y que no queden métricas históricas fijas en la presentación.
+- Las integraciones de terceros dependen de sus políticas de inserción; el portal informa el respaldo sin simular que controla esas plataformas.
