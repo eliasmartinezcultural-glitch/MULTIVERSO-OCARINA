@@ -58,7 +58,7 @@ function audit(){
   const raw=link.getAttribute("href").slice(1);
   if(!raw)return;
   let id=raw;try{id=decodeURIComponent(raw);}catch(error){}
-  if(!$("#"+CSS.escape(id)))brokenAnchors.push(id);
+  if(!document.getElementById(id))brokenAnchors.push(id);
  });
  const report={
   modeChoices:choices.length,modePanels:panels.length,
