@@ -28,5 +28,5 @@ function selectDestination(button){
  if(launch){launch.disabled=false;launch.focus({preventScroll:true});}
 }
 buttons.forEach(button=>{button.setAttribute("aria-pressed","false");button.addEventListener("click",()=>selectDestination(button));});
-if(launch)launch.addEventListener("click",()=>{if(selected){const internalDoor=[...document.querySelectorAll("[data-room-open]")].find(button=>button.dataset.roomOpen===selected.name);if(internalDoor){internalDoor.click();}else{window.location.assign(selected.url);}}});
+if(launch)launch.addEventListener("click",()=>{if(selected){const internalDoor=[...document.querySelectorAll("[data-room-open]")].find(button=>button.dataset.roomOpen===selected.name);if(internalDoor){internalDoor.click();}else{window.open(selected.url,"_blank","noopener,noreferrer");}}});
 })();
