@@ -277,11 +277,18 @@ if index_path.is_file():
             errors.append(f"Falta el regalito descargable: {gift_type}.")
     if "createObjectURL" not in gifts_source or "data:image/svg+xml" not in gifts_source:
         errors.append("Las descargas deben contar con mecanismo principal y respaldo compatible.")
+    if 'aria-labelledby="gift-title gift-description"' not in gifts_source or '<desc id="gift-description"' not in gifts_source:
+        errors.append("Los regalitos SVG deben incluir título y descripción accesibles.")
+    if "aria-busy" not in gifts_source or "Revisá la carpeta Descargas" not in gifts_source:
+        errors.append("La descarga debe informar su estado sin afirmar que el navegador la guardó.")
+    stability_source = (ROOT / "assets/js/estabilidad-460.js").read_text(encoding="utf-8")
+    if "try{id=decodeURIComponent(id);}catch(error)" not in stability_source:
+        errors.append("La auditoría de anclas debe tolerar fragmentos con codificación inválida.")
     corrector_source = (ROOT / "assets/js/corrector-universal-560.js").read_text(encoding="utf-8")
     for check in ("repairGiftSections", "repairDoorFallbacks", "repairImages", "audit"):
         if check not in corrector_source:
             errors.append(f"El corrector universal no implementa la comprobación: {check}.")
-    if 'content="5.60"' not in index_html or 'VERSION="5.60"' not in version_source:
+    if 'content="5.70"' not in index_html or 'VERSION="5.70"' not in version_source:
         errors.append("La versión 5.60 debe estar sincronizada entre HTML y JavaScript.")
 
 if errors:
