@@ -9,6 +9,7 @@ const gifts={
  wallpaper:{width:1080,height:1920,file:"ocarina-fondo-para-telefono.svg",title:"El mundo siempre guarda una historia",subtitle:"Mirá con curiosidad. Caminá con memoria.",type:"FONDO PARA TU TELÉFONO"},
  message:{width:1080,height:1080,file:"ocarina-tarjeta-para-compartir.svg",title:"La curiosidad también es una forma de viajar.",subtitle:"Compartí una pregunta, una historia o un recuerdo.",type:"UN MENSAJE PARA COMPARTIR"}
 };
+const xmlEscape=value=>String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
 function svgFor(type,p){
  const g=gifts[type];const w=g.width,h=g.height;const portrait=h>w;
  const cx=w/2,cy=portrait?h*.34:h*.39;
@@ -29,7 +30,7 @@ function svgFor(type,p){
  <text x="${cx}" y="${cy+Math.min(w,h)*.04}" text-anchor="middle" fill="${p.ink}" font-family="Georgia,serif" font-size="${Math.min(w,h)*.055}" letter-spacing="7">OCARINA</text>
  <text x="${cx}" y="${lineY}" text-anchor="middle" fill="${p.ink}" font-family="Georgia,serif" font-size="${titleSize}" font-weight="bold">${lines[0]}</text>
  <text x="${cx}" y="${lineY+titleSize*1.2}" text-anchor="middle" fill="${p.ink}" font-family="Georgia,serif" font-size="${titleSize}" font-weight="bold">${lines[1]}</text>
- <text x="${cx}" y="${lineY+titleSize*2.3}" text-anchor="middle" fill="${p.soft}" font-family="Arial,sans-serif" font-size="${subSize}">${g.subtitle}</text>
+ <text x="${cx}" y="${lineY+titleSize*2.3}" text-anchor="middle" fill="${p.soft}" font-family="Arial,sans-serif" font-size="${subSize}">${xmlEscape(g.subtitle)}</text>
  <path d="M${w*.25} ${footerY-35} H${w*.75}" stroke="${p.accent}" stroke-width="2" opacity=".65"/>
  <text x="${cx}" y="${footerY}" text-anchor="middle" fill="${p.ink}" font-family="Arial,sans-serif" font-size="21" letter-spacing="4">UNIVERSO OCARINA · SAN PATRICIO DEL CHAÑAR</text>
  <text x="${cx}" y="${footerY+38}" text-anchor="middle" fill="${p.soft}" font-family="Arial,sans-serif" font-size="17">Un regalito gratuito para vos</text>
@@ -55,16 +56,16 @@ function download(type,button){
  const gift=gifts[type],palette=palettes[panel?.dataset.modePanel]||palettes.adventurer;
  if(!gift){status(panel,"Este regalito no está disponible en este momento.");return;}
  const markup=svgFor(type,palette);
- const blob=new Blob([markup],{type:"image/svg+xml;charset=utf-8"});
- const canBlob=typeof URL!=="undefined"&&typeof URL.createObjectURL==="function";
- const url=canBlob?URL.createObjectURL(blob):"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(markup);
+ const canBlob=typeof Blob==="function";
+ const canObjectUrl=canBlob&&typeof URL!=="undefined"&&typeof URL.createObjectURL==="function";
+ const url=canObjectUrl?URL.createObjectURL(new Blob([markup],{type:"image/svg+xml;charset=utf-8"})):"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(markup);
  const link=document.createElement("a");
  link.href=url;link.download=gift.file;link.rel="noopener";
  link.style.position="fixed";link.style.left="-9999px";
- document.body.append(link);link.click();link.remove();
- if(canBlob)window.setTimeout(()=>URL.revokeObjectURL(url),30000);
- status(panel,"¡Listo! Tu regalito se descargó. Podés guardarlo, imprimirlo o compartirlo.");
- const live=document.getElementById("experienceLiveRegion");if(live)live.textContent="Regalito descargado: "+gift.type+".";
+ document.body.append(link);
+ try{link.click();}finally{link.remove();if(canObjectUrl)window.setTimeout(()=>URL.revokeObjectURL(url),30000);}
+ status(panel,"Tu archivo está preparado. Revisá la carpeta Descargas; en algunos teléfonos quizá debas abrirlo y elegir Guardar o Compartir.");
+ const live=document.getElementById("experienceLiveRegion");if(live)live.textContent="Se preparó el archivo "+gift.type+". Revisá tus descargas.";
 }
 ensureSections();
 document.addEventListener("click",event=>{
@@ -72,11 +73,11 @@ document.addEventListener("click",event=>{
  if(!button)return;
  event.preventDefault();
  const type=button.dataset.giftDownload;
- button.disabled=true;
+ button.disabled=true;button.setAttribute("aria-busy","true");
  try{download(type,button);}catch(error){
   const panel=button.closest("[data-mode-panel]");
   status(panel,"No se pudo iniciar la descarga. Probá nuevamente o revisá el espacio disponible en tu dispositivo.");
- }finally{window.setTimeout(()=>{button.disabled=false;},700);}
+ }finally{window.setTimeout(()=>{button.disabled=false;button.removeAttribute("aria-busy");},700);}
 });
 window.OCARINA_GIFTS_READY=true;
 })();
