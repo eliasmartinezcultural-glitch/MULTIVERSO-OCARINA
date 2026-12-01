@@ -44,7 +44,8 @@ function auditStructure(){
  const ids=new Set(),duplicates=new Set();
  document.querySelectorAll("[id]").forEach(el=>{if(ids.has(el.id))duplicates.add(el.id);ids.add(el.id);});
  document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  const id=decodeURIComponent(a.getAttribute("href").slice(1));
+  let id=a.getAttribute("href").slice(1);
+  try{id=decodeURIComponent(id);}catch(error){console.warn("[Ocarina] Ancla con codificación inválida:",id);return;}
   if(id&&!document.getElementById(id))console.warn("[Ocarina] Ancla interna sin destino:",id);
  });
  if(duplicates.size)console.warn("[Ocarina] Identificadores duplicados:",[...duplicates]);
