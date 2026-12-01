@@ -2,7 +2,7 @@
 .planetarium-heading h2{display:block;margin:12px 0 9px;color:#f1fcff!important;font:800 clamp(1.9rem,4.8vw,3.5rem)/1.04 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.045em;text-align:center}
 .planetarium-heading h2 em{color:#8ee9ff!important;font-style:normal}
 .planetarium-stage{isolation:isolate;touch-action:pan-y}
-.planetary-system{z-index:4;pointer-events:none}
+.planetary-system{z-index:4;pointer-events:none}\n.planetarium-caption,.space-nebula,.orbit,.star-core{pointer-events:none!important}
 .planetary-system .planet{pointer-events:auto;display:flex;align-items:center;justify-content:flex-start;min-width:76px;min-height:76px;text-decoration:none!important;color:#e9faff!important;touch-action:manipulation;cursor:pointer;z-index:5}
 .planetary-system .planet:visited{color:#e9faff!important}
 .planetary-system .planet-open-mark{position:absolute;right:2px;top:0;display:grid;place-items:center;width:20px;height:20px;border:1px solid #b9f5ff88;border-radius:50%;background:#06243beF;color:#fff;font:900 .72rem/1 system-ui,sans-serif;opacity:.92;box-shadow:0 3px 10px #0007}
