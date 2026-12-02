@@ -92,7 +92,7 @@ if index.exists():
         if not (ROOT / asset).is_file(): errors.append(f"No existe el recurso requerido: {asset}")
     if html.count('data-gift-section') != 1 or html.count('data-gift-download=') != 3:
         errors.append("Debe existir una única sección de regalitos con tres descargas.")
-    if "no necesitás registrarte" not in html.lower(): errors.append("Los regalitos deben aclarar que no requieren registro.")
+    if not re.search(r"(?:sin registro|no necesitás registrarte)", html.lower()): errors.append("Los regalitos deben aclarar que no requieren registro.")
     vm = re.search(r'name="application-version"\s+content="([^"]+)"', html)
     vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
