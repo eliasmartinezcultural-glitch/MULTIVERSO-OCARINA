@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión institucional: 6.00**  
+**Versión institucional: 6.10**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -51,7 +51,7 @@ La presencia de una iniciativa en el portal no significa que todas sus funciones
 
 La forma jurídica de la iniciativa permanece sin definición. Este repositorio no constituye un estatuto ni acredita personería jurídica.
 
-## Experiencia del sitio · versión 6.00
+## Experiencia del sitio · versión 6.10
 
 La página pública adopta una única presentación institucional. Se eliminaron los tres modos de visualización, el selector de experiencias y el planetario como interfaz de entrada.
 
