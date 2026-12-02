@@ -86,6 +86,7 @@ if index.exists():
     if 'id="dedicatoria"' not in html or not re.search(r"Elías Martínez\s*<span>\s*· Fundador\s*</span>", html):
         errors.append("La dedicatoria y su firma deben permanecer.")
     if "Rosa Benita Bustos" not in html: errors.append("Falta la dedicatoria a Rosa Benita Bustos.")
+    if 'src="assets/img/rosa-benita-bustos.jpg' not in html: errors.append("La dedicatoria debe conservar su retrato original.")
     if re.search(r'data-mode-(?:panel|choice)|modo-selector|mode-selector|planetarium|astronaut|adventurer|librarian', html, re.I):
         errors.append("La página no debe incluir modos de visualización ni planetario.")
     if html.count('data-room-open="') != 9: errors.append("Deben existir nueve accesos de proyecto en la portada.")
