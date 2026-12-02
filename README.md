@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión institucional: 6.30**  
+**Versión institucional: 6.40**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -99,3 +99,8 @@ La dedicatoria a **Rosa Benita Bustos** es permanente y debe conservarse en futu
 
 **Un desarrollo tecnológico de Universo Ocarina · Elías Martínez**  
 San Patricio del Chañar · Neuquén · Argentina
+
+
+## Sistema visual institucional 6.40
+
+La portada incorpora una dirección de arte editorial más desarrollada: paisaje territorial ilustrado propio, jerarquía tipográfica, superficies y tarjetas consistentes, contraste reforzado, ritmo de lectura, detalles de interacción discretos y adaptación específica para móviles, tabletas y escritorio. La capa se implementa en `assets/css/institucional-640.css`, sin dependencias externas ni alteraciones de la lógica funcional de las iniciativas, los regalitos o las salas.
