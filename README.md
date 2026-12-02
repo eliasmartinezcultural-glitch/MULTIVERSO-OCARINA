@@ -51,7 +51,9 @@ La presencia de una iniciativa en el portal no significa que todas sus funciones
 
 La forma jurídica de la iniciativa permanece sin definición. Este repositorio no constituye un estatuto ni acredita personería jurídica.
 
-## Experiencia del sitio · versión 6.30\n\nLa adaptación responsive usa medidas fluidas, contenedores con ancho máximo, tipografía escalable, áreas táctiles amplias y reorganización de secciones por rangos de pantalla. En celulares prioriza una sola columna, navegación clara y tarjetas legibles; en escritorio distribuye el contenido sin estirarlo en exceso.
+## Experiencia del sitio · versión 6.30
+
+La adaptación responsive usa medidas fluidas, contenedores con ancho máximo, tipografía escalable, áreas táctiles amplias y reorganización de secciones por rangos de pantalla. En celulares prioriza una sola columna, navegación clara y tarjetas legibles; en escritorio distribuye el contenido sin estirarlo en exceso.
 
 La página pública adopta una única presentación institucional. Se eliminaron los tres modos de visualización, el selector de experiencias y el planetario como interfaz de entrada.
 
@@ -69,13 +71,15 @@ Las salas integradas permiten conocer cada iniciativa dentro del portal y conser
 ## Estructura del repositorio
 
 - `index.html`: portada institucional, metadatos, navegación, iniciativas y dedicatoria.
-- `assets/css/institucional-670.css`: refinamiento visual de la portada institucional.\n- `assets/css/institucional-670.css`: sistema responsive mobile-first para celulares, tabletas, notebooks y monitores.\n- `assets/css/institucional-670.css`: sistema de diseño institucional integral para portada, iniciativas, salas, regalitos, dedicatoria y pie de página.
-- `assets/css/salas.css` y `salas-540.css`: presentación de las salas integradas.
+- `assets/css/institucional-670.css`: sistema visual institucional consolidado, responsive y accesible.
+- `assets/css/salas.css` y `assets/css/salas-540.css`: presentación y adaptación de las salas integradas.
+- `assets/css/dedicatoria-estable.css`: tratamiento visual de la dedicatoria.
+- `assets/css/regalos-560.css`: presentación de los regalitos.
 - `assets/js/proyectos.js`: catálogo de iniciativas y destinos.
 - `assets/js/salas.js`: apertura y cierre de salas, integraciones y reproductores.
 - `assets/js/regalos-600.js`: generación local de los tres regalitos.
 - `assets/js/version.js`: versión publicada.
-- `assets/img/`: recursos gráficos y retrato de la dedicatoria.
+- `assets/img/`: identidad gráfica, ilustraciones y retrato de la dedicatoria.
 - `scripts/auditoria_estatica.py`: comprobaciones de estructura, rutas, metadatos y catálogo.
 - `.github/workflows/calidad.yml`: comprobación de sintaxis JavaScript y auditoría estática.
 
