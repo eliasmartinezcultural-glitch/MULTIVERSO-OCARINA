@@ -100,7 +100,7 @@ if index.exists():
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
     if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
     if vm and vm.group(1) != "6.70": errors.append("La nueva identidad institucional debe declarar la versión 6.70.")
-    if "\\\\n<link" in html: errors.append("Hay un salto de línea escapado como texto en el head del documento.")
+    if re.search(r"\\\\n", html): errors.append("Hay un salto de línea escapado como texto en el documento.")
     if html.count("institucional-670.css") != 1: errors.append("El sistema institucional debe cargarse desde una sola hoja consolidada.")
 
 projects = (ROOT / "assets/js/proyectos.js").read_text(encoding="utf-8")
