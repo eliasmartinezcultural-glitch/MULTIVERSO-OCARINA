@@ -69,7 +69,7 @@ Las salas integradas permiten conocer cada iniciativa dentro del portal y conser
 ## Estructura del repositorio
 
 - `index.html`: portada institucional, metadatos, navegación, iniciativas y dedicatoria.
-- `assets/css/institucional-670.css`: refinamiento visual de la portada institucional.\n- `assets/css/(integrado en institucional-670.css)`: sistema responsive mobile-first para celulares, tabletas, notebooks y monitores.\n- `assets/css/(integrado en institucional-670.css)`: sistema de diseño institucional integral para portada, iniciativas, salas, regalitos, dedicatoria y pie de página.
+- `assets/css/institucional-670.css`: refinamiento visual de la portada institucional.\n- `assets/css/institucional-670.css`: sistema responsive mobile-first para celulares, tabletas, notebooks y monitores.\n- `assets/css/institucional-670.css`: sistema de diseño institucional integral para portada, iniciativas, salas, regalitos, dedicatoria y pie de página.
 - `assets/css/salas.css` y `salas-540.css`: presentación de las salas integradas.
 - `assets/js/proyectos.js`: catálogo de iniciativas y destinos.
 - `assets/js/salas.js`: apertura y cierre de salas, integraciones y reproductores.
@@ -108,7 +108,7 @@ La portada conserva una dirección de arte editorial sobria y cálida. Las cinco
 
 ## Experiencia breve y cercana 6.70
 
-La portada se reorganiza para que las personas comprendan rápidamente qué es el Multiverso, elijan una de sus iniciativas, accedan a los regalitos gratuitos o encuentren cómo conectar. Se redujo el texto repetido y la altura de las secciones, se simplificaron las llamadas a la acción y se mantuvo la igualdad visual entre las nueve iniciativas. La capa está en `assets/css/(integrado en institucional-670.css)`.
+La portada se reorganiza para que las personas comprendan rápidamente qué es el Multiverso, elijan una de sus iniciativas, accedan a los regalitos gratuitos o encuentren cómo conectar. Se redujo el texto repetido y la altura de las secciones, se simplificaron las llamadas a la acción y se mantuvo la igualdad visual entre las nueve iniciativas. La capa está en `assets/css/institucional-670.css`.
 
 
 ## Consolidación técnica 6.70
