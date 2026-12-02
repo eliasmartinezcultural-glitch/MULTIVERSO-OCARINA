@@ -1,0 +1,89 @@
+/* MULTIVERSO OCARINA 6.10 · claridad editorial y navegación simple */
+:root{--width:1080px}
+.header-inner{min-height:74px}
+.identity{min-width:230px}
+.identity img{width:38px;height:38px}
+.main-nav{gap:clamp(16px,2.5vw,30px)}
+.main-nav a{font-size:.78rem}
+.header-contact{padding:9px 15px}
+.hero-inner{min-height:500px;padding:55px 0 58px;gap:5vw}
+.hero-copy h1{font-size:clamp(3.35rem,6.6vw,5.7rem);max-width:620px}
+.hero-lead{max-width:500px;font-size:1.05rem;line-height:1.7}
+.hero-art{min-height:325px}
+.hero-bottom{padding-bottom:16px}
+.purpose-section{padding-top:75px;padding-bottom:75px;gap:6vw}
+.section-heading h2,.participate-inner h2{font-size:clamp(2.35rem,4.5vw,3.7rem)}
+.purpose-copy .purpose-statement{font-size:clamp(1.3rem,2vw,1.65rem)}
+.purpose-copy p{font-size:.91rem;line-height:1.72}
+.principles-band{padding-top:27px;padding-bottom:27px}
+.initiatives-section{padding-top:78px;padding-bottom:80px}
+.initiatives-heading{margin-bottom:26px}
+.initiatives-heading h2{font-size:clamp(2.25rem,4vw,3.4rem)}
+.initiatives-heading>p{font-size:.84rem;max-width:340px}
+.initiative-grid{gap:16px}
+.initiative-card{min-height:0;padding:0 0 18px;overflow:hidden;display:flex}
+.initiative-card:hover{transform:translateY(-2px)}
+.initiative-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 0 17px;background:#e8eee7}
+.initiative-category,.initiative-card>strong,.initiative-card>p,.initiative-card .card-action{margin-left:19px;margin-right:19px}
+.initiative-card>strong{font-size:1.32rem;margin-top:7px}
+.initiative-card>p{font-size:.79rem;line-height:1.55;margin-bottom:14px}
+.initiative-card .card-action{width:calc(100% - 38px);margin-top:auto}
+.initiatives-note{font-size:.71rem}
+.participate-inner{padding:66px 0;gap:6vw}
+.participate-inner h2{max-width:420px}
+.participate-copy p{font-size:.86rem;line-height:1.7}
+.contact-links a{min-height:40px}
+.universal-gifts{margin-top:54px!important;margin-bottom:55px!important;padding:34px!important}
+.gifts-heading{margin-bottom:20px!important}
+.gifts-heading h2{font-size:2.35rem!important}
+.gifts-grid{gap:12px!important}
+.gift-card{min-height:205px!important;padding:17px!important}
+.gift-art{width:39px!important;height:39px!important}
+.gift-copy h3{font-size:1.18rem!important}
+.gift-copy p{font-size:.77rem!important}
+.simple-origin{padding-bottom:65px!important}
+.origin-card{padding:26px!important}
+.dedication-portrait img{width:150px!important;height:150px!important;object-fit:cover}
+.site-footer .footer-inner{padding-top:30px;padding-bottom:30px}
+@media(max-width:900px){
+ .hero-inner{min-height:440px}
+ .initiative-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .initiative-card{min-height:0}
+}
+@media(max-width:680px){
+ .header-inner{width:calc(100% - 28px);min-height:68px}
+ .main-nav{gap:8px}
+ .main-nav a{font-size:.68rem}
+ .hero-inner{padding-top:47px}
+ .hero-copy h1{font-size:clamp(3rem,12vw,4.2rem);margin-top:18px}
+ .hero-lead{font-size:.97rem}
+ .hero-art{min-height:205px;margin-top:28px}
+ .purpose-section{padding-top:56px;padding-bottom:55px}
+ .purpose-copy{margin-top:18px}
+ .principles-band{padding:22px 18px;row-gap:18px}
+ .initiatives-section{padding-top:58px;padding-bottom:58px}
+ .initiatives-heading h2{font-size:2.35rem}
+ .initiative-grid{grid-template-columns:1fr;gap:12px}
+ .initiative-card{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:14px;padding:0 13px 13px 0;align-items:start}
+ .initiative-image{grid-column:1;grid-row:1/5;width:112px;height:100%;min-height:140px;aspect-ratio:auto;object-fit:cover;margin:0}
+ .initiative-category{grid-column:2;margin:13px 0 0;font-size:.5rem;letter-spacing:.1em}
+ .initiative-card>strong{grid-column:2;margin:5px 0 0;font-size:1.2rem}
+ .initiative-card>p{grid-column:2;margin:6px 0 8px;font-size:.75rem;line-height:1.45}
+ .initiative-card .card-action{grid-column:2;width:auto;margin:0;font-size:.67rem}
+ .participate-inner{padding:54px 0}
+ .universal-gifts{width:calc(100% - 24px)!important;margin-top:38px!important;margin-bottom:40px!important;padding:20px 16px!important}
+ .gifts-heading h2{font-size:2rem!important}
+ .gift-card{grid-template-columns:38px minmax(0,1fr)!important;min-height:0!important}
+ .gift-art{width:38px!important;height:38px!important}
+ .simple-origin{padding-bottom:45px!important}
+ .dedication-portrait img{width:132px!important;height:132px!important}
+}
+@media(max-width:370px){
+ .identity strong{font-size:.62rem}
+ .identity small{font-size:.62rem}
+ .header-contact{padding:7px 9px;font-size:.65rem}
+ .main-nav a{font-size:.63rem}
+ .initiative-card{grid-template-columns:94px minmax(0,1fr);column-gap:10px}
+ .initiative-image{width:94px;min-height:145px}
+ .initiative-card>p{font-size:.71rem}
+}
