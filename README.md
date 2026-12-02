@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión institucional: 6.50**  
+**Versión institucional: 6.70**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -69,7 +69,7 @@ Las salas integradas permiten conocer cada iniciativa dentro del portal y conser
 ## Estructura del repositorio
 
 - `index.html`: portada institucional, metadatos, navegación, iniciativas y dedicatoria.
-- `assets/css/institucional-610.css`: refinamiento visual de la portada institucional.\n- `assets/css/responsive-620.css`: sistema responsive mobile-first para celulares, tabletas, notebooks y monitores.\n- `assets/css/institucional-630.css`: sistema de diseño institucional integral para portada, iniciativas, salas, regalitos, dedicatoria y pie de página.
+- `assets/css/institucional-670.css`: refinamiento visual de la portada institucional.\n- `assets/css/(integrado en institucional-670.css)`: sistema responsive mobile-first para celulares, tabletas, notebooks y monitores.\n- `assets/css/(integrado en institucional-670.css)`: sistema de diseño institucional integral para portada, iniciativas, salas, regalitos, dedicatoria y pie de página.
 - `assets/css/salas.css` y `salas-540.css`: presentación de las salas integradas.
 - `assets/js/proyectos.js`: catálogo de iniciativas y destinos.
 - `assets/js/salas.js`: apertura y cierre de salas, integraciones y reproductores.
@@ -101,11 +101,20 @@ La dedicatoria a **Rosa Benita Bustos** es permanente y debe conservarse en futu
 San Patricio del Chañar · Neuquén · Argentina
 
 
-## Sistema visual institucional 6.50
+## Sistema visual institucional 6.70
 
-La portada incorpora una dirección de arte editorial más desarrollada: paisaje territorial ilustrado propio, jerarquía tipográfica, superficies y tarjetas consistentes, contraste reforzado, ritmo de lectura, detalles de interacción discretos y adaptación específica para móviles, tabletas y escritorio. La capa se implementa en `assets/css/institucional-640.css`, sin dependencias externas ni alteraciones de la lógica funcional de las iniciativas, los regalitos o las salas.
+La portada conserva una dirección de arte editorial sobria y cálida. Las cinco hojas institucionales acumuladas entre 6.10 y 6.50 se consolidaron en `assets/css/institucional-670.css`, manteniendo el orden de cascada y sumando un refinamiento de foco visible, legibilidad, controles táctiles y movimiento reducido. La ilustración de portada se usa como recurso transitorio de identidad; será reemplazada por fotografía territorial propia cuando se incorpore el original.
 
 
-## Experiencia breve y cercana 6.50
+## Experiencia breve y cercana 6.70
 
-La portada se reorganiza para que las personas comprendan rápidamente qué es el Multiverso, elijan una de sus iniciativas, accedan a los regalitos gratuitos o encuentren cómo conectar. Se redujo el texto repetido y la altura de las secciones, se simplificaron las llamadas a la acción y se mantuvo la igualdad visual entre las nueve iniciativas. La capa está en `assets/css/institucional-650.css`.
+La portada se reorganiza para que las personas comprendan rápidamente qué es el Multiverso, elijan una de sus iniciativas, accedan a los regalitos gratuitos o encuentren cómo conectar. Se redujo el texto repetido y la altura de las secciones, se simplificaron las llamadas a la acción y se mantuvo la igualdad visual entre las nueve iniciativas. La capa está en `assets/css/(integrado en institucional-670.css)`.
+
+
+## Consolidación técnica 6.70
+
+- Se consolidaron las cinco hojas de estilo institucionales en un único archivo para reducir solicitudes y simplificar el mantenimiento.
+- Se evolucionó el símbolo circular de la marca conservando su lenguaje cromático y su silueta reconocible.
+- Se corrigieron los metadatos de vista previa para que no utilicen el retrato personal de la dedicatoria como imagen institucional.
+- Se reforzaron los estados de foco de teclado, la lectura móvil, las áreas táctiles y la preferencia de movimiento reducido.
+- La fotografía propia de portada sigue pendiente de incorporación; no se presenta una imagen de archivo como fotografía local.
