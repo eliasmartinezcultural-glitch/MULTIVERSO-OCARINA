@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión institucional: 6.40**  
+**Versión institucional: 6.50**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -101,6 +101,11 @@ La dedicatoria a **Rosa Benita Bustos** es permanente y debe conservarse en futu
 San Patricio del Chañar · Neuquén · Argentina
 
 
-## Sistema visual institucional 6.40
+## Sistema visual institucional 6.50
 
 La portada incorpora una dirección de arte editorial más desarrollada: paisaje territorial ilustrado propio, jerarquía tipográfica, superficies y tarjetas consistentes, contraste reforzado, ritmo de lectura, detalles de interacción discretos y adaptación específica para móviles, tabletas y escritorio. La capa se implementa en `assets/css/institucional-640.css`, sin dependencias externas ni alteraciones de la lógica funcional de las iniciativas, los regalitos o las salas.
+
+
+## Experiencia breve y cercana 6.50
+
+La portada se reorganiza para que las personas comprendan rápidamente qué es el Multiverso, elijan una de sus iniciativas, accedan a los regalitos gratuitos o encuentren cómo conectar. Se redujo el texto repetido y la altura de las secciones, se simplificaron las llamadas a la acción y se mantuvo la igualdad visual entre las nueve iniciativas. La capa está en `assets/css/institucional-650.css`.
