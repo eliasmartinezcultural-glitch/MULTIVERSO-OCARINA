@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión institucional: 6.20**  
+**Versión institucional: 6.30**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -51,7 +51,7 @@ La presencia de una iniciativa en el portal no significa que todas sus funciones
 
 La forma jurídica de la iniciativa permanece sin definición. Este repositorio no constituye un estatuto ni acredita personería jurídica.
 
-## Experiencia del sitio · versión 6.20\n\nLa adaptación responsive usa medidas fluidas, contenedores con ancho máximo, tipografía escalable, áreas táctiles amplias y reorganización de secciones por rangos de pantalla. En celulares prioriza una sola columna, navegación clara y tarjetas legibles; en escritorio distribuye el contenido sin estirarlo en exceso.
+## Experiencia del sitio · versión 6.30\n\nLa adaptación responsive usa medidas fluidas, contenedores con ancho máximo, tipografía escalable, áreas táctiles amplias y reorganización de secciones por rangos de pantalla. En celulares prioriza una sola columna, navegación clara y tarjetas legibles; en escritorio distribuye el contenido sin estirarlo en exceso.
 
 La página pública adopta una única presentación institucional. Se eliminaron los tres modos de visualización, el selector de experiencias y el planetario como interfaz de entrada.
 
@@ -69,7 +69,7 @@ Las salas integradas permiten conocer cada iniciativa dentro del portal y conser
 ## Estructura del repositorio
 
 - `index.html`: portada institucional, metadatos, navegación, iniciativas y dedicatoria.
-- `assets/css/institucional-610.css`: refinamiento visual de la portada institucional.\n- `assets/css/responsive-620.css`: sistema responsive mobile-first para celulares, tabletas, notebooks y monitores.
+- `assets/css/institucional-610.css`: refinamiento visual de la portada institucional.\n- `assets/css/responsive-620.css`: sistema responsive mobile-first para celulares, tabletas, notebooks y monitores.\n- `assets/css/institucional-630.css`: sistema de diseño institucional integral para portada, iniciativas, salas, regalitos, dedicatoria y pie de página.
 - `assets/css/salas.css` y `salas-540.css`: presentación de las salas integradas.
 - `assets/js/proyectos.js`: catálogo de iniciativas y destinos.
 - `assets/js/salas.js`: apertura y cierre de salas, integraciones y reproductores.
