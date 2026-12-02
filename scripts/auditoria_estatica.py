@@ -87,7 +87,7 @@ if index.exists():
     if re.search(r'data-mode-(?:panel|choice)|modo-selector|mode-selector|planetarium|astronaut|adventurer|librarian', html, re.I):
         errors.append("La página no debe incluir modos de visualización ni planetario.")
     if html.count('data-room-open="') != 9: errors.append("Deben existir nueve accesos de proyecto en la portada.")
-    for asset in ("assets/css/institucional-600.css", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-600.js"):
+    for asset in ("assets/css/institucional-610.css", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-600.js"):
         if asset not in html: errors.append(f"Falta conectar el recurso requerido: {asset}")
         if not (ROOT / asset).is_file(): errors.append(f"No existe el recurso requerido: {asset}")
     if html.count('data-gift-section') != 1 or html.count('data-gift-download=') != 3:
@@ -97,7 +97,7 @@ if index.exists():
     vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
     if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
-    if vm and vm.group(1) != "6.00": errors.append("La nueva identidad institucional debe declarar la versión 6.00.")
+    if vm and vm.group(1) != "6.10": errors.append("La nueva identidad institucional debe declarar la versión 6.10.")
 
 projects = (ROOT / "assets/js/proyectos.js").read_text(encoding="utf-8")
 expected = ["LIBRITO", "OCARINA TV", "OCARINA WILD", "¿SABÍAS QUE?", "CHAÑAR HUB", "CÓDIGO CERO", "YOUTUBE", "RADIO ONLINE", "OCARINA SOCIAL"]
