@@ -90,19 +90,19 @@ if index.exists():
     if re.search(r'data-mode-(?:panel|choice)|modo-selector|mode-selector|planetarium|astronaut|adventurer|librarian', html, re.I):
         errors.append("La página no debe incluir modos de visualización ni planetario.")
     if html.count('data-room-open="') != 9: errors.append("Deben existir nueve accesos de proyecto en la portada.")
-    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-600.js"):
+    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/institucional-690.css", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-600.js"):
         if asset not in html: errors.append(f"Falta conectar el recurso requerido: {asset}")
         if not (ROOT / asset).is_file(): errors.append(f"No existe el recurso requerido: {asset}")
-    if html.count('data-gift-section') != 1 or html.count('data-gift-download=') != 3:
+    if html.count('data-gift-section') != 1 or html.count('data-gift-download=') != 3 or html.count('data-gift-preview=') != 3:
         errors.append("Debe existir una única sección de regalitos con tres descargas.")
     if not re.search(r"(?:sin registro|no necesitás registrarte)", html.lower()): errors.append("Los regalitos deben aclarar que no requieren registro.")
     vm = re.search(r'name="application-version"\s+content="([^"]+)"', html)
     vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
     if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
-    if vm and vm.group(1) != "6.80": errors.append("La nueva identidad institucional debe declarar la versión 6.80.")
+    if vm and vm.group(1) != "6.90": errors.append("La nueva identidad institucional debe declarar la versión 6.80.")
     if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
-    if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
+    if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1 or html.count("institucional-690.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
 
 projects = (ROOT / "assets/js/proyectos.js").read_text(encoding="utf-8")
 expected = ["LIBRITO", "OCARINA TV", "OCARINA WILD", "¿SABÍAS QUE?", "CHAÑAR HUB", "CÓDIGO CERO", "YOUTUBE", "RADIO ONLINE", "OCARINA SOCIAL"]
@@ -111,7 +111,7 @@ if found != expected: errors.append("El catálogo de iniciativas debe conservar 
 if len(found) != len(set(found)): errors.append("Hay nombres duplicados en el catálogo.")
 
 gifts = (ROOT / "assets/js/regalos-600.js").read_text(encoding="utf-8")
-for gift in ("postcard:", "wallpaper:", "message:", "createObjectURL", "data:image/svg+xml", "aria-labelledby=\"gift-title gift-description\""):
+for gift in ("postcard:", "wallpaper:", "message:", "createObjectURL", "data:image/svg+xml", "giftPreviewDialog", "data-gift-preview", "canvas.toBlob"):
     if gift not in gifts: errors.append(f"Falta función o recurso de regalitos: {gift}")
 if "data-mode-panel" in gifts: errors.append("El sistema de regalitos no debe depender de modos de visualización.")
 
