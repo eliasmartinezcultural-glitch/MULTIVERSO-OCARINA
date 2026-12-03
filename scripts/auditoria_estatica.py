@@ -100,8 +100,8 @@ if index.exists():
     vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
     if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
-    if vm and vm.group(1) != "3.14": errors.append("La identidad institucional debe declarar la versión 3.14.")
-    if "VERSIÓN ACTUALIZADA · 3.14" not in html: errors.append("La portada debe mostrar el indicativo de versión actualizada 3.14.")
+    if vm and vm.group(1) != "4.15": errors.append("La identidad institucional debe declarar la versión 4.15.")
+    if "VERSIÓN ACTUALIZADA · 4.15" not in html: errors.append("La portada debe mostrar el indicativo de versión actualizada 4.15.")
     if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
     order = ['class="institutional-hero"', 'id="iniciativas"', 'id="regalitos"', 'id="dedicatoria"']
     positions = [html.find(item) for item in order]
@@ -113,6 +113,7 @@ if index.exists():
     nav_positions = [nav_html.find(item) for item in nav_order]
     if not nav_block or any(pos < 0 for pos in nav_positions) or nav_positions != sorted(nav_positions):
         errors.append("La navegación debe respetar el mismo orden que el recorrido principal.")
+    if "assets/css/direccion-arte-415.css" not in html or "assets/js/direccion-arte-415.js" not in html: errors.append("Falta conectar la dirección editorial 4.15.")
     if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1 or html.count("institucional-690.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
     if "youtube.com/@EliasM-creator" not in html or "zeno.fm/radio/radiando-ando/" not in html or "wa.me/" not in html: errors.append("El pie de página debe incluir YouTube, Radiando Ando y compartir por WhatsApp.")
     if "Seis piezas gráficas originales" not in html or "archivo audiovisual" not in html: errors.append("La colección debe explicar su vínculo con el archivo audiovisual público.")

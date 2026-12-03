@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 3.14**  
+**Versión pública actualizada: 4.15**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -11,6 +11,10 @@ Multiverso Ocarina es una iniciativa independiente de carácter cultural, educat
 Su identidad nace en San Patricio del Chañar. Su vocación es local y comunitaria, sin impedir colaboraciones con personas e iniciativas de otros lugares.
 
 Ocarina Producciones forma parte del mismo universo y aporta capacidades de producción audiovisual, fotografía, comunicación y desarrollo creativo. No existe una jerarquía de importancia entre los proyectos: cada uno es una expresión valiosa de la misión común.
+
+## Actualización pública · versión 4.15
+
+La versión 4.15 unifica la dirección editorial de la portada, la jerarquía tipográfica, la paleta cromática, las tarjetas de iniciativas, la presentación de regalos y el cierre institucional. Se corrigen textos de navegación y presentación, se elimina un enlace redundante del menú y se sincroniza el número de versión entre metadatos, interfaz y código. Se preservan las nueve iniciativas, sus destinos, las salas integradas, los regalos vinculados al archivo audiovisual y la dedicatoria permanente. Esta actualización no afirma pruebas visuales que no hayan sido realizadas.
 
 ## Acceso
 
@@ -51,11 +55,11 @@ La presencia de una iniciativa en el portal no significa que todas sus funciones
 
 La forma jurídica de la iniciativa permanece sin definición. Este repositorio no constituye un estatuto ni acredita personería jurídica.
 
-## Actualización pública · versión 3.14
+## Historial de actualización · versión 3.14
 
 La portada incorpora una selección ampliada de seis producciones del canal oficial de Ocarina y una colección de seis regalos gráficos originales descargables en PNG de alta resolución. Las piezas se inspiran en registros identificables del archivo audiovisual: Cosechas Chañarenses, Escuela 273, Colonia japonesa, Feria Franca, Puesto Chañar y Festival de la Ñuke Mapu. Los enlaces conducen a los videos originales; las piezas gráficas son ilustraciones editoriales, no fotografías documentales ni sustitutos de los registros.
 
-La versión visible del sitio es 3.14. El portal conserva sus nueve iniciativas, la autonomía de cada proyecto y la dedicatoria permanente.
+La versión visible del sitio en aquella etapa fue 3.14. El portal conserva sus nueve iniciativas, la autonomía de cada proyecto y la dedicatoria permanente.
 
 ## Experiencia del sitio · versión 6.30
 
