@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fafaf7">
-<meta name="application-version" content="6.80">
+<meta name="application-version" content="6.90">
 <meta name="description" content="Multiverso Ocarina es una iniciativa independiente nacida en San Patricio del Chañar para conectar historias, personas, conocimientos y oportunidades.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://eliasmartinezcultural-glitch.github.io/MULTIVERSO-OCARINA/">
@@ -30,15 +30,16 @@
 <link rel="stylesheet" href="assets/css/salas-540.css?v=6.00">
 <link rel="stylesheet" href="assets/css/dedicatoria-estable.css?v=6.00">
 <link rel="stylesheet" href="assets/css/regalos-560.css?v=6.00">
-<link rel="stylesheet" href="assets/css/institucional-670.css?v=6.80">
-<link rel="stylesheet" href="assets/css/institucional-680.css?v=6.80">
+<link rel="stylesheet" href="assets/css/institucional-670.css?v=6.90">
+<link rel="stylesheet" href="assets/css/institucional-680.css?v=6.90">
+<link rel="stylesheet" href="assets/css/institucional-690.css?v=6.90">
 
 
 
-<script src="assets/js/version.js?v=6.80" defer></script>
-<script src="assets/js/proyectos.js?v=6.80" defer></script>
-<script src="assets/js/salas.js?v=6.80" defer></script>
-<script src="assets/js/regalos-600.js?v=6.80" defer></script>
+<script src="assets/js/version.js?v=6.90" defer></script>
+<script src="assets/js/proyectos.js?v=6.90" defer></script>
+<script src="assets/js/salas.js?v=6.90" defer></script>
+<script src="assets/js/regalos-600.js?v=6.90" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#iniciativas">Ir directamente a las iniciativas</a>
@@ -148,14 +149,14 @@
     <div class="gifts-heading">
       <span class="gifts-kicker">PARA LLEVARTE ALGO LINDO</span>
       <h2 id="gifts-title">Un regalito para vos.</h2>
-      <p>Elegí el que más te guste. Es gratis y no necesitás registrarte.</p>
+      <p>Tres pequeños regalos, hechos para guardar, usar o compartir. Son gratuitos y no necesitás registrarte.</p>
     </div>
     <div class="gifts-grid">
-      <article class="gift-card gift-postcard"><span class="gift-art" aria-hidden="true">✉</span><div class="gift-copy"><span class="gift-type">PARA GUARDAR</span><h3>Una postal</h3><p>Un recuerdo de este universo para conservar o imprimir.</p></div><button type="button" data-gift-download="postcard">Descargar postal <span aria-hidden="true">↓</span></button></article>
-      <article class="gift-card gift-wallpaper"><span class="gift-art" aria-hidden="true">✧</span><div class="gift-copy"><span class="gift-type">PARA TU TELÉFONO</span><h3>Un fondo especial</h3><p>Una imagen vertical para acompañarte todos los días.</p></div><button type="button" data-gift-download="wallpaper">Guardar fondo <span aria-hidden="true">↓</span></button></article>
-      <article class="gift-card gift-message"><span class="gift-art" aria-hidden="true">♡</span><div class="gift-copy"><span class="gift-type">PARA COMPARTIR</span><h3>Una tarjeta</h3><p>Un mensaje sencillo para compartir con alguien.</p></div><button type="button" data-gift-download="message">Descargar tarjeta <span aria-hidden="true">↓</span></button></article>
+      <article class="gift-card gift-postcard"><button class="gift-preview" type="button" data-gift-preview="postcard" aria-label="Ver vista previa de la postal"><img alt="" loading="lazy" decoding="async"></button><div class="gift-copy"><span class="gift-type">PARA GUARDAR O IMPRIMIR</span><h3>Una postal</h3><p>Un pequeño recuerdo de este universo, para conservar o regalar.</p></div><button type="button" data-gift-download="postcard">Descargar postal <span aria-hidden="true">↓</span></button></article>
+      <article class="gift-card gift-wallpaper"><button class="gift-preview" type="button" data-gift-preview="wallpaper" aria-label="Ver vista previa del fondo para teléfono"><img alt="" loading="lazy" decoding="async"></button><div class="gift-copy"><span class="gift-type">PARA TU TELÉFONO</span><h3>Un fondo especial</h3><p>Una imagen vertical para llevar un poquito de este lugar con vos.</p></div><button type="button" data-gift-download="wallpaper">Guardar fondo <span aria-hidden="true">↓</span></button></article>
+      <article class="gift-card gift-message"><button class="gift-preview" type="button" data-gift-preview="message" aria-label="Ver vista previa de la tarjeta para compartir"><img alt="" loading="lazy" decoding="async"></button><div class="gift-copy"><span class="gift-type">PARA COMPARTIR</span><h3>Una tarjeta</h3><p>Una frase sencilla para enviarle a alguien y compartir una buena idea.</p></div><button type="button" data-gift-download="message">Descargar tarjeta <span aria-hidden="true">↓</span></button></article>
     </div>
-    <p class="gifts-note" data-gift-status role="status" aria-live="polite">Sin formularios ni condiciones. El archivo se prepara en tu dispositivo.</p>
+    <p class="gifts-note" data-gift-status role="status" aria-live="polite">Elegí un regalo para verlo de cerca o descargarlo. Sin formularios ni condiciones.</p>
   </section>
 
   <section class="simple-origin" id="dedicatoria" aria-labelledby="dedication-title">
@@ -179,5 +180,6 @@
   </div>
 </footer>
 <div class="experience-live-region" id="experienceLiveRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog class="gift-dialog" id="giftPreviewDialog" aria-labelledby="giftDialogTitle"><div class="gift-dialog-inner"><div class="gift-dialog-head"><strong id="giftDialogTitle" data-gift-dialog-title>Vista previa del regalo</strong><button class="gift-dialog-close" type="button" data-gift-dialog-close aria-label="Cerrar vista previa">×</button></div><div class="gift-dialog-image-wrap"><img class="gift-dialog-image" data-gift-dialog-image alt=""></div><p class="gift-dialog-help">Así se verá tu regalo. Podés descargarlo gratis en alta resolución.</p><div class="gift-dialog-actions"><button type="button" data-gift-dialog-download="postcard">Descargar imagen ↓</button></div></div></dialog>
 </body>
 </html>
