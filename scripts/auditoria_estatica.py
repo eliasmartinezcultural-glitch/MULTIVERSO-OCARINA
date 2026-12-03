@@ -106,9 +106,11 @@ if index.exists():
     positions = [html.find(item) for item in order]
     if any(pos < 0 for pos in positions) or positions != sorted(positions):
         errors.append("El recorrido principal debe ser propósito, iniciativas, regalos, participación y dedicatoria.")
+    nav_block = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', html, re.S)
+    nav_html = nav_block.group(1) if nav_block else ""
     nav_order = ['href="#proposito"', 'href="#iniciativas"', 'href="#regalitos"']
-    nav_positions = [html.find(item) for item in nav_order]
-    if any(pos < 0 for pos in nav_positions) or nav_positions != sorted(nav_positions):
+    nav_positions = [nav_html.find(item) for item in nav_order]
+    if not nav_block or any(pos < 0 for pos in nav_positions) or nav_positions != sorted(nav_positions):
         errors.append("La navegación debe respetar el mismo orden que el recorrido principal.")
     if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1 or html.count("institucional-690.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
 
