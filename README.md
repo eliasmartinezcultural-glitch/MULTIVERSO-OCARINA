@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión institucional: 7.00**  
+**Versión institucional: 7.20**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -144,3 +144,8 @@ La versión 7.00 incorpora una capa final de calidad de experiencia: navegación
 ## Recorrido integral y orden visual 7.10
 
 La versión 7.10 ordena la experiencia de principio a fin: propósito, iniciativas, regalitos, participación/contacto y dedicatoria. La navegación principal respeta esa secuencia y utiliza nombres directos. Se ajustan los puntos de quiebre para tabletas y teléfonos, el reparto de espacio en encabezados, tarjetas y botones, la prevención de desbordes horizontales, el tamaño de objetivos táctiles, los márgenes de anclaje y la convivencia de los elementos flotantes. La auditoría incorpora una comprobación explícita del orden de lectura y navegación.
+
+
+## Acceso directo y foco 7.20
+
+Se corrige el enlace de salto «Ir directamente a las iniciativas»: permanece fuera de la vista mientras no se utiliza y aparece al recibir foco de teclado, evitando superponerse al encabezado. La sección de iniciativas pasa a ser un destino enfocable para que el salto traslade también el foco y no solo el desplazamiento visual. Se conserva el acceso desde la navegación principal y desde la llamada a la acción de portada.

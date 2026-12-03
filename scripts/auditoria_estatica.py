@@ -100,7 +100,7 @@ if index.exists():
     vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
     if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
-    if vm and vm.group(1) != "7.10": errors.append("La nueva identidad institucional debe declarar la versión 7.10.")
+    if vm and vm.group(1) != "7.20": errors.append("La identidad institucional debe declarar la versión 7.20.")
     if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
     order = ['id="proposito"', 'id="iniciativas"', 'id="regalitos"', 'id="participar"', 'id="dedicatoria"']
     positions = [html.find(item) for item in order]
@@ -113,6 +113,10 @@ if index.exists():
     if not nav_block or any(pos < 0 for pos in nav_positions) or nav_positions != sorted(nav_positions):
         errors.append("La navegación debe respetar el mismo orden que el recorrido principal.")
     if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1 or html.count("institucional-690.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
+    if not re.search(r'<a class="skip-link" href="#iniciativas">', html): errors.append("Debe existir un acceso directo a las iniciativas.")
+    if not re.search(r'<section[^>]*id="iniciativas"[^>]*tabindex="-1"', html): errors.append("El destino del salto a iniciativas debe poder recibir foco.")
+    skip_css = (ROOT / "assets/css/institucional-710.css").read_text(encoding="utf-8")
+    if ".skip-link:focus-visible" not in skip_css or "visibility:hidden" not in skip_css: errors.append("El enlace de salto debe permanecer oculto hasta recibir foco de teclado.")
 
 projects = (ROOT / "assets/js/proyectos.js").read_text(encoding="utf-8")
 expected = ["LIBRITO", "OCARINA TV", "OCARINA WILD", "¿SABÍAS QUE?", "CHAÑAR HUB", "CÓDIGO CERO", "YOUTUBE", "RADIO ONLINE", "OCARINA SOCIAL"]

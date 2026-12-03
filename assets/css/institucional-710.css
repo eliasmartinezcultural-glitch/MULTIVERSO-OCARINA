@@ -1,4 +1,4 @@
-/* MULTIVERSO OCARINA 7.10 · sistema de recorrido, distribución y anti-superposición */
+/* MULTIVERSO OCARINA 7.20 · acceso directo, foco y prevención de superposiciones */
 :root{--mo-header-offset:104px;scroll-padding-top:var(--mo-header-offset)}
 html,body{max-width:100%;overflow-x:clip}
 body{min-width:320px}
@@ -150,4 +150,23 @@ main section[id]{scroll-margin-top:var(--mo-header-offset)}
 @media(forced-colors:active){
  :where(a,button,[tabindex]):focus-visible{outline:2px solid Highlight!important}
  .initiative-card,.gift-card,.contact-links a{border:1px solid CanvasText!important}
+}
+
+/* Acceso directo: el enlace de salto no debe tapar el encabezado en reposo. */
+.skip-link{
+  transform:translateY(calc(-100% - 20px))!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transition:transform .18s ease,opacity .18s ease,visibility .18s!important;
+}
+.skip-link:focus-visible{
+  transform:translateY(0)!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+#iniciativas[tabindex="-1"]:focus{outline:none}
+@media(prefers-reduced-motion:reduce){
+  .skip-link{transition:none!important}
 }
