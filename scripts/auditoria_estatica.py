@@ -114,7 +114,7 @@ if index.exists():
     if not nav_block or any(pos < 0 for pos in nav_positions) or nav_positions != sorted(nav_positions):
         errors.append("La navegación debe respetar el mismo orden que el recorrido principal.")
     if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1 or html.count("institucional-690.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
-    if "youtube.com/@EliasM-creator" not in html or "zeno.fm/radio/radiando-ando/" not in html or "Compartir%20por%20WhatsApp" not in html: errors.append("El pie de página debe incluir YouTube, Radiando Ando y compartir por WhatsApp.")
+    if "youtube.com/@EliasM-creator" not in html or "zeno.fm/radio/radiando-ando/" not in html or "wa.me/" not in html: errors.append("El pie de página debe incluir YouTube, Radiando Ando y compartir por WhatsApp.")
     if "Seis piezas gráficas originales" not in html or "archivo audiovisual" not in html: errors.append("La colección debe explicar su vínculo con el archivo audiovisual público.")
     social_js = (ROOT / "assets/js/salas.js").read_text(encoding="utf-8")
     for term in ("Cosechas Chañarenses", "50 años · Escuela 273", "Colonia japonesa", "INSTAGRAM_URL", "FACEBOOK_URL", "YT_CHANNEL", "Radiando Ando"):
