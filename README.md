@@ -80,6 +80,9 @@ Las salas integradas permiten conocer cada iniciativa dentro del portal y conser
 
 ## Estructura del repositorio
 
+La página pública se mantiene deliberadamente breve: presentación, nueve accesos, colección de regalos, dedicatoria y canales de contacto. La descripción de Ocarina Producciones aclara su aporte al universo sin establecer una jerarquía sobre los demás proyectos.
+
+
 - `index.html`: portada institucional, metadatos, navegación, iniciativas y dedicatoria.
 - `assets/css/institucional-670.css`: sistema visual institucional consolidado, responsive y accesible.
 - `assets/css/salas.css` y `assets/css/salas-540.css`: presentación y adaptación de las salas integradas.

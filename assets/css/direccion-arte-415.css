@@ -88,3 +88,6 @@ body{background:var(--mo-paper);color:var(--mo-ink);font-family:Inter,"DM Sans",
  .footer-inner{padding-block:32px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.initiative-card,.gift-card,.hero-actions a{transition:none!important}.initiative-card:hover,.gift-card:hover,.hero-actions a:hover{transform:none!important}}
+
+.production-role{max-width:78ch;margin:13px 0 0;color:#788078;font-size:.79rem;line-height:1.65}
+.production-role strong{color:#536b53;font-weight:850}
