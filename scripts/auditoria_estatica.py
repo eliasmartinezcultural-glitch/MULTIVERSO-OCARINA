@@ -90,17 +90,18 @@ if index.exists():
     if re.search(r'data-mode-(?:panel|choice)|modo-selector|mode-selector|planetarium|astronaut|adventurer|librarian', html, re.I):
         errors.append("La página no debe incluir modos de visualización ni planetario.")
     if html.count('data-room-open="') != 9: errors.append("Deben existir nueve accesos de proyecto en la portada.")
-    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/institucional-690.css", "assets/css/institucional-700.css", "assets/js/experiencia-710.js", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-contenido-730.js", "assets/css/conexiones-730.css", "assets/css/produccion-740.css", "assets/js/regalos-600.js"):
+    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/institucional-690.css", "assets/css/institucional-700.css", "assets/js/experiencia-710.js", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-contenido-730.js", "assets/css/conexiones-730.css", "assets/css/produccion-740.css", "assets/css/regalos-314.css", "assets/js/regalos-314.js"):
         if asset not in html: errors.append(f"Falta conectar el recurso requerido: {asset}")
         if not (ROOT / asset).is_file(): errors.append(f"No existe el recurso requerido: {asset}")
-    if html.count('data-gift-section') != 1 or html.count('data-gift-download=') != 3 or html.count('data-gift-preview=') != 3:
-        errors.append("Debe existir una única sección de regalitos con tres descargas.")
+    if html.count('data-gift-section') != 1 or 'regalos-314.js' not in html or 'regalos-314.css' not in html:
+        errors.append("Debe existir una única colección de regalos conectada a su nuevo sistema visual y funcional.")
     if not re.search(r"(?:sin registro|no necesitás registrarte)", html.lower()): errors.append("Los regalitos deben aclarar que no requieren registro.")
     vm = re.search(r'name="application-version"\s+content="([^"]+)"', html)
     vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
     if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
-    if vm and vm.group(1) != "7.40": errors.append("La identidad institucional debe declarar la versión 7.40.")
+    if vm and vm.group(1) != "3.14": errors.append("La identidad institucional debe declarar la versión 3.14.")
+    if "VERSIÓN ACTUALIZADA · 3.14" not in html: errors.append("La portada debe mostrar el indicativo de versión actualizada 3.14.")
     if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
     order = ['id="proposito"', 'id="iniciativas"', 'id="regalitos"', 'id="participar"', 'id="dedicatoria"']
     positions = [html.find(item) for item in order]
@@ -114,15 +115,15 @@ if index.exists():
         errors.append("La navegación debe respetar el mismo orden que el recorrido principal.")
     if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1 or html.count("institucional-690.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
     if "youtube.com/@EliasM-creator" not in html or "zeno.fm/radio/radiando-ando/" not in html or "produccion-ocarina" not in html: errors.append("El contacto debe incluir YouTube y Radiando Ando.")
-    if "Cada pieza incluye un código QR" not in html: errors.append("Los regalitos deben explicar el vínculo con el contenido público.")
+    if "Seis piezas gráficas originales" not in html or "archivo audiovisual" not in html: errors.append("La colección debe explicar su vínculo con el archivo audiovisual público.")
     social_js = (ROOT / "assets/js/salas.js").read_text(encoding="utf-8")
     for term in ("Cosechas Chañarenses", "50 años · Escuela 273", "Colonia japonesa", "INSTAGRAM_URL", "FACEBOOK_URL", "YT_CHANNEL", "Radiando Ando"):
         if term not in social_js: errors.append("Falta contenido o enlace de integración: " + term)
-    gift_js = (ROOT / "assets/js/regalos-600.js").read_text(encoding="utf-8")
+    gift_js = (ROOT / "assets/js/regalos-314.js").read_text(encoding="utf-8")
     gift_data = (ROOT / "assets/js/regalos-contenido-730.js").read_text(encoding="utf-8")
     for term in ("Cosechas Chañarenses", "50 AÑOS · ESCUELA 273", "COLONIA JAPONESA · HISTORIA LOCAL"):
         if term.lower() not in gift_data.lower(): errors.append("Falta destino QR de regalito: " + term)
-    if "qrBlock" not in gift_js or "OCARINA_GIFT_CONTENT" not in gift_js: errors.append("Los regalitos deben incorporar sus códigos QR.")
+    if "qrPath" not in gift_js or "OCARINA_GIFT_CONTENT" not in gift_js: errors.append("Los regalitos deben incorporar sus códigos QR disponibles.")
     if not re.search(r'<a class="skip-link" href="#iniciativas">', html): errors.append("Debe existir un acceso directo a las iniciativas.")
     if not re.search(r'<section[^>]*id="iniciativas"[^>]*tabindex="-1"', html): errors.append("El destino del salto a iniciativas debe poder recibir foco.")
     skip_css = (ROOT / "assets/css/institucional-710.css").read_text(encoding="utf-8")
@@ -134,10 +135,11 @@ found = re.findall(r'\{name:"([^"]+)"', projects)
 if found != expected: errors.append("El catálogo de iniciativas debe conservar sus nueve identidades.")
 if len(found) != len(set(found)): errors.append("Hay nombres duplicados en el catálogo.")
 
-gifts = (ROOT / "assets/js/regalos-600.js").read_text(encoding="utf-8")
-for gift in ("postcard:", "wallpaper:", "message:", "createObjectURL", "data:image/svg+xml", "giftPreviewDialog", "data-gift-preview", "c.toBlob"):
-    if gift not in gifts: errors.append(f"Falta función o recurso de regalitos: {gift}")
+gifts = (ROOT / "assets/js/regalos-314.js").read_text(encoding="utf-8")
+for gift in ('name:"Cosechas Chañarenses"', 'name:"50 años · Escuela 273"', 'name:"Colonia japonesa"', 'name:"Feria Franca · Productores"', 'name:"Puesto Chañar · Taller de chacinados"', 'name:"Festival de la Ñuke Mapu"', "createObjectURL", "data:image/svg+xml", "giftPreviewDialog", "data-gift-preview", "c.toBlob"):
+    if gift not in gifts: errors.append(f"Falta función o pieza de la colección de regalos: {gift}")
 if "data-mode-panel" in gifts: errors.append("El sistema de regalitos no debe depender de modos de visualización.")
+if len(re.findall(r'name:"', gifts)) != 6: errors.append("La colección debe contener exactamente seis regalos.")
 
 if errors:
     print("\n".join("ERROR: " + item for item in errors)); sys.exit(1)
