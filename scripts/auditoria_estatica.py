@@ -111,7 +111,7 @@ if found != expected: errors.append("El catálogo de iniciativas debe conservar 
 if len(found) != len(set(found)): errors.append("Hay nombres duplicados en el catálogo.")
 
 gifts = (ROOT / "assets/js/regalos-600.js").read_text(encoding="utf-8")
-for gift in ("postcard:", "wallpaper:", "message:", "createObjectURL", "data:image/svg+xml", "giftPreviewDialog", "data-gift-preview", "canvas.toBlob"):
+for gift in ("postcard:", "wallpaper:", "message:", "createObjectURL", "data:image/svg+xml", "giftPreviewDialog", "data-gift-preview", "c.toBlob"):
     if gift not in gifts: errors.append(f"Falta función o recurso de regalitos: {gift}")
 if "data-mode-panel" in gifts: errors.append("El sistema de regalitos no debe depender de modos de visualización.")
 
