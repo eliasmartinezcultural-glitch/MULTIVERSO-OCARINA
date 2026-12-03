@@ -158,3 +158,6 @@ Se conectan los accesos públicos de Instagram, Facebook, YouTube y Radiando And
 El reproductor persistente se identifica como Radiando Ando, nombre de la emisora pública en Zeno. Se conserva el control de reproducción, pausa y volumen; no se inventan datos de canción o programa que la señal no proporcione.
 
 Los tres regalitos se rediseñan con identidad editorial de Universo Ocarina y códigos QR generados localmente hacia contenido público: una postal al registro Cosechas Chañarenses, un fondo a Radiando Ando y una tarjeta a Instagram. Las piezas siguen descargándose sin registro ni servicios externos. No se presenta una ilustración como fotografía documental; las fotografías originales para nuevas ediciones quedan pendientes de incorporar desde el archivo propio.
+
+
+La versión 7.31 ajusta la composición de la postal para mantener el código QR, su leyenda y el pie editorial en áreas separadas, y alinea el dial gráfico de la sala de radio con el nombre Radiando Ando.

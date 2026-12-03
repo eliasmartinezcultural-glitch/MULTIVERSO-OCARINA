@@ -15,7 +15,7 @@ function makeSvg(type){
  const anchor=type==="postcard"?"start":"middle";
  const lines=g.lines.map((v,i)=>'<text x="'+titleX+'" y="'+(titleY+i*gap)+'" text-anchor="'+anchor+'" fill="'+P.ink+'" font-family="Georgia,serif" font-size="'+size+'" font-weight="600" letter-spacing="-2">'+esc(v)+'</text>').join("");
  const subX=titleX,subY=titleY+gap*g.lines.length+30;
- const qrSize=portrait?250:message?220:230,qrX=portrait?(w-qrSize)/2:message?w-qrSize-105:w-qrSize-105,qrY=portrait?1450:message?790:755;
+ const qrSize=portrait?250:message?220:205,qrX=portrait?(w-qrSize)/2:message?w-qrSize-105:w-qrSize-105,qrY=portrait?1450:message?790:700;
  const qr=g.qr?qrBlock(g.qr,qrX,qrY,qrSize):"";
  const qrLabelY=qrY+qrSize+38,qrText='<text x="'+(qrX+qrSize/2)+'" y="'+qrLabelY+'" text-anchor="middle" fill="'+P.forest+'" font-family="Arial,sans-serif" font-size="'+(portrait?23:20)+'" font-weight="700" letter-spacing="2">'+esc(g.qr?.label||"CONTENIDO OCARINA")+'</text>';
  const hills='<path d="M0 '+h*.72+' Q'+w*.18+' '+h*.62+' '+w*.36+' '+h*.72+' T'+w+' '+h*.68+' V'+h+' H0Z" fill="#d6dfd0"/><path d="M0 '+h*.82+' Q'+w*.3+' '+h*.72+' '+w*.55+' '+h*.82+' T'+w+' '+h*.77+' V'+h+' H0Z" fill="#91a78e"/><path d="M0 '+h*.91+' Q'+w*.3+' '+h*.84+' '+w*.6+' '+h*.91+' T'+w+' '+h*.88+' V'+h+' H0Z" fill="#496c50"/><g fill="none" stroke="#f8f5ec" stroke-width="3" opacity=".72"><path d="M0 '+h*.84+' Q'+w*.3+' '+h*.76+' '+w*.58+' '+h*.84+' T'+w+' '+h*.79+'"/><path d="M0 '+h*.9+' Q'+w*.32+' '+h*.82+' '+w*.6+' '+h*.9+' T'+w+' '+h*.85+'"/></g>';

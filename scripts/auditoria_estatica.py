@@ -100,7 +100,7 @@ if index.exists():
     vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
     if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
-    if vm and vm.group(1) != "7.30": errors.append("La identidad institucional debe declarar la versión 7.30.")
+    if vm and vm.group(1) != "7.31": errors.append("La identidad institucional debe declarar la versión 7.31.")
     if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
     order = ['id="proposito"', 'id="iniciativas"', 'id="regalitos"', 'id="participar"', 'id="dedicatoria"']
     positions = [html.find(item) for item in order]
