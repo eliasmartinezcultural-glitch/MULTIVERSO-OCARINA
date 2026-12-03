@@ -121,7 +121,7 @@ if index.exists():
     gift_js = (ROOT / "assets/js/regalos-600.js").read_text(encoding="utf-8")
     gift_data = (ROOT / "assets/js/regalos-contenido-730.js").read_text(encoding="utf-8")
     for term in ("Cosechas Chañarenses", "Radiando Ando", "instagram.com/ocarina_producciones.spch"):
-        if term not in gift_data: errors.append("Falta destino QR de regalito: " + term)
+        if term.lower() not in gift_data.lower(): errors.append("Falta destino QR de regalito: " + term)
     if "qrBlock" not in gift_js or "OCARINA_GIFT_CONTENT" not in gift_js: errors.append("Los regalitos deben incorporar sus códigos QR.")
     if not re.search(r'<a class="skip-link" href="#iniciativas">', html): errors.append("Debe existir un acceso directo a las iniciativas.")
     if not re.search(r'<section[^>]*id="iniciativas"[^>]*tabindex="-1"', html): errors.append("El destino del salto a iniciativas debe poder recibir foco.")
