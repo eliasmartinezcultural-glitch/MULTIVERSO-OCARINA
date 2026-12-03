@@ -90,7 +90,7 @@ if index.exists():
     if re.search(r'data-mode-(?:panel|choice)|modo-selector|mode-selector|planetarium|astronaut|adventurer|librarian', html, re.I):
         errors.append("La página no debe incluir modos de visualización ni planetario.")
     if html.count('data-room-open="') != 9: errors.append("Deben existir nueve accesos de proyecto en la portada.")
-    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/institucional-690.css", "assets/css/institucional-700.css", "assets/js/experiencia-710.js", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-contenido-730.js", "assets/css/conexiones-730.css", "assets/css/produccion-740.css", "assets/css/regalos-314.css", "assets/js/regalos-314.js"):
+    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/institucional-690.css", "assets/css/institucional-700.css", "assets/js/experiencia-710.js", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-contenido-730.js", "assets/css/conexiones-730.css", "assets/css/orden-simple-314.css", "assets/css/regalos-314.css", "assets/js/regalos-314.js"):
         if asset not in html: errors.append(f"Falta conectar el recurso requerido: {asset}")
         if not (ROOT / asset).is_file(): errors.append(f"No existe el recurso requerido: {asset}")
     if html.count('data-gift-section') != 1 or 'regalos-314.js' not in html or 'regalos-314.css' not in html:
@@ -103,18 +103,18 @@ if index.exists():
     if vm and vm.group(1) != "3.14": errors.append("La identidad institucional debe declarar la versión 3.14.")
     if "VERSIÓN ACTUALIZADA · 3.14" not in html: errors.append("La portada debe mostrar el indicativo de versión actualizada 3.14.")
     if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
-    order = ['id="proposito"', 'id="iniciativas"', 'id="regalitos"', 'id="participar"', 'id="dedicatoria"']
+    order = ['class="institutional-hero"', 'id="iniciativas"', 'id="regalitos"', 'id="dedicatoria"']
     positions = [html.find(item) for item in order]
     if any(pos < 0 for pos in positions) or positions != sorted(positions):
-        errors.append("El recorrido principal debe ser propósito, iniciativas, regalos, participación y dedicatoria.")
+        errors.append("El recorrido principal debe ser introducción, nueve iniciativas, regalos y dedicatoria.")
     nav_block = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', html, re.S)
     nav_html = nav_block.group(1) if nav_block else ""
-    nav_order = ['href="#proposito"', 'href="#iniciativas"', 'href="#regalitos"']
+    nav_order = ['href="#iniciativas"', 'href="#regalitos"']
     nav_positions = [nav_html.find(item) for item in nav_order]
     if not nav_block or any(pos < 0 for pos in nav_positions) or nav_positions != sorted(nav_positions):
         errors.append("La navegación debe respetar el mismo orden que el recorrido principal.")
     if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1 or html.count("institucional-690.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
-    if "youtube.com/@EliasM-creator" not in html or "zeno.fm/radio/radiando-ando/" not in html or "produccion-ocarina" not in html: errors.append("El contacto debe incluir YouTube y Radiando Ando.")
+    if "youtube.com/@EliasM-creator" not in html or "zeno.fm/radio/radiando-ando/" not in html or "Compartir%20por%20WhatsApp" not in html: errors.append("El pie de página debe incluir YouTube, Radiando Ando y compartir por WhatsApp.")
     if "Seis piezas gráficas originales" not in html or "archivo audiovisual" not in html: errors.append("La colección debe explicar su vínculo con el archivo audiovisual público.")
     social_js = (ROOT / "assets/js/salas.js").read_text(encoding="utf-8")
     for term in ("Cosechas Chañarenses", "50 años · Escuela 273", "Colonia japonesa", "INSTAGRAM_URL", "FACEBOOK_URL", "YT_CHANNEL", "Radiando Ando"):
