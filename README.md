@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión institucional: 6.80**  
+**Versión institucional: 6.90**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -105,17 +105,17 @@ La dedicatoria a **Rosa Benita Bustos** es permanente y debe conservarse en futu
 San Patricio del Chañar · Neuquén · Argentina
 
 
-## Sistema visual institucional 6.80
+## Sistema visual institucional 6.90
 
 La portada conserva una dirección de arte editorial sobria y cálida. Las cinco hojas institucionales acumuladas entre 6.10 y 6.50 se consolidaron en `assets/css/institucional-670.css`, manteniendo el orden de cascada y sumando un refinamiento de foco visible, legibilidad, controles táctiles y movimiento reducido. La ilustración de portada se usa como recurso transitorio de identidad; será reemplazada por fotografía territorial propia cuando se incorpore el original.
 
 
-## Experiencia breve y cercana 6.80
+## Experiencia breve y cercana 6.90
 
 La portada se reorganiza para que las personas comprendan rápidamente qué es el Multiverso, elijan una de sus iniciativas, accedan a los regalitos gratuitos o encuentren cómo conectar. Se redujo el texto repetido y la altura de las secciones, se simplificaron las llamadas a la acción y se mantuvo la igualdad visual entre las nueve iniciativas. La capa está en `assets/css/institucional-670.css`.
 
 
-## Consolidación técnica 6.80
+## Consolidación técnica 6.90
 
 - Se consolidaron las cinco hojas de estilo institucionales en un único archivo para reducir solicitudes y simplificar el mantenimiento.
 - Se evolucionó el símbolo circular de la marca conservando su lenguaje cromático y su silueta reconocible.
@@ -124,8 +124,13 @@ La portada se reorganiza para que las personas comprendan rápidamente qué es e
 - La fotografía propia de portada sigue pendiente de incorporación; no se presenta una imagen de archivo como fotografía local.
 
 
-## Dirección de arte editorial 6.80
+## Dirección de arte editorial 6.90
 
-La versión 6.80 refina la experiencia visual sin alterar el propósito ni la autonomía de las nueve iniciativas. La portada adopta una composición editorial con mayor contraste tipográfico, paleta territorial sobria, jerarquía clara, ritmo de lectura y espacios de descanso. Las tarjetas de iniciativas ganan consistencia visual, foco y estados de interacción; los regalitos reciben una presentación más cuidada; la dedicatoria mantiene su retrato original y su carácter íntimo.
+La versión 6.90 refina la experiencia visual sin alterar el propósito ni la autonomía de las nueve iniciativas. La portada adopta una composición editorial con mayor contraste tipográfico, paleta territorial sobria, jerarquía clara, ritmo de lectura y espacios de descanso. Las tarjetas de iniciativas ganan consistencia visual, foco y estados de interacción; los regalitos reciben una presentación más cuidada; la dedicatoria mantiene su retrato original y su carácter íntimo.
 
-La ilustración de portada sigue identificada como ilustración y no se presenta como fotografía documental. La fotografía territorial propia queda pendiente de incorporación cuando se entregue el archivo original. La hoja 6.80 funciona como capa de dirección de arte sobre la base 6.70 para evitar reescribir de golpe el sistema funcional y reducir el riesgo de regresiones.
+La ilustración de portada sigue identificada como ilustración y no se presenta como fotografía documental. La fotografía territorial propia queda pendiente de incorporación cuando se entregue el archivo original. La hoja 6.90 funciona como capa de dirección de arte sobre la base 6.70 para evitar reescribir de golpe el sistema funcional y reducir el riesgo de regresiones.
+
+
+## Experiencia de regalos 6.90
+
+La sección de regalos incorpora vistas previas ampliables, tres composiciones gráficas originales y descargas PNG de alta resolución generadas localmente en el dispositivo, con SVG como alternativa. No requiere registro ni recopila datos. Se mejoraron la jerarquía editorial, las tarjetas, la navegación móvil y los mensajes accesibles de estado.
