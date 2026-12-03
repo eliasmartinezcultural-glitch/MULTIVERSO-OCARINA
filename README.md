@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión institucional: 7.20**  
+**Versión pública actualizada: 3.14**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -50,6 +50,12 @@ La presencia de una iniciativa en el portal no significa que todas sus funciones
 10. **Continuidad:** priorizar mejoras verificables y mantenibles antes que acumular funciones.
 
 La forma jurídica de la iniciativa permanece sin definición. Este repositorio no constituye un estatuto ni acredita personería jurídica.
+
+## Actualización pública · versión 3.14
+
+La portada incorpora una selección ampliada de seis producciones del canal oficial de Ocarina y una colección de seis regalos gráficos originales descargables en PNG de alta resolución. Las piezas se inspiran en registros identificables del archivo audiovisual: Cosechas Chañarenses, Escuela 273, Colonia japonesa, Feria Franca, Puesto Chañar y Festival de la Ñuke Mapu. Los enlaces conducen a los videos originales; las piezas gráficas son ilustraciones editoriales, no fotografías documentales ni sustitutos de los registros.
+
+La versión visible del sitio es 3.14. El portal conserva sus nueve iniciativas, la autonomía de cada proyecto y la dedicatoria permanente.
 
 ## Experiencia del sitio · versión 6.30
 
