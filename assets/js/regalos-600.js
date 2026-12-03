@@ -7,7 +7,7 @@ wallpaper:{w:1080,h:1920,file:"radiando-ando-fondo-sonoro.png",title:"Fondo sono
 message:{w:1200,h:1200,file:"ocarina-tarjeta-para-conectar.png",title:"Tarjeta para conectar · Ocarina",lines:["Las historias","nos acercan."],sub:"Compartí una mirada y conectá con Ocarina.",label:"HISTORIAS · PERSONAS · TERRITORIO",qr:C.message}
 };
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-function qrPath(qr){if(!qr?.qr||!qr.modules)return"";return qr.qr.split(",").map((hex,y)=>{const bits=BigInt("0x"+hex).toString(2).padStart(qr.modules,"0");let row="";for(let x=0;x<bits.length;x++)if(bits[x]==="1")row+="M"+x+" "+y+"h1v1h-1z";return row;}).join("");}
+function qrPath(qr){if(!qr?.qr||!qr.modules)return"";return qr.qr.split(",").map((hex,y)=>{const bits=parseInt(hex,16).toString(2).padStart(qr.modules,"0");let row="";for(let x=0;x<bits.length;x++)if(bits[x]==="1")row+="M"+x+" "+y+"h1v1h-1z";return row;}).join("");}
 function qrBlock(qr,x,y,size){if(!qr)return"";const path=qrPath(qr),scale=size/qr.modules;return '<g transform="translate('+x+' '+y+')"><rect width="'+size+'" height="'+size+'" rx="12" fill="#fff" stroke="#d7d9cb" stroke-width="3"/><path d="'+path+'" fill="'+P.ink+'" transform="scale('+scale+')"/></g>';}
 function makeSvg(type){
  const g=G[type],w=g.w,h=g.h,c=w/2,portrait=type==="wallpaper",message=type==="message";

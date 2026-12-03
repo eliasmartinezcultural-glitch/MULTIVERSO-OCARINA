@@ -164,3 +164,6 @@ La versión 7.31 ajusta la composición de la postal para mantener el código QR
 
 
 La versión 7.32 amplía el área blanca de los códigos QR de los regalos para mantener también dentro de ella las leyendas de lectura y mejorar su separación del pie gráfico.
+
+
+La versión 7.33 simplifica la lectura de las matrices QR para ampliar compatibilidad con navegadores móviles antiguos, manteniendo los códigos generados localmente y sin dependencias externas.
