@@ -90,7 +90,7 @@ if index.exists():
     if re.search(r'data-mode-(?:panel|choice)|modo-selector|mode-selector|planetarium|astronaut|adventurer|librarian', html, re.I):
         errors.append("La página no debe incluir modos de visualización ni planetario.")
     if html.count('data-room-open="') != 9: errors.append("Deben existir nueve accesos de proyecto en la portada.")
-    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/institucional-690.css", "assets/css/institucional-700.css", "assets/js/experiencia-710.js", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-600.js"):
+    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/institucional-690.css", "assets/css/institucional-700.css", "assets/js/experiencia-710.js", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-contenido-730.js", "assets/css/conexiones-730.css", "assets/js/regalos-600.js"):
         if asset not in html: errors.append(f"Falta conectar el recurso requerido: {asset}")
         if not (ROOT / asset).is_file(): errors.append(f"No existe el recurso requerido: {asset}")
     if html.count('data-gift-section') != 1 or html.count('data-gift-download=') != 3 or html.count('data-gift-preview=') != 3:
@@ -100,7 +100,7 @@ if index.exists():
     vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
     if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
-    if vm and vm.group(1) != "7.20": errors.append("La identidad institucional debe declarar la versión 7.20.")
+    if vm and vm.group(1) != "7.30": errors.append("La identidad institucional debe declarar la versión 7.30.")
     if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
     order = ['id="proposito"', 'id="iniciativas"', 'id="regalitos"', 'id="participar"', 'id="dedicatoria"']
     positions = [html.find(item) for item in order]
@@ -113,6 +113,16 @@ if index.exists():
     if not nav_block or any(pos < 0 for pos in nav_positions) or nav_positions != sorted(nav_positions):
         errors.append("La navegación debe respetar el mismo orden que el recorrido principal.")
     if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1 or html.count("institucional-690.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
+    if "youtube.com/@EliasM-creator" not in html or "zeno.fm/radio/radiando-ando/" not in html: errors.append("El contacto debe incluir YouTube y Radiando Ando.")
+    if "Cada pieza incluye un código QR" not in html: errors.append("Los regalitos deben explicar el vínculo con el contenido público.")
+    social_js = (ROOT / "assets/js/salas.js").read_text(encoding="utf-8")
+    for term in ("Cosechas Chañarenses", "50 años · Escuela 273", "Colonia japonesa", "INSTAGRAM_URL", "FACEBOOK_URL", "YT_CHANNEL", "Radiando Ando"):
+        if term not in social_js: errors.append("Falta contenido o enlace de integración: " + term)
+    gift_js = (ROOT / "assets/js/regalos-600.js").read_text(encoding="utf-8")
+    gift_data = (ROOT / "assets/js/regalos-contenido-730.js").read_text(encoding="utf-8")
+    for term in ("Cosechas Chañarenses", "Radiando Ando", "instagram.com/ocarina_producciones.spch"):
+        if term not in gift_data: errors.append("Falta destino QR de regalito: " + term)
+    if "qrBlock" not in gift_js or "OCARINA_GIFT_CONTENT" not in gift_js: errors.append("Los regalitos deben incorporar sus códigos QR.")
     if not re.search(r'<a class="skip-link" href="#iniciativas">', html): errors.append("Debe existir un acceso directo a las iniciativas.")
     if not re.search(r'<section[^>]*id="iniciativas"[^>]*tabindex="-1"', html): errors.append("El destino del salto a iniciativas debe poder recibir foco.")
     skip_css = (ROOT / "assets/css/institucional-710.css").read_text(encoding="utf-8")

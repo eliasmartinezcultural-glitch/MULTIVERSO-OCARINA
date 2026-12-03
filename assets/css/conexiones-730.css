@@ -1,0 +1,42 @@
+/* MULTIVERSO OCARINA 7.30 · integración editorial de redes, audio y regalos */
+.social-featured-intro{max-width:900px;margin:28px auto 14px}
+.social-featured-intro h4{margin:7px 0;color:var(--room-deep);font:clamp(1.35rem,2.5vw,1.8rem)/1.1 Georgia,serif}
+.social-featured-intro p{max-width:680px;margin:0;color:var(--room-muted);font-size:.86rem;line-height:1.65}
+.social-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 auto 18px;max-width:1000px}
+.social-featured-card{display:grid;grid-template-rows:auto auto auto auto;min-width:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--room-accent),transparent 76%);border-radius:17px;background:var(--room-paper);color:var(--room-ink);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.social-featured-card:hover{transform:translateY(-3px);border-color:var(--room-accent);box-shadow:0 14px 34px #13251b18}
+.social-featured-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:color-mix(in srgb,var(--room-accent),var(--room-paper) 86%)}
+.social-featured-card>span{margin:13px 14px 5px;color:var(--room-accent);font-size:.55rem;font-weight:900;letter-spacing:.13em}
+.social-featured-card>b{margin:0 14px;color:var(--room-deep);font-size:.93rem;line-height:1.3}
+.social-featured-card>small{margin:8px 14px 14px;color:var(--room-muted);font-size:.68rem;font-weight:800}
+.social-network-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 24px}
+.social-network-links a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--room-accent),transparent 65%);border-radius:999px;background:var(--room-paper);color:var(--room-deep);font-size:.68rem;font-weight:850;text-decoration:none}
+.social-network-links a:hover{border-color:var(--room-accent);background:color-mix(in srgb,var(--room-accent),var(--room-paper) 91%)}
+.social-featured-card:focus-visible,.social-network-links a:focus-visible{outline:3px solid var(--room-accent);outline-offset:3px}
+.radio-dial-label{max-width:90%;font-size:clamp(.42rem,1.1vw,.58rem)!important;letter-spacing:.08em!important;white-space:nowrap}
+.radio-floating-brand b{font-size:.72rem;letter-spacing:.1em}
+.radio-float-restore{font-size:.7rem}
+.gift-preview img{display:block;width:100%;height:100%;object-fit:contain}
+.gift-postcard .gift-preview{background:linear-gradient(145deg,#f7f1e3,#dce8d9)}
+.gift-wallpaper .gift-preview{background:linear-gradient(155deg,#e9e1c9,#d6e6df)}
+.gift-message .gift-preview{background:linear-gradient(145deg,#f4e9dd,#e5e1ee)}
+.gift-preview:focus-visible{outline:3px solid #31563e;outline-offset:4px}
+@media(max-width:900px){.social-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.social-featured-card:last-child{grid-column:1/-1;max-width:calc(50% - 7px);justify-self:center}}
+@media(max-width:760px){
+ .social-featured-grid{grid-template-columns:1fr;gap:10px}
+ .social-featured-card,.social-featured-card:last-child{grid-template-columns:clamp(104px,29vw,138px) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:center;max-width:none;width:100%}
+ .social-featured-card img{grid-column:1;grid-row:1/4;width:100%;height:100%;min-height:104px;aspect-ratio:auto;object-fit:cover}
+ .social-featured-card>span{grid-column:2;margin:10px 12px 3px;font-size:.5rem}
+ .social-featured-card>b{grid-column:2;margin:0 12px;font-size:.82rem}
+ .social-featured-card>small{grid-column:2;margin:5px 12px 10px;font-size:.64rem}
+ .social-network-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .social-network-links a{min-width:0;padding:9px 8px;font-size:.64rem}
+}
+@media(max-width:380px){
+ .social-featured-card,.social-featured-card:last-child{grid-template-columns:92px minmax(0,1fr)}
+ .social-featured-card>span{font-size:.46rem;letter-spacing:.08em}
+ .social-featured-card>b{font-size:.76rem}
+ .social-network-links a{font-size:.6rem}
+}
+@media(prefers-reduced-motion:reduce){.social-featured-card,.social-network-links a{transition:none!important}.social-featured-card:hover{transform:none}}
+@media(forced-colors:active){.social-featured-card,.social-network-links a{border:1px solid CanvasText}}

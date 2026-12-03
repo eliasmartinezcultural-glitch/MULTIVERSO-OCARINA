@@ -149,3 +149,12 @@ La versión 7.10 ordena la experiencia de principio a fin: propósito, iniciativ
 ## Acceso directo y foco 7.20
 
 Se corrige el enlace de salto «Ir directamente a las iniciativas»: permanece fuera de la vista mientras no se utiliza y aparece al recibir foco de teclado, evitando superponerse al encabezado. La sección de iniciativas pasa a ser un destino enfocable para que el salto traslade también el foco y no solo el desplazamiento visual. Se conserva el acceso desde la navegación principal y desde la llamada a la acción de portada.
+
+
+## Integración de redes, radio y regalos · versión 7.30
+
+Se conectan los accesos públicos de Instagram, Facebook, YouTube y Radiando Ando, conservando cada plataforma como origen de sus publicaciones y emisiones. La sala Ocarina Social incorpora una selección audiovisual del canal público (Cosechas Chañarenses, 50 años · Escuela 273 y Colonia japonesa), miniaturas enlazadas a sus videos originales y accesos directos a las cuatro plataformas. Las vistas incrustadas de Instagram y Facebook dependen de las políticas de cada servicio y mantienen enlaces alternativos.
+
+El reproductor persistente se identifica como Radiando Ando, nombre de la emisora pública en Zeno. Se conserva el control de reproducción, pausa y volumen; no se inventan datos de canción o programa que la señal no proporcione.
+
+Los tres regalitos se rediseñan con identidad editorial de Universo Ocarina y códigos QR generados localmente hacia contenido público: una postal al registro Cosechas Chañarenses, un fondo a Radiando Ando y una tarjeta a Instagram. Las piezas siguen descargándose sin registro ni servicios externos. No se presenta una ilustración como fotografía documental; las fotografías originales para nuevas ediciones quedan pendientes de incorporar desde el archivo propio.
