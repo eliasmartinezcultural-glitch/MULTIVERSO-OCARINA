@@ -139,3 +139,8 @@ La sección de regalos incorpora vistas previas ampliables, tres composiciones g
 ## Calidad integral 7.00
 
 La versión 7.00 incorpora una capa final de calidad de experiencia: navegación con estado de sección para lectores de pantalla, foco visible consistente, objetivos de anclaje compatibles con el encabezado fijo, estados de interacción más claros y ajustes de lectura y movimiento reducido. Las imágenes ilustrativas de las tarjetas se declaran decorativas cuando el nombre del proyecto ya aporta la información accesible. La portada identifica explícitamente su paisaje como ilustración editorial. Se mantiene pendiente la fotografía territorial original para sustituirla cuando sea entregada; no se utiliza fotografía de archivo como si fuera propia.
+
+
+## Recorrido integral y orden visual 7.10
+
+La versión 7.10 ordena la experiencia de principio a fin: propósito, iniciativas, regalitos, participación/contacto y dedicatoria. La navegación principal respeta esa secuencia y utiliza nombres directos. Se ajustan los puntos de quiebre para tabletas y teléfonos, el reparto de espacio en encabezados, tarjetas y botones, la prevención de desbordes horizontales, el tamaño de objetivos táctiles, los márgenes de anclaje y la convivencia de los elementos flotantes. La auditoría incorpora una comprobación explícita del orden de lectura y navegación.

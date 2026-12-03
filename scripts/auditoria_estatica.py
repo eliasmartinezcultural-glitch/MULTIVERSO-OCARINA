@@ -90,7 +90,7 @@ if index.exists():
     if re.search(r'data-mode-(?:panel|choice)|modo-selector|mode-selector|planetarium|astronaut|adventurer|librarian', html, re.I):
         errors.append("La página no debe incluir modos de visualización ni planetario.")
     if html.count('data-room-open="') != 9: errors.append("Deben existir nueve accesos de proyecto en la portada.")
-    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/institucional-690.css", "assets/css/institucional-700.css", "assets/js/experiencia-700.js", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-600.js"):
+    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/institucional-690.css", "assets/css/institucional-700.css", "assets/js/experiencia-710.js", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-600.js"):
         if asset not in html: errors.append(f"Falta conectar el recurso requerido: {asset}")
         if not (ROOT / asset).is_file(): errors.append(f"No existe el recurso requerido: {asset}")
     if html.count('data-gift-section') != 1 or html.count('data-gift-download=') != 3 or html.count('data-gift-preview=') != 3:
@@ -100,8 +100,16 @@ if index.exists():
     vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
     if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
-    if vm and vm.group(1) != "7.00": errors.append("La nueva identidad institucional debe declarar la versión 7.00.")
+    if vm and vm.group(1) != "7.10": errors.append("La nueva identidad institucional debe declarar la versión 7.10.")
     if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
+    order = ['id="proposito"', 'id="iniciativas"', 'id="regalitos"', 'id="participar"', 'id="dedicatoria"']
+    positions = [html.find(item) for item in order]
+    if any(pos < 0 for pos in positions) or positions != sorted(positions):
+        errors.append("El recorrido principal debe ser propósito, iniciativas, regalos, participación y dedicatoria.")
+    nav_order = ['href="#proposito"', 'href="#iniciativas"', 'href="#regalitos"']
+    nav_positions = [html.find(item) for item in nav_order]
+    if any(pos < 0 for pos in nav_positions) or nav_positions != sorted(nav_positions):
+        errors.append("La navegación debe respetar el mismo orden que el recorrido principal.")
     if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1 or html.count("institucional-690.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
 
 projects = (ROOT / "assets/js/proyectos.js").read_text(encoding="utf-8")
