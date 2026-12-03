@@ -1,0 +1,10 @@
+/* Colección local · edición territorial */
+.universal-gifts{background:linear-gradient(145deg,#f4f0e4,#e9eee5);border-color:#cbd3c4}
+.gifts-heading h2{color:#263d31}.gifts-kicker{color:#536f55}.gifts-intro-note{display:none}
+.gifts-grid{gap:20px}.gift-card-local{border-color:#d4d9cb;background:#fffdf7}
+.gift-card-local .gift-preview{background:linear-gradient(135deg,#e9e7d8,#dce6dd);padding:14px}
+.gift-card-local .gift-preview img{max-height:360px;aspect-ratio:8/11;object-fit:contain}
+.gift-card-local .gift-copy{padding:17px 19px 10px}.gift-card-local .gift-copy h3{font-size:1.28rem}
+.gift-card-local .gift-copy p{color:#526456}.gift-source{display:inline-block;margin-top:12px;color:#49684d;font-size:.76rem;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.gift-card-local .gift-download{background:#405f49;border-color:#405f49}.gift-card-local .gift-download:hover{background:#2e4937}
+@media(max-width:620px){.gift-card-local .gift-preview img{max-height:260px}.gift-card-local .gift-copy{padding:13px 12px 8px}.gift-source{font-size:.7rem}}
