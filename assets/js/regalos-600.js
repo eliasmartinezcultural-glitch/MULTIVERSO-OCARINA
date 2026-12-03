@@ -3,11 +3,11 @@ const P={ink:"#263b2e",forest:"#31563e",sage:"#91a78e",clay:"#bd805e",paper:"#f8
 const C=window.OCARINA_GIFT_CONTENT||{};
 const G={
 postcard:{w:1600,h:1100,file:"ocarina-postal-cosechas.png",title:"Postal de Ocarina · Cosechas Chañarenses",lines:["La tierra guarda","historias vivas."],sub:"Un registro audiovisual de la producción local.",label:"MEMORIA · PRODUCCIÓN · TERRITORIO",qr:C.postcard},
-wallpaper:{w:1080,h:1920,file:"radiando-ando-fondo-sonoro.png",title:"Fondo sonoro · Radiando Ando",lines:["Dejá que","el Chañar","suene."],sub:"Una radio comunitaria para acompañar tus días.",label:"SAN PATRICIO DEL CHAÑAR · NEUQUÉN",qr:C.wallpaper},
-message:{w:1200,h:1200,file:"ocarina-tarjeta-para-conectar.png",title:"Tarjeta para conectar · Ocarina",lines:["Las historias","nos acercan."],sub:"Compartí una mirada y conectá con Ocarina.",label:"HISTORIAS · PERSONAS · TERRITORIO",qr:C.message}
+wallpaper:{w:1080,h:1920,file:"radiando-ando-fondo-sonoro.png",title:"Postal memoria escolar · 50 años Escuela 273",lines:["Una escuela","también guarda","historias."],sub:"Un recuerdo de la memoria educativa del Chañar.",label:"MEMORIA · EDUCACIÓN · COMUNIDAD",qr:C.wallpaper},
+message:{w:1200,h:1200,file:"ocarina-tarjeta-para-conectar.png",title:"Postal historia local · Colonia japonesa",lines:["Las raíces","también cuentan","historias."],sub:"Un registro para acercarnos a la memoria de la comunidad.",label:"HISTORIA · IDENTIDAD · TERRITORIO",qr:C.message}
 };
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-function qrPath(qr){if(!qr?.qr||!qr.modules)return"";return qr.qr.split(",").map((hex,y)=>{const bits=parseInt(hex,16).toString(2).padStart(qr.modules,"0");let row="";for(let x=0;x<bits.length;x++)if(bits[x]==="1")row+="M"+x+" "+y+"h1v1h-1z";return row;}).join("");}
+function qrPath(qr){if(!qr?.qr||!qr.modules)return"";return qr.qr.split(",").map((hex,y)=>{const bits=parseInt(hex,16).toString(2).padStart(qr.modules,"0").slice(-qr.modules);let row="";for(let x=0;x<qr.modules;x++)if(bits[x]==="1")row+="M"+x+" "+y+"h1v1h-1z";return row;}).join("");}
 function qrBlock(qr,x,y,size){if(!qr)return"";const path=qrPath(qr),scale=size/qr.modules;return '<g transform="translate('+x+' '+y+')"><rect width="'+size+'" height="'+size+'" rx="12" fill="#fff" stroke="#d7d9cb" stroke-width="3"/><path d="'+path+'" fill="'+P.ink+'" transform="scale('+scale+')"/></g>';}
 function makeSvg(type){
  const g=G[type],w=g.w,h=g.h,c=w/2,portrait=type==="wallpaper",message=type==="message";

@@ -167,3 +167,13 @@ La versión 7.32 amplía el área blanca de los códigos QR de los regalos para 
 
 
 La versión 7.33 simplifica la lectura de las matrices QR para ampliar compatibilidad con navegadores móviles antiguos, manteniendo los códigos generados localmente y sin dependencias externas.
+
+
+## Versión 7.40 · Ocarina Producciones y regalos documentales
+
+- Se incorporó una presentación explícita de Ocarina Producciones como línea de producción audiovisual, fotográfica y comunicacional, diferenciada de las demás iniciativas independientes del Multiverso.
+- Se sumaron seis fotogramas/enlaces de producciones públicas en la sala social y tres registros destacados en la portada. Las miniaturas se sirven desde YouTube; no se presentan como fotografías originales descargadas.
+- Los tres regalos ahora enlazan mediante QR a registros locales concretos: Cosechas Chañarenses, 50 años de la Escuela 273 y Colonia japonesa.
+- Radiando Ando permanece como señal de escucha independiente, con su reproductor en la sala de radio; no se atribuye su producción a Ocarina.
+- Los QR se ajustaron para representar exactamente el ancho de módulos declarado.
+- Las fotografías originales de Ocarina todavía deben incorporarse desde el archivo propio del productor. No se reutiliza el retrato de la dedicatoria.

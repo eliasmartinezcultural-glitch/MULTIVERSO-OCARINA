@@ -1,0 +1,31 @@
+/* MULTIVERSO OCARINA 7.40 · Ocarina Producciones: autoría, archivo y vínculo local */
+.ocarina-production{padding-top:clamp(34px,6vw,76px);padding-bottom:clamp(36px,6vw,78px);border-top:1px solid #e8e3d8;border-bottom:1px solid #e8e3d8}
+.production-heading{max-width:790px;margin:0 auto 28px;text-align:center}
+.production-heading h2{margin:9px 0 12px;color:#293e31;font:clamp(2rem,4.5vw,3.4rem)/1.02 Georgia,serif;letter-spacing:-.045em}
+.production-heading p{max-width:720px;margin:0 auto 12px;color:#5f6b60;font-size:clamp(.94rem,1.5vw,1.05rem);line-height:1.75}
+.production-heading .production-lead{color:#344c39;font-size:clamp(1.05rem,1.8vw,1.25rem);font-weight:650}
+.production-gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;max-width:1080px;margin:0 auto 22px}
+.production-story{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #e4e0d5;border-radius:16px;background:#fffdf8;color:#2b3c30;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.production-story:hover{transform:translateY(-3px);border-color:#9baa91;box-shadow:0 14px 34px #283c2d18}
+.production-story img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e8e7dc}
+.production-story span{margin:13px 14px 5px;color:#6e805e;font-size:.59rem;font-weight:850;letter-spacing:.11em}
+.production-story b{margin:0 14px;color:#2e4535;font:600 1.06rem/1.3 Georgia,serif}
+.production-story small{margin:8px 14px 14px;color:#68766a;font-size:.72rem;font-weight:750}
+.production-identity{max-width:1080px;margin:0 auto;padding:17px 20px;border:1px solid #e3e0d5;border-radius:16px;background:linear-gradient(110deg,#f6f4eb,#eef2e9);display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.4fr);align-items:center;gap:12px 22px}
+.production-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.production-brand img{width:48px;height:48px;object-fit:contain}
+.production-brand span{display:grid;gap:4px}
+.production-brand strong{color:#304635;font-size:.76rem;letter-spacing:.1em}
+.production-brand small{color:#718071;font-size:.72rem}
+.production-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.production-links a{display:inline-flex;align-items:center;gap:7px;min-height:39px;padding:8px 12px;border:1px solid #d8dfd2;border-radius:999px;background:#fffdf8;color:#344a38;font-size:.73rem;font-weight:800;text-decoration:none}
+.production-links a:hover{border-color:#879d7f;background:#f3f6ef}
+.production-links a span{display:inline-grid;width:19px;height:19px;place-items:center;border-radius:50%;background:#e8eee4;color:#38583e;font-weight:900}
+.production-note{grid-column:1/-1;margin:0;color:#718071;font-size:.68rem;line-height:1.55}
+.gift-card .gift-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e6e5da}
+.gift-card .gift-preview{border-radius:0}
+.gift-card .gift-copy{min-height:136px}
+@media(max-width:760px){.production-gallery{grid-template-columns:1fr;gap:11px}.production-story{display:grid;grid-template-columns:38% minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:center}.production-story img{grid-column:1;grid-row:1/4;height:100%;min-height:116px;aspect-ratio:auto}.production-story span{grid-column:2;margin:10px 12px 3px;font-size:.52rem}.production-story b{grid-column:2;margin:0 12px;font-size:.94rem}.production-story small{grid-column:2;margin:5px 12px 10px}.production-identity{grid-template-columns:1fr;padding:15px}.production-links{justify-content:flex-start}.production-note{grid-column:1}.gift-card .gift-copy{min-height:0}}
+@media(max-width:390px){.production-story{grid-template-columns:32% minmax(0,1fr)}.production-story b{font-size:.85rem}.production-links a{font-size:.66rem;padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){.production-story{transition:none}.production-story:hover{transform:none}}
+@media(forced-colors:active){.production-story,.production-identity,.production-links a{border:1px solid CanvasText}}
