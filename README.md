@@ -66,6 +66,16 @@ Se incorpora una segunda auditoría automatizada orientada a preparación de pro
 
 La auditoría automática no reemplaza las pruebas en navegador. La siguiente etapa debe verificar las salas, navegación, reproductores, descargas y adaptación móvil en dispositivos reales o navegadores automatizados. La consolidación de CSS y la refactorización de módulos quedan condicionadas a esas pruebas para evitar regresiones.
 
+## Pruebas de navegador · paquete 5.0
+
+Se incorpora Playwright con Chromium para escritorio y emulación móvil. La suite comprueba las nueve puertas y sus salas, devolución del foco, enlaces profundos, historial atrás/adelante, selección audiovisual, ausencia de reproducción automática de radio, vista previa y descarga PNG de regalos, acceso por teclado y desbordamiento horizontal en distintos anchos.
+
+- Configuración: `playwright.config.js`.
+- Pruebas: `tests/browser/portal.spec.js`.
+- Ejecución: nuevo job `navegador` dentro de `.github/workflows/calidad.yml`, condicionado a que las auditorías estáticas aprueben.
+
+La suite bloquea solicitudes a servicios externos: valida el comportamiento del portal sin confundirlo con la disponibilidad de YouTube, Zeno u otras plataformas. La primera ejecución debe revisarse antes de considerar aprobada la experiencia real.
+
 ## Historial de actualización · versión 3.14
 
 La portada incorpora una selección ampliada de seis producciones del canal oficial de Ocarina y una colección de seis regalos gráficos originales descargables en PNG de alta resolución. Las piezas se inspiran en registros identificables del archivo audiovisual: Cosechas Chañarenses, Escuela 273, Colonia japonesa, Feria Franca, Puesto Chañar y Festival de la Ñuke Mapu. Los enlaces conducen a los videos originales; las piezas gráficas son ilustraciones editoriales, no fotografías documentales ni sustitutos de los registros.
