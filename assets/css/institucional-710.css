@@ -156,14 +156,12 @@ main section[id]{scroll-margin-top:var(--mo-header-offset)}
 .skip-link{
   transform:translateY(calc(-100% - 20px))!important;
   opacity:0!important;
-  visibility:hidden!important;
   pointer-events:none!important;
-  transition:transform .18s ease,opacity .18s ease,visibility .18s!important;
+  transition:transform .18s ease,opacity .18s ease!important;
 }
 .skip-link:focus-visible{
   transform:translateY(0)!important;
   opacity:1!important;
-  visibility:visible!important;
   pointer-events:auto!important;
 }
 #iniciativas[tabindex="-1"]:focus{outline:none}
