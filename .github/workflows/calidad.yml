@@ -36,3 +36,21 @@ jobs:
         run: python3 scripts/auditoria_estatica.py
       - name: Auditar preparación de producción e integraciones
         run: python3 scripts/auditoria_produccion.py
+
+  navegador:
+    name: Pruebas de navegador
+    needs: validar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Playwright
+        run: npm install --no-save --package-lock=false @playwright/test
+      - name: Instalar Chromium y dependencias
+        run: npx playwright install --with-deps chromium
+      - name: Ejecutar pruebas de experiencia en escritorio y móvil
+        run: npx playwright test
