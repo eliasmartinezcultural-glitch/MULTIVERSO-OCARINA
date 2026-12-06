@@ -128,7 +128,7 @@ if index.exists():
     if not re.search(r'<a class="skip-link" href="#iniciativas">', html): errors.append("Debe existir un acceso directo a las iniciativas.")
     if not re.search(r'<section[^>]*id="iniciativas"[^>]*tabindex="-1"', html): errors.append("El destino del salto a iniciativas debe poder recibir foco.")
     skip_css = (ROOT / "assets/css/institucional-710.css").read_text(encoding="utf-8")
-    if ".skip-link:focus-visible" not in skip_css or "visibility:hidden" not in skip_css: errors.append("El enlace de salto debe permanecer oculto hasta recibir foco de teclado.")
+    if ".skip-link:focus-visible" not in skip_css or "opacity:0" not in skip_css or "pointer-events:none" not in skip_css or "visibility:hidden" in skip_css: errors.append("El enlace de salto debe quedar visualmente oculto, pero seguir siendo accesible mediante teclado.")
 
 projects = (ROOT / "assets/js/proyectos.js").read_text(encoding="utf-8")
 expected = ["LIBRITO", "OCARINA TV", "OCARINA WILD", "¿SABÍAS QUE?", "CHAÑAR HUB", "CÓDIGO CERO", "YOUTUBE", "RADIO ONLINE", "OCARINA SOCIAL"]
