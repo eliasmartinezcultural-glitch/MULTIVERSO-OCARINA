@@ -100,8 +100,8 @@ if index.exists():
     vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
     vjs = re.search(r'const VERSION="([^"]+)"', vs)
     if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
-    if vm and vm.group(1) != "4.15": errors.append("La identidad institucional debe declarar la versión 4.15.")
-    if "VERSIÓN ACTUALIZADA · 4.15" not in html: errors.append("La portada debe mostrar el indicativo de versión actualizada 4.15.")
+    if vm and vm.group(1) != "4.16": errors.append("La identidad institucional debe declarar la versión 4.16.")
+    if "ocarina-home-mark" not in html or "assets/img/ocarina-producciones.svg" not in html: errors.append("La portada debe mostrar el logotipo oficial de Ocarina Producciones.")
     if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
     order = ['class="institutional-hero"', 'id="iniciativas"', 'id="regalitos"', 'id="dedicatoria"']
     positions = [html.find(item) for item in order]
