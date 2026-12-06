@@ -34,3 +34,5 @@ jobs:
           node -e 'global.window = {}; require("./assets/js/proyectos.js"); const expected = ["LIBRITO","OCARINA TV","OCARINA WILD","¿SABÍAS QUE?","CHAÑAR HUB","CÓDIGO CERO","YOUTUBE","RADIO ONLINE","OCARINA SOCIAL"]; const actual = window.OCARINA_PROJECTS.map(item => item.name); if (JSON.stringify(actual) !== JSON.stringify(expected)) { console.error("Catálogo inválido:", actual); process.exit(1); } console.log("OK: nueve mundos, orden e identidad preservados.");'
       - name: Auditar HTML, recursos CSS y navegación
         run: python3 scripts/auditoria_estatica.py
+      - name: Auditar preparación de producción e integraciones
+        run: python3 scripts/auditoria_produccion.py
