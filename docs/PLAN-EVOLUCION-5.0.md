@@ -50,9 +50,9 @@ Se incorporó Playwright con Chromium en escritorio y emulación móvil. La bate
 
 Archivos: `playwright.config.js` y `tests/browser/portal.spec.js`. El workflow ejecuta las pruebas después de aprobar las auditorías estáticas. La suite se considera validada solamente cuando el job de navegador finaliza correctamente.
 
-### P2 · Rendimiento y estabilidad
+### P2 · Rendimiento y estabilidad — línea de base instrumentada
 
-- Medir carga inicial, peso de imágenes, CSS y JavaScript.
+- Medir carga inicial, peso de imágenes, CSS y JavaScript. Ya se incorporó un inventario automático de los recursos CSS y JavaScript enlazados, con tamaños originales, estimación gzip individual y aviso por exceso de hojas de estilo.
 - Optimizar imágenes pesadas y formatos cuando exista una mejora medible.
 - Evitar cargar reproductores o iframes de terceros antes de que la persona abra la sala correspondiente.
 - Medir el impacto de las hojas de estilo acumuladas antes de consolidarlas.
