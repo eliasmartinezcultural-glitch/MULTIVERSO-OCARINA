@@ -76,6 +76,12 @@ Se incorpora Playwright con Chromium para escritorio y emulación móvil. La sui
 
 La suite bloquea solicitudes a servicios externos: valida el comportamiento del portal sin confundirlo con la disponibilidad de YouTube, Zeno u otras plataformas. La primera ejecución debe revisarse antes de considerar aprobada la experiencia real.
 
+## Medición de rendimiento · línea de base
+
+Se incorpora `scripts/inventario_rendimiento.py` al workflow. El informe mide el peso real de cada hoja CSS y script JavaScript enlazado por la portada, calcula una estimación gzip individual, identifica los cinco recursos más pesados y advierte sobre exceso de hojas CSS o peso inicial elevado.
+
+Esta medición es una línea de base de recursos, no una puntuación Lighthouse ni una medición de Core Web Vitals. La optimización debe decidirse después de comparar el informe con pruebas de navegador y mediciones reales de carga.
+
 ## Historial de actualización · versión 3.14
 
 La portada incorpora una selección ampliada de seis producciones del canal oficial de Ocarina y una colección de seis regalos gráficos originales descargables en PNG de alta resolución. Las piezas se inspiran en registros identificables del archivo audiovisual: Cosechas Chañarenses, Escuela 273, Colonia japonesa, Feria Franca, Puesto Chañar y Festival de la Ñuke Mapu. Los enlaces conducen a los videos originales; las piezas gráficas son ilustraciones editoriales, no fotografías documentales ni sustitutos de los registros.
