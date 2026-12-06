@@ -203,3 +203,13 @@ body{background:var(--mo-paper);color:var(--mo-ink);font-family:Inter,"DM Sans",
  .initiative-card .initiative-image,.gift-card,.studio-actions a{transition:none!important}
  .initiative-card:hover .initiative-image,.gift-card:hover,.studio-actions a:hover{transform:none!important}
 }
+
+/* Logotipo oficial recibido de Ocarina Producciones */
+.studio-brand{display:flex;align-items:center;gap:19px;margin:19px 0 17px}
+.studio-brand img{display:block;width:104px;height:104px;flex:0 0 104px;object-fit:cover;border-radius:22px;background:#050505;box-shadow:0 12px 34px #0007,0 0 0 1px #d8b77e42}
+.studio-brand .studio-wordmark{margin:0;font-size:clamp(2.15rem,4.5vw,3.8rem)}
+@media(max-width:760px){
+ .studio-brand{gap:13px;margin:15px 0 17px}
+ .studio-brand img{width:82px;height:82px;flex-basis:82px;border-radius:17px}
+ .studio-brand .studio-wordmark{font-size:clamp(1.9rem,8vw,2.8rem)}
+}
