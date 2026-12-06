@@ -33,9 +33,9 @@ La verificación estática no equivale a una prueba visual o funcional en un nav
 - Proteger navegación, devolución del foco, radio, video, regalos y dedicatoria.
 - Mantener estas verificaciones en GitHub Actions para cada cambio en `main`.
 
-### P1 · Pruebas reales de experiencia
+### P1 · Pruebas reales de experiencia — implementadas en CI
 
-Implementar una batería automatizada de navegador, primero en escritorio y móvil:
+Se incorporó Playwright con Chromium en escritorio y emulación móvil. La batería automatizada cubre:
 
 1. La portada carga sin errores JavaScript.
 2. Las nueve puertas abren la sala correcta.
@@ -48,7 +48,7 @@ Implementar una batería automatizada de navegador, primero en escritorio y móv
 9. El diseño no presenta desbordamiento horizontal en pantallas pequeñas.
 10. La navegación por teclado y el movimiento reducido siguen funcionando.
 
-No considerar aprobada una prueba que no se haya ejecutado en un navegador.
+Archivos: `playwright.config.js` y `tests/browser/portal.spec.js`. El workflow ejecuta las pruebas después de aprobar las auditorías estáticas. La suite se considera validada solamente cuando el job de navegador finaliza correctamente.
 
 ### P2 · Rendimiento y estabilidad
 
@@ -83,9 +83,9 @@ No considerar aprobada una prueba que no se haya ejecutado en un navegador.
 
 ## Secuencia de ejecución
 
-1. Blindar las comprobaciones automáticas.
-2. Ejecutar pruebas reales en móvil y escritorio.
-3. Resolver fallos funcionales antes de rediseñar.
+1. Blindar las comprobaciones automáticas — completado.
+2. Incorporar pruebas automatizadas de navegador en escritorio y móvil — implementado; pendiente confirmar el resultado de la primera ejecución de CI.
+3. Resolver fallos funcionales detectados por la suite.
 4. Medir rendimiento y accesibilidad.
 5. Consolidar arquitectura y recursos con pruebas de regresión.
 6. Publicar y verificar la versión visible en GitHub Pages.
