@@ -55,6 +55,17 @@ La presencia de una iniciativa en el portal no significa que todas sus funciones
 
 La forma jurídica de la iniciativa permanece sin definición. Este repositorio no constituye un estatuto ni acredita personería jurídica.
 
+## Ingeniería y evolución · paquete 5.0
+
+Se incorpora una segunda auditoría automatizada orientada a preparación de producción. Además de la comprobación estructural existente, verifica recursos locales, carga diferida de scripts, sincronización de caché, orden de inicialización, correspondencia entre las nueve puertas y el catálogo, y protecciones de navegación, radio, video, regalos y dedicatoria.
+
+- `scripts/auditoria_estatica.py`: integridad estructural, metadatos, rutas y catálogo.
+- `scripts/auditoria_produccion.py`: controles de preparación de producción e integraciones.
+- `.github/workflows/calidad.yml`: ejecuta ambas auditorías y la comprobación de sintaxis JavaScript.
+- `docs/PLAN-EVOLUCION-5.0.md`: diagnóstico, prioridades, pruebas reales pendientes y condiciones de aceptación.
+
+La auditoría automática no reemplaza las pruebas en navegador. La siguiente etapa debe verificar las salas, navegación, reproductores, descargas y adaptación móvil en dispositivos reales o navegadores automatizados. La consolidación de CSS y la refactorización de módulos quedan condicionadas a esas pruebas para evitar regresiones.
+
 ## Historial de actualización · versión 3.14
 
 La portada incorpora una selección ampliada de seis producciones del canal oficial de Ocarina y una colección de seis regalos gráficos originales descargables en PNG de alta resolución. Las piezas se inspiran en registros identificables del archivo audiovisual: Cosechas Chañarenses, Escuela 273, Colonia japonesa, Feria Franca, Puesto Chañar y Festival de la Ñuke Mapu. Los enlaces conducen a los videos originales; las piezas gráficas son ilustraciones editoriales, no fotografías documentales ni sustitutos de los registros.
