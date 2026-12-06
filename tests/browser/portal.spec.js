@@ -34,7 +34,7 @@ test("loads the institutional portal and preserves its nine doors", async ({ pag
 test("all nine doors open the correct room and return keyboard focus", async ({ page }) => {
   await page.goto("/");
   for (const name of doors) {
-    const trigger = page.locator('[data-room-open="' + name + '"]');
+    const trigger = page.locator('.initiative-card[data-room-open="' + name + '"]');
     await trigger.scrollIntoViewIfNeeded();
     await trigger.click();
     const dialog = page.locator("#worldDialog");
