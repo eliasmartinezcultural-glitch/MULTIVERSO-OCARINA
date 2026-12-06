@@ -17,6 +17,6 @@ const requestUpdate=()=>{if(scheduled)return;scheduled=true;requestAnimationFram
 window.addEventListener('scroll',requestUpdate,{passive:true});
 window.addEventListener('resize',requestUpdate,{passive:true});
 window.addEventListener('hashchange',requestUpdate);
-links.forEach(({link,section})=>link.addEventListener('click',()=>setCurrent(section.id)));
+sections.forEach(({link,section})=>link.addEventListener('click',()=>setCurrent(section.id)));
 update();
 })();
