@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
 
 test("loads the institutional portal and preserves its nine doors", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(/Universo Ocarina/);
+  await expect(page).toHaveTitle(/Ocarina Producciones/);
   await expect(page.locator("main h1")).toHaveCount(1);
   await expect(page.locator("[data-room-open]")).toHaveCount(9);
   await expect(page.locator("#dedicatoria")).toContainText("Rosa Benita Bustos");
