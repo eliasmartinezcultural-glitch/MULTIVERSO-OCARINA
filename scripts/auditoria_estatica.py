@@ -103,7 +103,7 @@ if index.exists():
     if vm and vm.group(1) != "4.16": errors.append("La identidad institucional debe declarar la versión 4.16.")
     if "ocarina-home-mark" not in html or "assets/img/ocarina-producciones.svg" not in html: errors.append("La portada debe mostrar el logotipo oficial de Ocarina Producciones.")
     if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
-    order = ['class="institutional-hero"', 'id="iniciativas"', 'id="regalitos"', 'id="dedicatoria"']
+    order = ['class="institutional-hero ocarina-home"', 'id="iniciativas"', 'id="regalitos"', 'id="dedicatoria"']
     positions = [html.find(item) for item in order]
     if any(pos < 0 for pos in positions) or positions != sorted(positions):
         errors.append("El recorrido principal debe ser introducción, nueve iniciativas, regalos y dedicatoria.")
