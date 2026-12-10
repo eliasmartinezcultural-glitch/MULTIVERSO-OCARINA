@@ -85,3 +85,10 @@
 .gift-collection-cta a:hover{background:#3d5944}
 .gift-collection-cta a:focus-visible{outline:3px solid #354d3b;outline-offset:4px}
 @media(max-width:650px){.gift-collection-cta{align-items:stretch;flex-direction:column;padding:17px}.gift-collection-cta a{width:100%}}
+
+/* 4.21 · DESCARGA DIRECTA POR POSTAL */
+.universal-gifts .gift-actions{gap:7px!important}
+.universal-gifts .gift-card-photo .gift-download{display:inline-flex!important;align-items:center;justify-content:center;flex:1;min-height:40px;padding:9px 13px;border:1px solid #526b58;border-radius:999px;background:#526b58;color:#fff;font:800 .68rem/1.2 system-ui,sans-serif;text-align:center;text-decoration:none;white-space:nowrap}
+.universal-gifts .gift-card-photo .gift-download:hover{background:#3e5945!important}
+.universal-gifts .gift-share{padding:7px 9px;border:1px solid #cbd5c9;border-radius:999px;background:#f7f8f2;color:#4f6654;font:750 .64rem system-ui,sans-serif;cursor:pointer}
+.universal-gifts .gift-share:hover{background:#e9eee5}
