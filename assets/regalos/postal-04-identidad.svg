@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2400" height="1697" viewBox="0 0 1600 1131" role="img" aria-labelledby="title desc">
+<title id="title">Un nombre, un lugar.</title><desc id="desc">Postal ilustrada original de San Patricio del Chañar, Neuquén, Argentina. San Patricio del Chañar: un nombre que reúne pertenencia, caminos y recuerdos.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b8d4d0"/><stop offset="1" stop-color="#f4ead7"/></linearGradient><linearGradient id="panel" x2="0" y2="1"><stop stop-color="#fbf8ef" stop-opacity=".96"/><stop offset="1" stop-color="#f4f0e4" stop-opacity=".98"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#29382f" flood-opacity=".16"/></filter></defs>
+<rect width="1600" height="1131" fill="url(#sky)"/><g><path d="M0 360Q250 230 520 360T1080 340T1600 360V900H0Z" fill="#9eb18a"/><path d="M0 520Q280 420 560 520T1600 490V900H0Z" fill="#6d8969"/><circle cx="1300" cy="180" r="84" fill="#f4d99c"/><path d="M650 900Q740 620 800 430L1010 430Q920 660 1000 900Z" fill="#c9b99a"/><rect x="185" y="310" width="22" height="410" rx="5" fill="#715a42"/><rect x="100" y="270" width="560" height="170" rx="16" fill="#f2eddf" stroke="#776c55" stroke-width="8"/><text x="380" y="340" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="bold" fill="#4e6954">SAN PATRICIO</text><text x="380" y="400" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="bold" fill="#4e6954">DEL CHAÑAR</text></g>
+<rect x="48" y="48" width="1504" height="1035" rx="20" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3"/>
+<text x="95" y="110" fill="#49624e" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="6">OCARINA PRODUCCIONES</text>
+<rect x="70" y="770" width="1460" height="290" rx="18" fill="url(#panel)" filter="url(#shadow)"/>
+<text x="112" y="825" fill="#71836b" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="5">04  ·  IDENTIDAD · COMUNIDAD</text>
+<text x="112" y="895" fill="#34483b" font-family="Georgia,serif" font-size="53" font-weight="bold">Un nombre, un lugar.</text>
+<foreignObject x="112" y="922" width="1280" height="78"><div xmlns="http://www.w3.org/1999/xhtml" style="font:24px/1.45 Arial,sans-serif;color:#58675b">San Patricio del Chañar: un nombre que reúne pertenencia, caminos y recuerdos.</div></foreignObject>
+<text x="112" y="1028" fill="#718071" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">SAN PATRICIO DEL CHAÑAR  ·  NEUQUÉN  ·  PATAGONIA</text>
+<text x="1480" y="1028" text-anchor="end" fill="#718071" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">HISTORIAS, PERSONAS Y TERRITORIO</text>
+</svg>
