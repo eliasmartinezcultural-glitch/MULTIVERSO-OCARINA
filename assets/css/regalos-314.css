@@ -75,3 +75,13 @@
 .universal-gifts .gift-image-unavailable:after{content:"La imagen no carga · consultar fuente original"}
 .gift-dialog-actions button{padding:12px 18px}
 @media(max-width:650px){.universal-gifts .gift-actions{gap:7px!important}.universal-gifts .gift-source{max-width:46%;font-size:.61rem!important}.universal-gifts .gift-card-photo .gift-download{font-size:.62rem!important}}
+
+/* 4.20 · DESCARGA E IMPRESIÓN DE LA COLECCIÓN ILUSTRADA */
+.gift-collection-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto 28px;padding:19px 22px;border:1px solid #cfd8ca;border-radius:15px;background:linear-gradient(110deg,#edf1e7,#f9f7ef)}
+.gift-collection-cta div{display:grid;gap:5px}
+.gift-collection-cta strong{color:#344b39;font:1.25rem Georgia,serif}
+.gift-collection-cta span{color:#6a786b;font-size:.78rem;line-height:1.45}
+.gift-collection-cta a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:11px 18px;border:1px solid #4e6b55;border-radius:999px;background:#4e6b55;color:#fff;font:800 .78rem/1.3 system-ui,sans-serif;text-align:center;text-decoration:none}
+.gift-collection-cta a:hover{background:#3d5944}
+.gift-collection-cta a:focus-visible{outline:3px solid #354d3b;outline-offset:4px}
+@media(max-width:650px){.gift-collection-cta{align-items:stretch;flex-direction:column;padding:17px}.gift-collection-cta a{width:100%}}
