@@ -63,3 +63,15 @@
 .universal-gifts .gift-card-photo .gift-download{width:auto!important;min-height:38px!important;margin:0!important;padding:8px 13px!important;font-size:.65rem!important}
 @media(max-width:650px){.universal-gifts .gift-card-photo{display:flex!important;padding:9px!important}.universal-gifts .gift-card-photo .gift-preview{width:100%!important;aspect-ratio:16/9!important}.universal-gifts .gift-card-photo .gift-preview img{min-height:0!important;height:100%!important}.universal-gifts .gift-card-photo .gift-copy{padding:12px 3px 10px!important}.universal-gifts .gift-actions{width:100%;padding:0 3px 2px}.universal-gifts .gift-card-photo .gift-download{width:auto!important;min-height:38px!important}}
 @media(prefers-reduced-motion:reduce){.universal-gifts .gift-card-photo .gift-preview img{transition:none!important}}
+
+/* 4.19 · POSTALES REALES DEL TERRITORIO */
+.universal-gifts .gift-card-photo .gift-preview{aspect-ratio:4/3!important;background:#e4e8e1!important}
+.universal-gifts .gift-card-photo .gift-preview img{object-fit:cover!important;object-position:center!important}
+.universal-gifts .gift-card-photo .gift-copy small{display:block;margin-top:13px;color:#7c827b;font-size:.61rem;font-weight:700;letter-spacing:.025em;line-height:1.5}
+.universal-gifts .gift-actions{align-items:stretch!important;flex-wrap:wrap!important}
+.universal-gifts .gift-source{display:inline-flex;align-items:center;min-height:38px;max-width:48%;color:#52665a!important;font-size:.65rem!important;line-height:1.35}
+.universal-gifts .gift-card-photo .gift-download{flex:1;justify-content:center!important;white-space:nowrap;background:#526b58!important;border-color:#526b58!important}
+.universal-gifts .gift-card-photo .gift-download:hover{background:#3e5945!important}
+.universal-gifts .gift-image-unavailable:after{content:"La imagen no carga · consultar fuente original"}
+.gift-dialog-actions button{padding:12px 18px}
+@media(max-width:650px){.universal-gifts .gift-actions{gap:7px!important}.universal-gifts .gift-source{max-width:46%;font-size:.61rem!important}.universal-gifts .gift-card-photo .gift-download{font-size:.62rem!important}}
