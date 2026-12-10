@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const VERSION="4.15";
+const VERSION="4.17";
 document.documentElement.dataset.ocarinaVersion=VERSION;
 const versionMeta=document.querySelector('meta[name="application-version"]');
 if(versionMeta)versionMeta.content=VERSION;
