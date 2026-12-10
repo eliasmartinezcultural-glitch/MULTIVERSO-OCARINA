@@ -45,3 +45,21 @@
 @media(max-width:620px){.universal-gifts{width:calc(100% - 18px);padding:23px 15px;border-radius:21px}.gifts-heading{text-align:left}.gifts-kicker:after{display:none}.gifts-heading p{margin:0}.gifts-grid{grid-template-columns:1fr;gap:14px}.gift-card{display:grid;grid-template-columns:39% minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:stretch;border-radius:16px}.gift-preview{grid-column:1;grid-row:1/4;align-self:stretch;display:grid;place-items:center;padding:8px;border:0;border-right:1px solid #e9e6dc}.gift-preview img{max-height:245px}.gift-copy{grid-column:2;grid-row:1/3;padding:14px 12px 7px}.gift-copy h3{font-size:1.14rem}.gift-copy p{font-size:.78rem;line-height:1.5}.gift-copy small{font-size:.55rem;margin-top:10px}.gift-download{grid-column:2;grid-row:3;min-height:42px;margin:8px 10px 11px;padding:9px 11px;font-size:.72rem}.gifts-intro-note{justify-content:flex-start}.gift-dialog-inner{padding:12px}}
 @media(prefers-reduced-motion:reduce){.gift-card{transition:none}.gift-card:hover{transform:none}}
 @media(forced-colors:active){.universal-gifts,.gift-card,.gift-preview,.gift-download{border:1px solid CanvasText}.gift-download{color:ButtonText;background:ButtonFace}}
+
+/* OCARINA · REGALOS FOTOGRÁFICOS EDITORIALES */
+.universal-gifts .gift-card-photo{padding:10px!important;border:1px solid #dce1e5!important;border-radius:15px!important;background:#fff!important;box-shadow:0 12px 30px #17263a0c!important}
+.universal-gifts .gift-card-photo .gift-preview{position:relative!important;display:block!important;aspect-ratio:4/3!important;overflow:hidden!important;border-radius:10px!important;background:#dfe4e1!important}
+.universal-gifts .gift-card-photo .gift-preview img{display:block!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;transition:transform .45s ease!important}
+.universal-gifts .gift-card-photo .gift-preview:hover img{transform:scale(1.035)!important}
+.universal-gifts .gift-image-index{position:absolute;top:12px;left:12px;padding:7px 9px;border:1px solid #ffffff75;border-radius:3px;background:#101d28a8;color:#fff;font-size:.55rem;font-weight:850;letter-spacing:.15em}
+.universal-gifts .gift-image-open{position:absolute;right:12px;bottom:12px;padding:7px 10px;border-radius:3px;background:#101d28c9;color:#fff;font-size:.55rem;font-weight:850;letter-spacing:.1em}
+.universal-gifts .gift-image-unavailable:after{content:"Imagen no disponible · ver registro original";position:absolute;inset:auto 10px 10px;padding:9px;background:#17232ddd;color:white;font-size:.7rem}
+.universal-gifts .gift-card-photo .gift-copy{padding:14px 5px 12px!important}
+.universal-gifts .gift-card-photo .gift-copy h3{font-size:1.12rem!important;letter-spacing:-.025em}
+.universal-gifts .gift-card-photo .gift-copy p{font-size:.76rem!important;line-height:1.65!important}
+.universal-gifts .gift-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding:0 3px 3px}
+.universal-gifts .gift-source{color:#5668c8;font-size:.66rem;font-weight:800;text-decoration:none}
+.universal-gifts .gift-source:hover{text-decoration:underline;text-underline-offset:3px}
+.universal-gifts .gift-card-photo .gift-download{width:auto!important;min-height:38px!important;margin:0!important;padding:8px 13px!important;font-size:.65rem!important}
+@media(max-width:650px){.universal-gifts .gift-card-photo{display:flex!important;padding:9px!important}.universal-gifts .gift-card-photo .gift-preview{width:100%!important;aspect-ratio:16/9!important}.universal-gifts .gift-card-photo .gift-preview img{min-height:0!important;height:100%!important}.universal-gifts .gift-card-photo .gift-copy{padding:12px 3px 10px!important}.universal-gifts .gift-actions{width:100%;padding:0 3px 2px}.universal-gifts .gift-card-photo .gift-download{width:auto!important;min-height:38px!important}}
+@media(prefers-reduced-motion:reduce){.universal-gifts .gift-card-photo .gift-preview img{transition:none!important}}
