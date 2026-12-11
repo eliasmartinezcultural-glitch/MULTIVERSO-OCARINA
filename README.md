@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 4.26**  
+**Versión pública actualizada: 4.27**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -11,6 +11,10 @@ Multiverso Ocarina es una iniciativa independiente de carácter cultural, educat
 Su identidad nace en San Patricio del Chañar. Su vocación es local y comunitaria, sin impedir colaboraciones con personas e iniciativas de otros lugares.
 
 Ocarina Producciones forma parte del mismo universo y aporta capacidades de producción audiovisual, fotografía, comunicación y desarrollo creativo. No existe una jerarquía de importancia entre los proyectos: cada uno es una expresión valiosa de la misión común.
+
+## Actualización de portada · versión 4.27
+
+Se unifica la identidad cromática de la portada bajo el concepto **Territorio + Cielo digital**. La navegación y las áreas de lectura usan beiges, arenas y marrones inspirados en el suelo y los materiales del territorio; la presentación, Ocarina Producciones, la dedicatoria y el cierre incorporan azules nocturnos profundos con acentos de cielo y tecnología. Los botones, filtros, tarjetas, estados de foco y controles de lectura comparten la misma familia cromática. Las salas internas mantienen sus paletas propias para conservar la identidad de cada iniciativa.
 
 ## Actualización pública · versión 4.26
 
