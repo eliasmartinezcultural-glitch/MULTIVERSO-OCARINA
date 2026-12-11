@@ -1,5 +1,9 @@
 name: Calidad del portal
 
+concurrency:
+  group: calidad-portal-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
