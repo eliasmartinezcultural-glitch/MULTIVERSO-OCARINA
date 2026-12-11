@@ -1,0 +1,175 @@
+/* MULTIVERSO OCARINA · 5.0 · IDENTIDAD VISUAL PROPIA PARA CADA MUNDO
+   Las nueve salas comparten orientación y accesibilidad, no una estética repetida. */
+.world-room{
+ --room-bg:#f6f0e5;--room-paper:#fffaf1;--room-ink:#3c342b;--room-muted:#756b5d;--room-accent:#b08a58;--room-deep:#4e3b29;
+ width:min(1160px,calc(100% - 24px));max-width:1160px;max-height:min(96dvh,1160px);
+ border:1px solid color-mix(in srgb,var(--room-accent),transparent 48%);
+ border-radius:30px;background:var(--room-bg);color:var(--room-ink);
+ box-shadow:0 36px 120px #07131e75;overflow:hidden;
+}
+.world-room .room-content{max-height:min(96dvh,1160px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.world-room .room-hero{
+ position:relative;isolation:isolate;display:grid;
+ grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);
+ align-items:center;gap:clamp(22px,4vw,56px);
+ min-height:350px;padding:clamp(26px,4.5vw,56px);
+ overflow:hidden;background:linear-gradient(125deg,var(--room-bg),var(--room-paper));
+}
+.world-room .room-hero:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.45;background:radial-gradient(ellipse at 10% 12%,color-mix(in srgb,var(--room-accent),transparent 72%),transparent 44%),radial-gradient(ellipse at 88% 92%,color-mix(in srgb,var(--room-accent),transparent 84%),transparent 42%)}
+.world-room .room-art{
+ position:relative;isolation:isolate;display:block;width:100%;height:clamp(230px,29vw,340px);
+ max-width:none;margin:0;overflow:hidden;aspect-ratio:1.45;
+ border:1px solid color-mix(in srgb,var(--room-accent),transparent 45%);
+ border-radius:22px 58px 22px 58px;background:var(--room-deep);
+ box-shadow:0 24px 56px color-mix(in srgb,var(--room-deep),transparent 72%);
+}
+.world-room .room-world-image{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1!important;mix-blend-mode:normal!important;filter:saturate(.94) contrast(1.03)}
+.world-room .room-art:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,#06131b05 42%,#06131b9c 100%)}
+.world-room .room-photo-tag,.world-room .room-photo-credit{position:absolute;z-index:2;color:#fff;text-decoration:none}
+.world-room .room-photo-tag{top:14px;left:14px;padding:7px 10px;border:1px solid #ffffff8a;border-radius:999px;background:#07131c99;font-size:.55rem;font-weight:900;letter-spacing:.13em}
+.world-room .room-photo-credit{right:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 9px;border-radius:7px;background:#07131ccc;font-size:.62rem;font-weight:750}
+.world-room .room-photo-credit:hover{text-decoration:underline;text-underline-offset:3px}
+.world-room .room-heading{position:relative;z-index:2;min-width:0;padding:8px 0}
+.world-room .room-universe{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:7px 11px;border:1px solid color-mix(in srgb,var(--room-accent),transparent 55%);border-radius:999px;background:color-mix(in srgb,var(--room-paper),transparent 8%);color:var(--room-muted);font-size:.58rem;font-weight:950;letter-spacing:.15em}
+.world-room .room-kicker{display:block;color:var(--room-accent);font-size:.65rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.world-room .room-index{display:block;margin-top:13px;color:var(--room-muted);font-size:.58rem;font-weight:900;letter-spacing:.16em}
+.world-room .room-heading h2{margin:9px 0 7px;color:var(--room-deep);font:clamp(2.8rem,6vw,5.25rem)/.91 Georgia,"Times New Roman",serif;letter-spacing:-.065em;text-wrap:balance}
+.world-room .room-kind{display:inline-block;margin:0 0 13px;padding:5px 9px;border-radius:5px;background:color-mix(in srgb,var(--room-accent),transparent 88%);color:var(--room-deep);font-size:.62rem;font-weight:850;letter-spacing:.07em}
+.world-room .room-headline{max-width:500px;margin:0;color:var(--room-ink);font-size:clamp(1rem,1.6vw,1.2rem);font-weight:650;line-height:1.55;text-wrap:balance}
+.world-room .room-body{padding:clamp(22px,3.5vw,42px) clamp(18px,4.5vw,56px) 46px}
+.world-room .room-experience{border-color:color-mix(in srgb,var(--room-accent),transparent 64%);border-radius:24px;background:var(--room-paper);box-shadow:0 18px 48px color-mix(in srgb,var(--room-deep),transparent 93%)}
+.world-room .room-bridge,.world-room .room-value-gift{border-color:color-mix(in srgb,var(--room-accent),transparent 68%);border-radius:22px;background:var(--room-paper)}
+.world-room .room-complete{border-color:color-mix(in srgb,var(--room-accent),transparent 55%);border-radius:22px;background:linear-gradient(125deg,color-mix(in srgb,var(--room-accent),var(--room-paper) 88%),var(--room-paper))}
+.world-room .room-complete-link{min-height:50px;padding:13px 20px;background:var(--room-deep);color:var(--room-bg);border-color:var(--room-deep)}
+.world-room .room-close-form{position:sticky;top:0;z-index:30;display:flex;justify-content:flex-end;height:0;padding:10px 12px 0;pointer-events:none}
+.world-room .room-close{pointer-events:auto;width:46px;height:46px;border:1px solid #ffffffa8;border-radius:50%;background:#10202c;color:#fff;font-size:1.7rem;box-shadow:0 6px 20px #0003}
+.world-room .room-close:focus-visible,.world-room button:focus-visible,.world-room a:focus-visible{outline:3px solid var(--room-accent);outline-offset:3px}
+.world-room .room-photo-credit,.world-room .room-bridge-links a,.world-room .room-complete-link,.world-room .room-share-link{min-height:44px}
+.world-room .room-bridge-next{min-height:62px}
+.world-room .experience-frame,.world-room .quiz-inline-frame,.world-room .hub-inline-frame,.world-room .zero-inline-frame{border-radius:18px}
+.world-room .video-screen{border-radius:20px;overflow:hidden}
+.world-room .room-bridge-head h3,.world-room .value-gift-copy h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+.world-room .room-bridge-head p,.world-room .value-gift-copy p{line-height:1.72}
+.world-room .room-bridge-links a{border-radius:12px}
+.world-room .room-share-link{border-radius:12px}
+
+/* 01 · LIBRITO — papel, archivo, estantería y lectura pausada. */
+.world-room.theme-library{--room-bg:#eee3ce;--room-paper:#fff9ec;--room-ink:#473a2b;--room-muted:#77664f;--room-accent:#a77a43;--room-deep:#49351f}
+.world-room.theme-library .room-hero{background:repeating-linear-gradient(90deg,#a77a4308 0 25px,transparent 26px 50px),linear-gradient(120deg,#e8d8b9,#fff8e9)}
+.world-room.theme-library .room-art{border-radius:12px 42px 12px 42px;border:7px solid #f6ead2;box-shadow:0 20px 0 -12px #a77a4355,0 26px 55px #4a341f2c}
+.world-room.theme-library .room-heading h2,.world-room.theme-library .library-intro h3{font-family:Georgia,"Times New Roman",serif}
+.world-room.theme-library .room-experience{background:repeating-linear-gradient(0deg,#fffaf0,#fffaf0 31px,#eee2cd 32px);border-radius:12px}
+.world-room.theme-library .library-open-note{border-left:4px solid #a77a43}
+
+/* 02 · OCARINA TV — sala oscura, fotogramas y acento cinematográfico. */
+.world-room.theme-cinema{--room-bg:#11191e;--room-paper:#202b31;--room-ink:#f5eee3;--room-muted:#c5b8a6;--room-accent:#e0a75e;--room-deep:#f7d5a4;background:#11191e;color:#f5eee3}
+.world-room.theme-cinema .room-hero{background:linear-gradient(110deg,#10171d,#26333a)}
+.world-room.theme-cinema .room-hero:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.22;background:repeating-linear-gradient(90deg,transparent 0 11%,#fff 11.1% 11.18%,transparent 11.3% 22%)}
+.world-room.theme-cinema .room-art{border:1px solid #e0a75e88;border-radius:8px;box-shadow:0 0 0 8px #ffffff08,0 24px 65px #0009}
+.world-room.theme-cinema .room-world-image{filter:saturate(.72) contrast(1.12)}
+.world-room.theme-cinema .room-heading h2{color:#fff1dc}
+.world-room.theme-cinema .room-universe,.world-room.theme-cinema .room-kind{background:#ffffff10;color:#f7d5a4}
+.world-room.theme-cinema .room-headline{color:#e7ddd0}
+.world-room.theme-cinema .room-experience,.world-room.theme-cinema .room-bridge,.world-room.theme-cinema .room-value-gift,.world-room.theme-cinema .room-complete{background:#202b31;border-color:#665844}
+.world-room.theme-cinema .room-complete-copy h3,.world-room.theme-cinema .room-bridge-head h3,.world-room.theme-cinema .value-gift-copy h3{color:#f7d5a4}
+.world-room.theme-cinema .room-complete-link,.world-room.theme-cinema .room-bridge-next{background:#e0a75e;color:#171c20;border-color:#e0a75e}
+
+/* 03 · OCARINA WILD — atlas botánico, verdes y formas orgánicas. */
+.world-room.theme-wild{--room-bg:#e7efe0;--room-paper:#f7faef;--room-ink:#263e2d;--room-muted:#637864;--room-accent:#668e50;--room-deep:#294a31}
+.world-room.theme-wild .room-hero{background:radial-gradient(ellipse at 5% 95%,#89a96a55,transparent 42%),linear-gradient(125deg,#dce9d3,#f6f7e9)}
+.world-room.theme-wild .room-art{border-radius:48% 48% 18px 18px;border:5px solid #f8f7eb;box-shadow:0 0 0 1px #64864d,0 22px 54px #2c4d302b}
+.world-room.theme-wild .room-art:after{background:linear-gradient(180deg,#10241405 40%,#102414a8)}
+.world-room.theme-wild .room-heading h2{font-family:Georgia,"Times New Roman",serif}
+.world-room.theme-wild .room-experience{background:linear-gradient(145deg,#f8faef,#e9f0df);border-radius:28px 12px 28px 12px}
+.world-room.theme-wild .room-bridge,.world-room.theme-wild .room-value-gift{border-radius:12px 26px 12px 26px}
+
+/* 04 · ¿SABÍAS QUE? — aprendizaje luminoso, tarjetas y curiosidad. */
+.world-room.theme-curiosity{--room-bg:#fff0c9;--room-paper:#fffaf0;--room-ink:#493c30;--room-muted:#806d56;--room-accent:#d28a38;--room-deep:#744b20}
+.world-room.theme-curiosity .room-hero{background:radial-gradient(circle at 86% 14%,#f1c85d66 0 8%,transparent 8.5%),radial-gradient(circle at 8% 85%,#e7a5a766 0 10%,transparent 10.5%),linear-gradient(125deg,#ffedbd,#fff8e9)}
+.world-room.theme-curiosity .room-art{border-radius:28px 28px 68px 28px;border:5px solid #fffaf0;transform:rotate(-1deg);box-shadow:0 18px 45px #8b642c2b}
+.world-room.theme-curiosity .room-heading h2{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;font-weight:950;letter-spacing:-.07em}
+.world-room.theme-curiosity .room-index{color:#a86c2c}
+.world-room.theme-curiosity .room-experience{border:2px solid #e8c36f;background:#fffdf5;border-radius:26px}
+.world-room.theme-curiosity .quiz-universe-stamp{box-shadow:0 9px 0 #e6c56b}
+
+/* 05 · CHAÑAR HUB — mapa de conexiones, rutas y puntos de referencia. */
+.world-room.theme-hub{--room-bg:#e0eff0;--room-paper:#f7fcfc;--room-ink:#254a53;--room-muted:#64838b;--room-accent:#4b929d;--room-deep:#20515d}
+.world-room.theme-hub .room-hero{background-image:linear-gradient(#4b929d12 1px,transparent 1px),linear-gradient(90deg,#4b929d12 1px,transparent 1px),linear-gradient(130deg,#d6e9eb,#f6fbf9);background-size:28px 28px,28px 28px,auto}
+.world-room.theme-hub .room-art{border-radius:26px 58px 26px 58px;border:2px solid #6ba7ae;box-shadow:0 0 0 8px #ffffff77,0 20px 48px #24515b2b}
+.world-room.theme-hub .room-art:after{background:linear-gradient(180deg,#0d2a3210 35%,#0d2a328e)}
+.world-room.theme-hub .room-experience{background-image:linear-gradient(#4b929d0b 1px,transparent 1px),linear-gradient(90deg,#4b929d0b 1px,transparent 1px);background-size:24px 24px;background-color:#f8fcfc}
+.world-room.theme-hub .hub-map-mark{border-radius:50%;box-shadow:0 0 0 9px #4b929d1c}
+
+/* 06 · CÓDIGO CERO — orientación inmediata, alto contraste y serenidad. */
+.world-room.theme-safety{--room-bg:#081c1c;--room-paper:#102c2b;--room-ink:#f7fff8;--room-muted:#d0e0d7;--room-accent:#ffdb73;--room-deep:#fff4d0;background:#081c1c;color:#f7fff8}
+.world-room.theme-safety .room-hero{background:linear-gradient(125deg,#071918,#123b37)}
+.world-room.theme-safety .room-art{border:2px solid #ffdb73;border-radius:24px 24px 24px 5px;box-shadow:0 0 0 7px #ffdb731c,0 24px 55px #0008}
+.world-room.theme-safety .room-heading h2{color:#fff4d0}
+.world-room.theme-safety .room-universe,.world-room.theme-safety .room-kind{background:#ffffff12;color:#ffdb73}
+.world-room.theme-safety .room-headline{color:#e4f0e8}
+.world-room.theme-safety .room-experience,.world-room.theme-safety .room-bridge,.world-room.theme-safety .room-value-gift,.world-room.theme-safety .room-complete{background:#102c2b;border-color:#55756c}
+.world-room.theme-safety .room-bridge-head h3,.world-room.theme-safety .value-gift-copy h3,.world-room.theme-safety .room-complete-copy h3{color:#ffdb73}
+.world-room.theme-safety .room-complete-link,.world-room.theme-safety .room-bridge-next{background:#ffdb73;color:#10211e;border-color:#ffdb73}
+.world-room.theme-safety .value-emergency-grid a{background:#193c38;border:2px solid #87aa9a;color:#fff}
+.world-room.theme-safety .value-emergency-grid a b{color:#ffdb73}
+
+/* 07 · YOUTUBE — canal, pantalla y señal de video. */
+.world-room.theme-channel{--room-bg:#1a1719;--room-paper:#292326;--room-ink:#fff7f4;--room-muted:#d3c2c0;--room-accent:#f05a50;--room-deep:#fff1ed;background:#1a1719;color:#fff7f4}
+.world-room.theme-channel .room-hero{background:radial-gradient(ellipse at 90% 12%,#ef514a35,transparent 36%),linear-gradient(125deg,#171517,#342326)}
+.world-room.theme-channel .room-art{border-radius:20px;border:1px solid #f05a50;box-shadow:0 0 0 7px #f05a5018,0 24px 55px #0008}
+.world-room.theme-channel .room-heading h2{color:#fff}
+.world-room.theme-channel .room-universe,.world-room.theme-channel .room-kind{background:#ffffff10;color:#ff8d84}
+.world-room.theme-channel .room-headline{color:#eee0dc}
+.world-room.theme-channel .room-experience,.world-room.theme-channel .room-bridge,.world-room.theme-channel .room-value-gift,.world-room.theme-channel .room-complete{background:#292326;border-color:#654448}
+.world-room.theme-channel .room-complete-copy h3,.world-room.theme-channel .room-bridge-head h3{color:#ff8d84}
+.world-room.theme-channel .room-complete-link,.world-room.theme-channel .room-bridge-next{background:#f05a50;color:#fff;border-color:#f05a50}
+
+/* 08 · RADIO ONLINE — estudio nocturno, dial y ámbar. */
+.world-room.theme-radio{--room-bg:#101d2b;--room-paper:#192b3a;--room-ink:#f6f0e5;--room-muted:#c3c2b6;--room-accent:#e3b365;--room-deep:#f5d69c;background:#101d2b;color:#f6f0e5}
+.world-room.theme-radio .room-hero{background:repeating-radial-gradient(ellipse at 18% 65%,transparent 0 22px,#e3b36510 23px 24px),linear-gradient(125deg,#101d2b,#26394a)}
+.world-room.theme-radio .room-art{border-radius:50%;border:2px solid #e3b365;box-shadow:0 0 0 10px #e3b36516,0 24px 55px #0007}
+.world-room.theme-radio .room-art:after{border-radius:50%;background:linear-gradient(180deg,#0a152000 35%,#0a1520a8)}
+.world-room.theme-radio .room-heading h2{color:#f8e6c2}
+.world-room.theme-radio .room-universe,.world-room.theme-radio .room-kind{background:#ffffff10;color:#f2c97d}
+.world-room.theme-radio .room-headline{color:#e7e2d7}
+.world-room.theme-radio .room-experience,.world-room.theme-radio .room-bridge,.world-room.theme-radio .room-value-gift,.world-room.theme-radio .room-complete{background:#192b3a;border-color:#6b5b42}
+.world-room.theme-radio .room-complete-copy h3,.world-room.theme-radio .room-bridge-head h3{color:#f2c97d}
+.world-room.theme-radio .room-complete-link,.world-room.theme-radio .room-bridge-next{background:#e3b365;color:#18202a;border-color:#e3b365}
+
+/* 09 · OCARINA SOCIAL — galería editorial, comunidad y tonos ciruela. */
+.world-room.theme-social{--room-bg:#f0e8f4;--room-paper:#fffaff;--room-ink:#4b3d55;--room-muted:#7f7189;--room-accent:#a879b5;--room-deep:#513d61}
+.world-room.theme-social .room-hero{background:radial-gradient(circle at 88% 15%,#e3a9c866 0 10%,transparent 10.5%),radial-gradient(circle at 12% 88%,#a8c9d366 0 12%,transparent 12.5%),linear-gradient(125deg,#e9dff0,#fff8fc)}
+.world-room.theme-social .room-art{border-radius:30px 30px 90px 30px;border:5px solid #fffaff;box-shadow:0 0 0 1px #a879b5,0 22px 52px #513d6124}
+.world-room.theme-social .room-art:after{background:linear-gradient(180deg,#26132d00 38%,#26132d99)}
+.world-room.theme-social .room-experience{border-radius:28px;background:linear-gradient(145deg,#fffaff,#f4eaf7)}
+.world-room.theme-social .social-platform-card{border-radius:22px;overflow:hidden}
+.world-room.theme-social .room-bridge,.world-room.theme-social .room-value-gift{border-radius:28px 12px 28px 12px}
+
+/* Adaptación móvil y movimiento accesible. */
+@media(max-width:760px){
+ .world-room{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+ .world-room .room-content{max-height:100dvh}
+ .world-room .room-hero{grid-template-columns:1fr;gap:17px;min-height:0;padding:68px 18px 24px}
+ .world-room .room-art{height:clamp(190px,54vw,260px);width:100%;max-width:none;aspect-ratio:1.65;margin:0 auto;border-radius:20px}
+ .world-room.theme-wild .room-art,.world-room.theme-radio .room-art{width:min(100%,310px);height:240px;aspect-ratio:1}
+ .world-room .room-heading{text-align:left;padding:5px 2px 0}
+ .world-room .room-heading h2{font-size:clamp(2.5rem,12vw,4.1rem)}
+ .world-room .room-headline{margin:0}
+ .world-room .room-body{padding:18px 14px max(30px,env(safe-area-inset-bottom))}
+ .world-room .room-close-form{position:fixed;top:0;right:0;left:0;padding:9px 12px 0;height:0}
+ .world-room .room-close{width:48px;height:48px}
+ .world-room .room-complete{align-items:stretch;flex-direction:column}
+ .world-room .room-complete-link{width:100%}
+ .world-room .room-photo-tag{top:10px;left:10px}
+ .world-room .room-photo-credit{right:8px;bottom:8px}
+}
+@media(max-width:390px){
+ .world-room .room-hero{padding-inline:14px}
+ .world-room .room-body{padding-inline:10px}
+ .world-room .room-art{height:185px}
+ .world-room .room-photo-tag{font-size:.49rem}
+ .world-room .room-photo-credit{font-size:.56rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-room,.world-room *,.world-room *:before,.world-room *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
