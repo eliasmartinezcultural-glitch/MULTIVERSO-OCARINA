@@ -66,15 +66,41 @@ h2:after{display:block;width:52px;height:3px;margin-top:18px;background:linear-g
 @page{size:A4;margin:0}
 @media print{body{background:white}.toolbar{display:none!important}main{width:210mm;margin:0}.page{width:210mm;height:297mm;min-height:297mm;margin:0;padding:17mm 19mm 22mm;border:0;box-shadow:none;break-after:page;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}.page:before{inset:5mm}.page:last-child{break-after:auto;page-break-after:auto}.cover-art{height:105mm}.footer-line{left:19mm;right:19mm;bottom:12mm}.cover-page{background:#f7f4e9}}
 
- .real-photo{margin:24px 0 28px;padding:10px;border:1px solid #dce3d7;background:#fbfbf6;box-shadow:0 12px 30px #263a3110}.real-photo img{display:block;width:100%;max-height:340px;object-fit:cover;object-position:center 52%;background:#e8ece3}.real-photo figcaption{padding:11px 7px 4px;color:#718074;font:11px/1.65 system-ui,sans-serif}.real-photo figcaption strong{color:#405744}.real-photo a{color:#58765a;text-decoration:underline}@media print{.real-photo{break-inside:avoid}.real-photo img{max-height:75mm;object-fit:cover}}\n</style>
+ .real-photo{margin:24px 0 28px;padding:10px;border:1px solid #dce3d7;background:#fbfbf6;box-shadow:0 12px 30px #263a3110}.real-photo img{display:block;width:100%;max-height:340px;object-fit:cover;object-position:center 52%;background:#e8ece3}.real-photo figcaption{padding:11px 7px 4px;color:#718074;font:11px/1.65 system-ui,sans-serif}.real-photo figcaption strong{color:#405744}.real-photo a{color:#58765a;text-decoration:underline}@media print{.real-photo{break-inside:avoid}.real-photo img{max-height:75mm;object-fit:cover}}\n
+/* Fotografía local repetida como hilo visual en todas las páginas */
+.page-photo{position:relative;margin:23px 0 27px;padding:8px;border:1px solid #d7dfd3;background:#fffefa;box-shadow:0 9px 24px #263a3110;break-inside:avoid}
+.page-photo img{display:block;width:100%;height:100%;max-height:100%;object-fit:cover;object-position:center 55%;background:#e6ebe2}
+.page-photo figcaption{padding:7px 5px 1px;color:#778276;font:9px/1.5 system-ui,sans-serif}
+.page-photo figcaption a{color:#536f55;text-decoration:underline;text-underline-offset:2px}
+.cover-photo{height:245px;margin:24px -8px 24px}
+.cover-photo img{height:100%;object-position:center 53%}
+.inner-photo{height:112px;margin:15px 0 22px;padding:5px}
+.inner-photo img{object-position:center 52%}
+.photo-1 img{object-position:center 47%}
+.photo-2 img{object-position:center 58%}
+.photo-3 img{object-position:center 40%}
+.photo-4 img{object-position:center 63%}
+@media(max-width:620px){.cover-photo{height:185px;margin:20px -8px}.inner-photo{height:100px;margin:12px 0 18px}.page-photo figcaption{font-size:8px}}
+@media print{
+ .page-photo{box-shadow:none;margin:4mm 0 5mm;padding:1.5mm;border-color:#aeb8aa}
+ .cover-photo{height:62mm;margin:5mm 0 6mm}
+ .inner-photo{height:23mm;margin:2.5mm 0 4mm}
+ .page-photo figcaption{padding:1mm 1mm 0;font-size:6.2pt;color:#424b43}
+ .page-photo figcaption a{color:#263d32}
+ body.print-bw .page-photo img{filter:grayscale(1) contrast(1.12)}
+ body.print-bw .cover-art{filter:grayscale(1)}
+}
+
+</style>
 </head>
 <body>
-<div class="toolbar"><span>UNIVERSO OCARINA · MATERIAL GRATUITO</span><button type="button" onclick="window.print()">Imprimir / guardar como PDF</button><a href="./index.html#regalos">Volver a Multiverso</a></div>
+<div class="toolbar"><span>UNIVERSO OCARINA · MATERIAL GRATUITO</span><button type="button" onclick="document.body.classList.remove('print-bw');window.print()">Imprimir en color</button><button type="button" onclick="document.body.classList.add('print-bw');window.print()">Imprimir en blanco y negro</button><a href="./index.html#regalos">Volver a Multiverso</a></div>
 <main>
 <section class="page cover-page">
 <span class="eyebrow">CUADERNO DE CAMPO · SAN PATRICIO DEL CHAÑAR</span>
 <h1>Chañar<br><em>para descubrir.</em></h1>
 <p class="lead">Un cuaderno para mirar con otros ojos el lugar donde vivimos, preguntar, escuchar y guardar pequeñas historias.</p>
+<figure class="page-photo cover-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/San_Patricio_del_Cha%C3%B1ar.png/960px-San_Patricio_del_Cha%C3%B1ar.png" alt="Cartel de ingreso a San Patricio del Chañar, Neuquén." loading="eager"><figcaption>Fotografía: Cartago TV · marzo de 2021 · Licencia <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:San_Patricio_del_Chañar.png" target="_blank" rel="noopener">Fuente y ficha de autoría</a>.</figcaption></figure>
 <div class="cover-art" role="img" aria-label="Ilustración original de un paisaje rural del Chañar, con chacras, álamos, canales, una casa y tecnología en el cielo.">
 <svg viewBox="0 0 1200 650" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
 <defs>
@@ -137,6 +163,7 @@ h2:after{display:block;width:52px;height:3px;margin-top:18px;background:linear-g
 </section>
 <section class="page">
 <span class="eyebrow">01 · SALIR A MIRAR</span>
+<figure class="page-photo inner-photo photo-1"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/San_Patricio_del_Cha%C3%B1ar.png/960px-San_Patricio_del_Cha%C3%B1ar.png" alt="Cartel de ingreso a San Patricio del Chañar, Neuquén." loading="eager"><figcaption>Fotografía: Cartago TV · marzo de 2021 · Licencia <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:San_Patricio_del_Chañar.png" target="_blank" rel="noopener">Fuente y ficha de autoría</a>.</figcaption></figure>
 <h2>Una caminata<br>con los sentidos.</h2>
 <p class="intro">Elegí un recorrido seguro y conocido. Puede ser una cuadra, una plaza, un camino rural o un paseo junto al paisaje. Andá acompañado si sos chico y respetá siempre los espacios privados.</p>
 <div class="instruction">La consigna no es llegar rápido: es descubrir tres cosas que normalmente pasan desapercibidas.</div>
@@ -156,6 +183,7 @@ h2:after{display:block;width:52px;height:3px;margin-top:18px;background:linear-g
 </section>
 <section class="page">
 <span class="eyebrow">02 · MEMORIA VIVA</span>
+<figure class="page-photo inner-photo photo-2"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/San_Patricio_del_Cha%C3%B1ar.png/960px-San_Patricio_del_Cha%C3%B1ar.png" alt="Cartel de ingreso a San Patricio del Chañar, Neuquén." loading="eager"><figcaption>Fotografía: Cartago TV · marzo de 2021 · Licencia <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:San_Patricio_del_Chañar.png" target="_blank" rel="noopener">Fuente y ficha de autoría</a>.</figcaption></figure>
 <h2>Una historia<br>que merece quedar.</h2>
 <p class="intro">Conversá con una persona mayor, un vecino, un familiar o alguien que conozca bien el lugar. Escuchar también es una forma de cuidar la memoria.</p>
 <div class="field"><label>Nombre de la persona entrevistada (si desea compartirlo)</label><div class="write-lines short"></div></div>
@@ -171,6 +199,7 @@ h2:after{display:block;width:52px;height:3px;margin-top:18px;background:linear-g
 </section>
 <section class="page">
 <span class="eyebrow">03 · NATURALEZA CERCANA</span>
+<figure class="page-photo inner-photo photo-3"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/San_Patricio_del_Cha%C3%B1ar.png/960px-San_Patricio_del_Cha%C3%B1ar.png" alt="Cartel de ingreso a San Patricio del Chañar, Neuquén." loading="eager"><figcaption>Fotografía: Cartago TV · marzo de 2021 · Licencia <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:San_Patricio_del_Chañar.png" target="_blank" rel="noopener">Fuente y ficha de autoría</a>.</figcaption></figure>
 <h2>Pequeño diario<br>del paisaje.</h2>
 <p class="intro">Observá sin arrancar plantas ni molestar animales. No hace falta conocer los nombres de todo: podés describir formas, colores, sonidos y cambios.</p>
 <div class="field"><label>Fecha · hora · lugar de observación</label><div class="write-lines short"></div></div>
@@ -185,6 +214,7 @@ h2:after{display:block;width:52px;height:3px;margin-top:18px;background:linear-g
 </section>
 <section class="page">
 <span class="eyebrow">04 · CONTAR CON IMÁGENES</span>
+<figure class="page-photo inner-photo photo-4"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/San_Patricio_del_Cha%C3%B1ar.png/960px-San_Patricio_del_Cha%C3%B1ar.png" alt="Cartel de ingreso a San Patricio del Chañar, Neuquén." loading="eager"><figcaption>Fotografía: Cartago TV · marzo de 2021 · Licencia <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons CC BY 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:San_Patricio_del_Chañar.png" target="_blank" rel="noopener">Fuente y ficha de autoría</a>.</figcaption></figure>
 <h2>Mi pequeño<br>relato fotográfico.</h2>
 <p class="intro">Hacé cuatro fotografías propias que cuenten algo del lugar. No busques solamente paisajes famosos: una herramienta, una sombra, una ventana o una escena cotidiana también pueden contar una historia.</p>
 <div class="photo-grid">
