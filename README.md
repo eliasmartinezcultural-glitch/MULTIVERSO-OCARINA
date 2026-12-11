@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 4.27**  
+**Versión pública actualizada: 4.28**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -11,6 +11,12 @@ Multiverso Ocarina es una iniciativa independiente de carácter cultural, educat
 Su identidad nace en San Patricio del Chañar. Su vocación es local y comunitaria, sin impedir colaboraciones con personas e iniciativas de otros lugares.
 
 Ocarina Producciones forma parte del mismo universo y aporta capacidades de producción audiovisual, fotografía, comunicación y desarrollo creativo. No existe una jerarquía de importancia entre los proyectos: cada uno es una expresión valiosa de la misión común.
+
+## Experiencia, memoria y enlaces · versión 4.28
+
+Las nueve puertas incorporan láminas visuales originales y temáticas: lectura, audiovisual, fauna, aprendizaje, comunidad, orientación, canal, radio y comunicación social. Son ilustraciones originales de Ocarina, no fotografías de terceros. La dedicatoria permanente a Rosa Benita Bustos recibe un tratamiento editorial propio y conserva el retrato existente y la firma de Elías Martínez, fundador.
+
+Se añade una capa de validación de destinos HTTPS para los nueve proyectos y protección de pestañas externas con `noopener` y `noreferrer`. El catálogo de videos valida los identificadores antes de construir reproductores. El reproductor de Radiando Ando informa estados de conexión y ofrece el enlace oficial de Zeno cuando la señal no puede iniciarse. La disponibilidad del stream y de plataformas externas depende de sus proveedores y de la conexión del visitante.
 
 ## Actualización de portada · versión 4.27
 
