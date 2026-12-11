@@ -165,3 +165,12 @@
 .radio-player-fallback:hover,.radio-float-fallback:hover{background:#e9d7b9!important}
 .radio-player-fallback[hidden],.radio-float-fallback[hidden]{display:none!important}
 .radio-float-fallback{margin:7px 0 0!important;font-size:.7rem!important}
+
+.video-open-fallback{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:100%!important;margin:12px 0 18px!important;
+  padding:10px 15px!important;border:1px solid #c5a174!important;border-radius:999px!important;
+  background:#f7f0e3!important;color:#123b52!important;
+  font:800 .76rem/1.35 system-ui,sans-serif!important;text-decoration:none!important;
+}
+.video-open-fallback:hover{background:#e9d7b9!important}
