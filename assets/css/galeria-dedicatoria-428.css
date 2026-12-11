@@ -1,0 +1,155 @@
+/* MULTIVERSO OCARINA · 4.28 · GALERÍA Y MEMORIA
+   Las puertas muestran una escena propia; la dedicatoria conserva el retrato original. */
+.initiatives-section{padding-top:clamp(58px,7vw,96px)!important;padding-bottom:clamp(62px,8vw,104px)!important}
+.initiative-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important}
+.initiative-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  min-width:0!important;min-height:390px!important;padding:0 0 22px!important;
+  overflow:hidden!important;border-radius:22px!important;
+  border:1px solid #d8c8b0!important;
+  background:linear-gradient(155deg,#fffdf8 0%,#f1e8d9 100%)!important;
+  text-align:left!important;
+  box-shadow:0 12px 32px rgba(48,35,25,.09)!important;
+}
+.initiative-card:focus-visible{outline:3px solid #17465f!important;outline-offset:4px!important}
+.initiative-image{
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+  object-fit:cover!important;margin:0 0 19px!important;
+  border-bottom:1px solid #d8c8b0!important;
+  background:#d9d0bf!important;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .35s!important;
+}
+.initiative-card:hover .initiative-image{transform:scale(1.025)!important;filter:saturate(1.08) contrast(1.02)!important}
+.initiative-category,.initiative-card>strong,.initiative-card>p,.initiative-card .card-action{
+  display:block!important;margin-left:22px!important;margin-right:22px!important;
+}
+.initiative-category{margin-bottom:8px!important;color:#806044!important;font-size:.61rem!important;font-weight:800!important;letter-spacing:.14em!important}
+.initiative-card>strong{margin-top:0!important;color:#38291f!important;font-size:1.25rem!important;line-height:1.2!important;letter-spacing:.015em!important}
+.initiative-card>p{flex:1!important;margin-top:9px!important;margin-bottom:18px!important;color:#716252!important;font-size:.88rem!important;line-height:1.65!important}
+.initiative-card .card-action{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;
+  margin-top:auto!important;padding-top:13px!important;border-top:1px solid #dfd3c1!important;
+  color:#17465f!important;font-size:.69rem!important;font-weight:850!important;letter-spacing:.1em!important;
+}
+.initiative-card .card-action i{font-style:normal!important;font-size:1rem!important}
+.initiative-card:hover{transform:translateY(-5px)!important;border-color:#b99870!important;box-shadow:0 22px 48px rgba(48,35,25,.16)!important}
+
+/* Dedicatoria: un pequeño espacio de memoria, no una tarjeta más del portal. */
+.simple-origin{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:clamp(66px,9vw,118px) 22px!important;
+  background:
+    radial-gradient(ellipse at 14% 20%,rgba(188,151,102,.17),transparent 34%),
+    radial-gradient(ellipse at 86% 78%,rgba(106,164,177,.17),transparent 38%),
+    linear-gradient(145deg,#071a29 0%,#0d2a3d 56%,#15394b 100%)!important;
+}
+.simple-origin:before,.simple-origin:after{
+  content:""!important;position:absolute!important;z-index:-1!important;pointer-events:none!important;
+  border:1px solid rgba(216,194,158,.15)!important;border-radius:50%!important;
+}
+.simple-origin:before{width:min(76vw,820px)!important;aspect-ratio:1!important;left:-28vw!important;top:-42%!important;box-shadow:0 0 0 28px #ffffff04,0 0 0 72px #ffffff03!important}
+.simple-origin:after{width:min(58vw,640px)!important;aspect-ratio:1!important;right:-22vw!important;bottom:-48%!important}
+.origin-card{
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(220px,.78fr) minmax(0,1.35fr)!important;
+  grid-template-rows:auto auto auto 1fr auto!important;
+  align-items:center!important;column-gap:clamp(30px,6vw,76px)!important;
+  row-gap:13px!important;width:min(100%,1040px)!important;max-width:1040px!important;
+  margin:0 auto!important;padding:clamp(30px,5vw,66px)!important;
+  overflow:hidden!important;border:1px solid rgba(218,190,148,.38)!important;
+  border-radius:30px!important;
+  background:linear-gradient(145deg,rgba(255,252,242,.105),rgba(255,252,242,.035))!important;
+  box-shadow:0 32px 90px rgba(0,0,0,.3)!important;
+  backdrop-filter:blur(12px)!important;
+}
+.origin-card:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,#d5b78b,#7eabb2 52%,transparent);
+}
+.origin-card .simple-eyebrow{
+  grid-column:1/-1!important;justify-self:start!important;
+  color:#d7bb91!important;font-size:.65rem!important;font-weight:850!important;letter-spacing:.2em!important;
+}
+.dedication-portrait{
+  grid-column:1!important;grid-row:2/6!important;
+  position:relative!important;display:grid!important;place-items:center!important;
+  width:100%!important;max-width:300px!important;aspect-ratio:4/5!important;height:auto!important;
+  margin:10px auto 0!important;padding:13px!important;
+  border:1px solid rgba(222,199,164,.6)!important;border-radius:180px 180px 22px 22px!important;
+  background:linear-gradient(155deg,#e9ddc8,#b6c4b4)!important;
+  box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 0 0 5px rgba(255,255,255,.24)!important;
+}
+.dedication-portrait:after{
+  content:"";position:absolute;inset:23px;border:1px solid rgba(80,64,43,.3);
+  border-radius:160px 160px 13px 13px;pointer-events:none;
+}
+.dedication-portrait .portrait-halo{
+  position:absolute!important;inset:-17px!important;border:1px solid rgba(213,183,139,.32)!important;
+  border-radius:190px 190px 28px 28px!important;
+}
+.dedication-portrait img{
+  position:relative!important;z-index:1!important;display:block!important;
+  width:100%!important;height:100%!important;max-height:390px!important;
+  object-fit:cover!important;object-position:center 34%!important;
+  border:5px solid rgba(250,244,230,.82)!important;
+  border-radius:160px 160px 14px 14px!important;
+  filter:saturate(.88) contrast(1.02)!important;
+}
+.origin-card h2{
+  grid-column:2!important;grid-row:2!important;max-width:none!important;
+  margin:0!important;color:#fff8eb!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(2.35rem,4.6vw,4.25rem)!important;font-weight:500!important;
+  line-height:1.02!important;letter-spacing:-.055em!important;
+}
+.origin-card h2:after{width:66px!important;margin-top:17px!important;background:linear-gradient(90deg,#d3b184,#79aab3)!important}
+.origin-card .dedication-relation{
+  grid-column:2!important;grid-row:3!important;margin:0!important;
+  color:#d9bd93!important;font-size:.95rem!important;letter-spacing:.035em!important;
+}
+.dedication-message{
+  grid-column:2!important;grid-row:4!important;align-self:start!important;
+  margin:14px 0 8px!important;padding:22px 25px!important;
+  border-left:2px solid #c6a477!important;
+  background:rgba(4,18,29,.28)!important;
+  color:#e5e9e2!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(1rem,1.35vw,1.13rem)!important;
+  line-height:1.95!important;font-style:normal!important;
+}
+.origin-card .dedication-signature{
+  grid-column:2!important;grid-row:5!important;justify-self:end!important;
+  margin:10px 0 0!important;color:#fff8eb!important;
+  font-family:Georgia,"Times New Roman",serif!important;font-size:1.25rem!important;
+}
+.origin-card .dedication-signature span{color:#d7bb91!important;font-family:system-ui,sans-serif!important;font-size:.72rem!important;letter-spacing:.08em!important}
+
+/* Respaldo visual cuando el retrato tarda o no puede cargarse. */
+.dedication-portrait img{background:#d8c7a8!important}
+@media(max-width:850px){
+ .initiative-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+ .initiative-card{min-height:365px!important}
+ .origin-card{grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr)!important;column-gap:28px!important;padding:30px!important}
+ .dedication-portrait{max-width:240px!important}
+}
+@media(max-width:560px){
+ .initiative-grid{grid-template-columns:1fr!important;gap:15px!important}
+ .initiative-card{min-height:0!important;border-radius:18px!important}
+ .initiative-image{aspect-ratio:16/8.5!important;margin-bottom:15px!important}
+ .initiative-category,.initiative-card>strong,.initiative-card>p,.initiative-card .card-action{margin-left:17px!important;margin-right:17px!important}
+ .initiative-card>strong{font-size:1.16rem!important}
+ .initiative-card>p{font-size:.85rem!important;margin-bottom:15px!important}
+ .initiative-card .card-action{margin-bottom:0!important}
+ .origin-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:13px!important;padding:27px 21px!important;border-radius:23px!important;
+ }
+ .origin-card .simple-eyebrow{align-self:center!important;text-align:center!important}
+ .dedication-portrait{width:min(74%,245px)!important;max-width:245px!important;margin:13px auto 16px!important}
+ .origin-card h2{text-align:center!important;font-size:clamp(2.35rem,10vw,3.2rem)!important}
+ .origin-card h2:after{margin-left:auto!important;margin-right:auto!important}
+ .origin-card .dedication-relation{text-align:center!important;font-size:.88rem!important}
+ .dedication-message{margin:9px 0 0!important;padding:19px!important;font-size:1rem!important;line-height:1.82!important}
+ .origin-card .dedication-signature{align-self:flex-end!important;margin-top:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.initiative-image{transition:none!important}}
