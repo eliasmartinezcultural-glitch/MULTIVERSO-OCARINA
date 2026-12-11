@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 4.28**  
+**Versión pública actualizada: 4.29**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
