@@ -106,16 +106,14 @@ if index.exists():
         if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
             fail("Destino de proyecto no autorizado o no HTTPS: " + url)
     if len(p.images) < 10: fail("La portada debe conservar el retrato y las imágenes de sus nueve universos.")
-    world_images = [x for x in p.images if "/mundos/" in x]
-    if len(world_images) != 9 or len(set(world_images)) != 9: fail("Cada universo debe tener una imagen temática distinta.")
+    world_images = re.findall(r'<img class="initiative-image" src="([^"]+)"', html)
+    if len(world_images) != 9 or len(set(world_images)) != 9: fail("Cada universo debe tener una fotografía referencial distinta.")
     for image in world_images:
-        file = ROOT / image.split("?", 1)[0]
-        if not file.is_file(): fail("Falta imagen de universo: " + image)
-        else:
-            try:
-                root = ET.parse(file).getroot()
-                if not root.tag.endswith("svg") or not root.attrib.get("viewBox"): fail("SVG sin estructura o viewBox: " + image)
-            except ET.ParseError as exc: fail(f"SVG inválido {image}: {exc}")
+        parsed_image = urlsplit(image)
+        if parsed_image.scheme != "https" or parsed_image.hostname != "images.unsplash.com":
+            fail("Fotografía de universo fuera del CDN autorizado: " + image)
+    if html.count("unsplash.com/photos/") != 9 or "https://unsplash.com/license" not in html:
+        fail("Faltan los nueve créditos y la referencia a la licencia de las fotografías.")
     for key in ("og:title", "og:description", "og:image", "twitter:card", "twitter:image"):
         if not p.meta.get(key): fail("Falta metadato social: " + key)
     if p.meta.get("twitter:card") != "summary_large_image": fail("twitter:card debe ser summary_large_image.")
