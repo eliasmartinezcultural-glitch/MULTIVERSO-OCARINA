@@ -6,62 +6,132 @@
 <meta name="description" content="Cuaderno gratuito para descubrir, observar y conservar recuerdos de San Patricio del Chañar.">
 <title>Chañar para descubrir · Cuaderno de campo | Universo Ocarina</title>
 <style>
-:root{--ink:#304438;--muted:#68766b;--sage:#657f62;--paper:#f7f4e9;--line:#d8ddcf}
+:root{--ink:#263d32;--muted:#69796c;--sage:#71896b;--sage2:#aebd9f;--cream:#f8f5eb;--paper:#fffdf6;--line:#dce2d4;--ochre:#c69b5b;--rust:#a96d51;--shadow:0 22px 60px #23382d18}
 *{box-sizing:border-box}
-body{margin:0;background:#e9ebe4;color:var(--ink);font-family:Georgia,serif}
-.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#263a30;color:white;font:13px system-ui,sans-serif}
-.toolbar span{margin-right:10px;color:#dce6d9;font-size:11px;font-weight:800;letter-spacing:.12em}
-.toolbar button,.toolbar a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border:1px solid #d4dfd0;border-radius:30px;background:#f7f5ec;color:#344b39;font-weight:800;text-decoration:none;cursor:pointer}
-main{width:min(900px,calc(100% - 24px));margin:28px auto 60px}
-.page{position:relative;min-height:1120px;margin:0 auto 25px;padding:58px clamp(28px,7vw,76px);border:1px solid #d8dbcf;background:var(--paper);box-shadow:0 12px 40px #1b2c2515;overflow:hidden}
-.page:after{position:absolute;content:"";left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#78906e,#c1cda9,#d9cba5)}
-.eyebrow{color:#75876e;font:800 10px system-ui,sans-serif;letter-spacing:.18em}
-h1,h2,h3{color:#304738}
-h1{margin:30px 0 14px;font-size:clamp(48px,9vw,86px);line-height:.9;letter-spacing:-.07em}
-h1 em{font-weight:400}
-.lead{max-width:560px;color:#667368;font:16px/1.7 system-ui,sans-serif}
-.cover-art{position:relative;height:380px;margin:40px -15px 30px;overflow:hidden;background:linear-gradient(#e4e9df 0 48%,#c7d4bd 48% 100%)}
-.cover-art:before{position:absolute;content:"";left:-10%;right:-10%;bottom:26%;height:45%;border-radius:50% 50% 0 0;background:#9eb393;transform:rotate(-6deg)}
-.cover-art:after{position:absolute;content:"";left:-10%;right:-10%;bottom:-7%;height:38%;background:#6e886a;transform:rotate(4deg)}
-.sun{position:absolute;right:15%;top:12%;width:85px;height:85px;border-radius:50%;background:#e5d5a9}
-.tree{position:absolute;z-index:2;bottom:20%;width:5px;height:110px;background:#536d50}
-.tree:before{position:absolute;content:"";left:-27px;top:-25px;width:58px;height:80px;border-radius:90% 0 90% 0;background:#6e8c65;transform:rotate(-30deg)}
-.t1{left:18%;height:80px}.t2{left:37%;height:130px}.t3{left:70%;height:105px}.t4{left:85%;height:75px}
-.cover-footer{display:flex;justify-content:space-between;gap:15px;margin-top:34px;padding-top:15px;border-top:1px solid var(--line);color:#758276;font:10px system-ui,sans-serif;letter-spacing:.1em}
-h2{margin:16px 0 10px;font-size:42px;line-height:1.02;letter-spacing:-.04em}
-.intro{max-width:650px;color:#667368;font:14px/1.7 system-ui,sans-serif}
-.instruction{margin:25px 0;padding:15px 18px;border-left:3px solid #83967a;background:#edf0e7;color:#5f6e61;font:13px/1.6 system-ui,sans-serif}
-.field{margin:24px 0}
-.field label{display:block;margin-bottom:9px;color:#3c5141;font:800 12px system-ui,sans-serif}
-.write-lines{height:82px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#d7ddcf 27px,#d7ddcf 28px)}
-.write-lines.tall{height:150px}
-.write-lines.short{height:54px}
-.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
-.check{display:flex;align-items:flex-start;gap:9px;color:#5f6e62;font:13px/1.45 system-ui,sans-serif}
-.check i{flex:none;width:16px;height:16px;border:1px solid #9eae98;background:#fbfaf4}
-.prompt-list{display:grid;gap:13px;margin:20px 0}
-.prompt{padding:13px 15px;border:1px solid #dce1d6;background:#fbfaf5}
-.prompt strong{display:block;margin-bottom:5px;color:#415844;font:13px system-ui,sans-serif}
-.prompt span{color:#758176;font:12px/1.5 system-ui,sans-serif}
-.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}
-.photo-box{display:flex;flex-direction:column;justify-content:space-between;min-height:190px;padding:13px;border:1px dashed #aab8a3;background:#f3f3e9}
-.photo-box strong{font:12px system-ui,sans-serif;color:#52674f}
-.photo-box span{font:11px system-ui,sans-serif;color:#869184}
-.footer-line{position:absolute;left:clamp(28px,7vw,76px);right:clamp(28px,7vw,76px);bottom:28px;display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);color:#879184;font:9px system-ui,sans-serif;letter-spacing:.1em}
-@media(max-width:600px){.page{min-height:0;padding:34px 24px 70px}.cover-art{height:260px;margin:28px -8px}.check-grid,.photo-grid{grid-template-columns:1fr}.footer-line{left:24px;right:24px}.toolbar span{width:100%;text-align:center}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9ede6;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+::selection{background:#d9e4d1;color:#263d32}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#263d32;color:white;box-shadow:0 5px 24px #18291f2b;font:13px system-ui,sans-serif}
+.toolbar span{margin-right:10px;color:#dce6d9;font-size:10px;font-weight:850;letter-spacing:.16em}
+.toolbar button,.toolbar a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:10px 17px;border:1px solid #d4dfd0;border-radius:99px;background:#f7f5ec;color:#344b39;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.toolbar button:hover,.toolbar a:hover{transform:translateY(-2px);background:white}
+main{width:min(940px,calc(100% - 28px));margin:38px auto 80px}
+.page{position:relative;isolation:isolate;min-height:1120px;margin:0 auto 34px;padding:62px clamp(34px,7vw,82px) 76px;border:1px solid #d9dfd3;background:var(--paper);box-shadow:var(--shadow);overflow:hidden}
+.page:before{position:absolute;z-index:-1;content:"";inset:13px;border:1px solid #e8eadf;pointer-events:none}
+.page:after{position:absolute;z-index:-1;content:"";width:300px;height:300px;right:-170px;top:-175px;border:1px solid #e2e7dc;border-radius:50%;box-shadow:0 0 0 18px #f5f6ef,0 0 0 19px #e2e7dc,0 0 0 40px #f8f8f2,0 0 0 41px #e2e7dc;pointer-events:none}
+.page:nth-child(2):after,.page:nth-child(4):after{right:auto;left:-180px;top:auto;bottom:-190px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#71876b;font:850 10px/1.4 system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+.eyebrow:before{display:inline-block;width:25px;height:1px;background:var(--ochre);content:""}
+h1,h2,h3{color:var(--ink)}
+h1{max-width:680px;margin:34px 0 18px;font-size:clamp(60px,10vw,106px);line-height:.82;letter-spacing:-.075em;font-weight:500}
+h1 em{display:inline-block;margin-top:12px;color:#6e876b;font-weight:400}
+.lead{max-width:580px;color:#66766a;font:15px/1.85 system-ui,sans-serif}
+.cover-page{background:linear-gradient(145deg,#fbf8ed,#f2f1e5)}
+.cover-page:before{inset:18px;border:1px solid #dfe4d8}
+.cover-page .eyebrow{margin-top:5px}
+.cover-art{position:relative;height:430px;margin:40px -24px 32px;overflow:hidden;border:1px solid #d3ddce;background:#e7eee4;box-shadow:0 16px 35px #304a3417}
+.cover-art svg{display:block;width:100%;height:100%}
+.cover-caption{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:15px;border-top:1px solid #d8dfd2;color:#738174;font:850 9px system-ui,sans-serif;letter-spacing:.16em}
+.cover-note{display:flex;align-items:flex-start;gap:13px;margin-top:24px;padding:16px 18px;border-left:2px solid var(--ochre);background:#f0f1e7;color:#68786b;font:12px/1.7 system-ui,sans-serif}
+.cover-note b{color:#405743}
+h2{max-width:640px;margin:22px 0 15px;font-size:clamp(38px,6vw,54px);line-height:.98;letter-spacing:-.055em;font-weight:500}
+h2:after{display:block;width:52px;height:3px;margin-top:18px;background:linear-gradient(90deg,var(--ochre),#d9d9bd);content:""}
+.intro{max-width:670px;color:#68776b;font:14px/1.85 system-ui,sans-serif}
+.instruction{position:relative;margin:27px 0;padding:17px 20px 17px 52px;border:1px solid #e0e5d9;background:linear-gradient(100deg,#eff3e9,#f8f7ef);color:#586b5b;font:13px/1.7 system-ui,sans-serif}
+.instruction:before{position:absolute;left:19px;top:17px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#dce6d5;color:#536c51;font:800 12px Georgia,serif;content:"i"}
+.field{margin:27px 0}
+.field label{display:flex;align-items:center;gap:9px;margin-bottom:12px;color:#405744;font:850 11px/1.5 system-ui,sans-serif;letter-spacing:.035em}
+.field label:before{width:7px;height:7px;border-radius:50%;background:var(--ochre);content:""}
+.write-lines{height:94px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 28px,#dce2d7 29px,#dce2d7 30px)}
+.write-lines.tall{height:160px}
+.write-lines.short{height:58px}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:22px 0}
+.check{display:flex;align-items:flex-start;gap:11px;min-height:54px;padding:12px;border:1px solid #e3e7dd;background:#fbfbf5;color:#5d6e60;font:12px/1.55 system-ui,sans-serif}
+.check i{flex:none;width:17px;height:17px;border:1.5px solid #9eaf97;border-radius:4px;background:#fffefa}
+.prompt-list{display:grid;gap:12px;margin:23px 0}
+.prompt{position:relative;padding:17px 18px 17px 52px;border:1px solid #e1e6dc;background:#fbfbf6}
+.prompt:before{position:absolute;left:17px;top:16px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8eee2;color:#617a5e;font:italic 13px Georgia,serif;content:"?"}
+.prompt strong{display:block;margin-bottom:7px;color:#3f5944;font:800 12px/1.5 system-ui,sans-serif}
+.prompt span{color:#748174;font:12px/1.65 system-ui,sans-serif}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
+.photo-box{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:195px;padding:16px;border:1px solid #dce3d7;background:linear-gradient(145deg,#f6f7ef,#edf1e7)}
+.photo-box:before{position:absolute;right:15px;top:15px;width:30px;height:22px;border:1px solid #aab9a2;border-radius:3px;content:"";opacity:.7}
+.photo-box:after{position:absolute;right:24px;top:21px;width:7px;height:7px;border-radius:50%;background:#c6a56d;content:""}
+.photo-box strong{max-width:75%;color:#526b51;font:850 10px system-ui,sans-serif;letter-spacing:.1em}
+.photo-box span{max-width:85%;color:#758275;font:12px/1.6 system-ui,sans-serif}
+.page-tag{display:inline-block;margin-top:18px;padding:7px 11px;border:1px solid #e1e5db;border-radius:99px;color:#788676;font:850 9px system-ui,sans-serif;letter-spacing:.13em}
+.footer-line{position:absolute;left:clamp(34px,7vw,82px);right:clamp(34px,7vw,82px);bottom:29px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:13px;border-top:1px solid #e0e5db;color:#879184;font:850 8px system-ui,sans-serif;letter-spacing:.13em}
+.footer-line span:last-child{color:#6f856c}
+@media(max-width:620px){main{width:calc(100% - 14px);margin:18px auto 40px}.page{min-height:0;margin-bottom:17px;padding:36px 25px 85px}.page:before{inset:9px}.cover-art{height:270px;margin:27px -9px 22px}.cover-caption{font-size:8px}.check-grid,.photo-grid{grid-template-columns:1fr}.check{min-height:44px}.photo-box{min-height:155px}.footer-line{left:25px;right:25px;bottom:25px;font-size:7px}.toolbar span{width:100%;margin:0;text-align:center}.toolbar{gap:7px}.toolbar button,.toolbar a{min-height:38px;padding:8px 12px;font-size:11px}}
 @page{size:A4;margin:0}
-@media print{body{background:white}.toolbar{display:none!important}main{width:210mm;margin:0}.page{width:210mm;height:297mm;min-height:297mm;margin:0;padding:17mm 19mm;border:0;box-shadow:none;break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}.cover-art{height:95mm}.footer-line{left:19mm;right:19mm;bottom:12mm}}
+@media print{body{background:white}.toolbar{display:none!important}main{width:210mm;margin:0}.page{width:210mm;height:297mm;min-height:297mm;margin:0;padding:17mm 19mm 22mm;border:0;box-shadow:none;break-after:page;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}.page:before{inset:5mm}.page:last-child{break-after:auto;page-break-after:auto}.cover-art{height:105mm}.footer-line{left:19mm;right:19mm;bottom:12mm}.cover-page{background:#f7f4e9}}
+
 </style>
 </head>
 <body>
 <div class="toolbar"><span>UNIVERSO OCARINA · MATERIAL GRATUITO</span><button type="button" onclick="window.print()">Imprimir / guardar como PDF</button><a href="./index.html#regalos">Volver a Multiverso</a></div>
 <main>
-<section class="page">
+<section class="page cover-page">
 <span class="eyebrow">CUADERNO DE CAMPO · SAN PATRICIO DEL CHAÑAR</span>
 <h1>Chañar<br><em>para descubrir.</em></h1>
 <p class="lead">Un cuaderno para mirar con otros ojos el lugar donde vivimos, preguntar, escuchar y guardar pequeñas historias.</p>
-<div class="cover-art"><span class="sun"></span><i class="tree t1"></i><i class="tree t2"></i><i class="tree t3"></i><i class="tree t4"></i></div>
-<p class="lead">No hace falta viajar lejos para descubrir algo nuevo. A veces alcanza con caminar despacio, prestar atención y conversar.</p>
+<div class="cover-art" role="img" aria-label="Ilustración original de un paisaje rural del Chañar, con chacras, álamos, canales, una casa y tecnología en el cielo.">
+<svg viewBox="0 0 1200 650" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dce9e2"/><stop offset="1" stop-color="#f3e8c9"/></linearGradient>
+<linearGradient id="field" x2="0" y2="1"><stop stop-color="#b9c99f"/><stop offset="1" stop-color="#829a70"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#a9c8c4"/><stop offset="1" stop-color="#6f9a95"/></linearGradient>
+</defs>
+<rect width="1200" height="650" fill="url(#sky)"/>
+<circle cx="925" cy="130" r="68" fill="#e8c98b" opacity=".9"/>
+<path d="M0 360 Q180 275 360 345 T720 326 T1200 340 V650 H0Z" fill="#c5d2b3"/>
+<path d="M0 410 Q210 330 420 400 T850 390 T1200 405 V650 H0Z" fill="url(#field)"/>
+<path d="M0 510 Q250 445 490 500 T920 485 T1200 490 V650 H0Z" fill="#748e6d"/>
+<path d="M0 560 Q260 530 480 562 T900 548 T1200 550" fill="none" stroke="#d7c59a" stroke-width="8" opacity=".8"/>
+<path d="M0 590 Q270 562 520 593 T1000 579 T1200 582" fill="none" stroke="#d7c59a" stroke-width="4" opacity=".6"/>
+<path d="M0 455 Q300 430 520 455 T920 445 T1200 455" fill="none" stroke="#dce5ca" stroke-width="5" opacity=".8"/>
+<g fill="#607e5e">
+<path d="M110 400v-160h12v160z"/><path d="M70 275q-18-90 44-115 63 32 35 115-35 42-79 0z"/>
+<path d="M245 390V205h13v185z"/><path d="M199 240q-12-94 53-125 66 35 45 125-47 45-98 0z"/>
+<path d="M1010 405V230h13v175z"/><path d="M965 267q-15-88 53-124 65 37 40 124-45 44-93 0z"/>
+<path d="M1100 410V260h11v150z"/><path d="M1062 285q-12-76 44-106 57 31 36 106-39 39-80 0z"/>
+</g>
+<g opacity=".85" stroke="#e4e7c9" stroke-width="5" fill="none">
+<path d="M300 420l80 230M355 410l78 240M410 405l75 245M470 410l70 240"/>
+</g>
+<path d="M0 525 Q230 485 430 525 T850 515 T1200 525" fill="none" stroke="#6e9c9a" stroke-width="20"/>
+<path d="M0 525 Q230 485 430 525 T850 515 T1200 525" fill="none" stroke="#d9eee0" stroke-width="3"/>
+<g transform="translate(590 315)">
+<rect x="0" y="45" width="210" height="120" rx="3" fill="#e8dfc8" stroke="#7e8b70" stroke-width="5"/>
+<path d="M-15 48L105-30 226 48Z" fill="#8d7258" stroke="#6d6955" stroke-width="5"/>
+<rect x="25" y="82" width="38" height="83" fill="#8a7057"/>
+<rect x="88" y="75" width="45" height="38" fill="#a9c7c1" stroke="#758b78" stroke-width="4"/>
+<path d="M110 75v38M88 94h45" stroke="#f5f0df" stroke-width="3"/>
+<rect x="153" y="78" width="34" height="87" fill="#a9c7c1" stroke="#758b78" stroke-width="4"/>
+<path d="M171 78v87" stroke="#f5f0df" stroke-width="3"/>
+<path d="M25 45l80-75 80 75" fill="none" stroke="#c5b18b" stroke-width="5"/>
+<path d="M76-13l0-35 57 0 0 35" fill="#d8e5db" stroke="#758b78" stroke-width="4"/>
+</g>
+<g stroke="#536b61" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M720 295V205M720 220l-40-22M720 235l43-26M720 205l0-40"/>
+<path d="M680 198l-12-13m12 13l17-2M763 209l-11-14m11 14l16-3"/>
+</g>
+<g transform="translate(860 235)" stroke="#637d72" fill="none" stroke-width="4">
+<path d="M-38 0L0-18 38 0 0 18Z" fill="#e7e4d2"/>
+<path d="M-38 0l-20 28 20 10 20-28M38 0l20 28-20 10-20-28"/>
+<path d="M0 18v28M-12 46h24"/>
+<path d="M-58 28Q-105 75-65 111M58 28Q105 75 65 111" stroke-dasharray="5 8" opacity=".65"/>
+</g>
+<g fill="#536f60" opacity=".85">
+<path d="M390 180q22-18 43 0-20-6-34 9 20-3 35 13-29 1-44-22z"/>
+<path d="M475 145q18-14 36 0-17-4-28 8 16-2 29 11-24 1-37-19z"/>
+</g>
+<g fill="#f7f4e9" opacity=".75">
+<circle cx="160" cy="120" r="4"/><circle cx="530" cy="100" r="3"/><circle cx="1040" cy="170" r="4"/><circle cx="790" cy="95" r="3"/>
+</g>
+<rect x="20" y="20" width="1160" height="610" fill="none" stroke="#f8f6e9" stroke-width="2" opacity=".8"/>
+</svg></div>
+<p class="lead">No hace falta viajar lejos para descubrir algo nuevo. A veces alcanza con caminar despacio, prestar atención y conversar.</p><div class="cover-note"><b>ESTE CUADERNO ES TUYO.</b><span>Podés escribir, dibujar, pegar recuerdos y volver a sus páginas cada vez que descubras algo nuevo.</span></div>
 <div class="cover-footer"><span>OBSERVAR · PREGUNTAR · RECORDAR</span><span>UNIVERSO OCARINA</span></div>
 <div class="footer-line"><span>UNA CREACIÓN DE UNIVERSO OCARINA · ELÍAS MARTÍNEZ</span><span>01 / 05</span></div>
 </section>
@@ -78,7 +148,7 @@ h2{margin:16px 0 10px;font-size:42px;line-height:1.02;letter-spacing:-.04em}
 </div>
 <div class="field"><label>Mi descubrimiento de hoy fue…</label><div class="write-lines tall"></div></div>
 <div class="field"><label>Un lugar al que me gustaría volver</label><div class="write-lines short"></div></div>
-<div class="footer-line"><span>CUADERNO PARA DESCUBRIR Y RECORDAR</span><span>02 / 05</span></div>
+<span class="page-tag">UNA EXPERIENCIA PARA HACER A TU RITMO</span><div class="footer-line"><span>CUADERNO PARA DESCUBRIR Y RECORDAR</span><span>02 / 05</span></div>
 </section>
 <section class="page">
 <span class="eyebrow">02 · MEMORIA VIVA</span>
@@ -93,7 +163,7 @@ h2{margin:16px 0 10px;font-size:42px;line-height:1.02;letter-spacing:-.04em}
 <div class="field"><label>La frase o el recuerdo que quiero conservar</label><div class="write-lines tall"></div></div>
 <div class="field"><label>Fecha y lugar de la conversación</label><div class="write-lines short"></div></div>
 <div class="instruction">Pedí permiso antes de grabar, fotografiar o publicar una historia. La memoria de otra persona se comparte con respeto y autorización.</div>
-<div class="footer-line"><span>CUADERNO PARA DESCUBRIR Y RECORDAR</span><span>03 / 05</span></div>
+<span class="page-tag">LAS HISTORIAS SE CUIDAN ESCUCHANDO</span><div class="footer-line"><span>CUADERNO PARA DESCUBRIR Y RECORDAR</span><span>03 / 05</span></div>
 </section>
 <section class="page">
 <span class="eyebrow">03 · NATURALEZA CERCANA</span>
@@ -107,7 +177,7 @@ h2{margin:16px 0 10px;font-size:42px;line-height:1.02;letter-spacing:-.04em}
 </div>
 <div class="field"><label>Dibujá aquí una forma, hoja, huella o paisaje que te llamó la atención</label><div class="write-lines tall" style="height:240px;border:1px dashed #aab8a3;background:none"></div></div>
 <div class="field"><label>¿Qué cambió si vuelvo a observar este lugar otro día?</label><div class="write-lines"></div></div>
-<div class="footer-line"><span>CUADERNO PARA DESCUBRIR Y RECORDAR</span><span>04 / 05</span></div>
+<span class="page-tag">MIRAR TAMBIÉN ES APRENDER</span><div class="footer-line"><span>CUADERNO PARA DESCUBRIR Y RECORDAR</span><span>04 / 05</span></div>
 </section>
 <section class="page">
 <span class="eyebrow">04 · CONTAR CON IMÁGENES</span>
@@ -123,7 +193,7 @@ h2{margin:16px 0 10px;font-size:42px;line-height:1.02;letter-spacing:-.04em}
 <div class="field"><label>¿Qué quiero que otras personas descubran al verla?</label><div class="write-lines tall"></div></div>
 <div class="instruction">Antes de fotografiar personas, pedí permiso. Si vas a publicar las imágenes, respetá también la privacidad de quienes aparecen.</div>
 <div class="cover-footer"><span>GRACIAS POR MIRAR CON ATENCIÓN</span><span>OCARINA · HISTORIAS, PERSONAS Y TERRITORIO</span></div>
-<div class="footer-line"><span>UN DESARROLLO DE UNIVERSO OCARINA · ELÍAS MARTÍNEZ</span><span>05 / 05</span></div>
+<span class="page-tag">TU MIRADA TAMBIÉN CUENTA LA HISTORIA DEL LUGAR</span><div class="footer-line"><span>UN DESARROLLO DE UNIVERSO OCARINA · ELÍAS MARTÍNEZ</span><span>05 / 05</span></div>
 </section>
 </main>
 </body></html>
