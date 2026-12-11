@@ -52,6 +52,15 @@ test("la capa de seguridad valida los nueve destinos y protege pestañas externa
   expect(state.anchors).toBe(true);
 });
 
+
+test("las fuentes externas HTTPS de cada universo siguen disponibles", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-room-open="¿SABÍAS QUE?"]').click();
+  const source = page.locator('#worldDialog a[href="https://www.economianqn.gob.ar/contenido/file/2755"]');
+  await expect(source).toBeVisible();
+  await expect(source).toHaveAttribute("rel", "noopener noreferrer");
+});
+
 test("las nueve puertas abren su sala y devuelven el foco al cerrar", async ({ page }) => {
   await page.goto("/");
   for (const name of doors) {
@@ -100,6 +109,7 @@ test("la radio inicia pausada y ofrece salida a Zeno ante un fallo", async ({ pa
   await audio.evaluate(element => element.dispatchEvent(new Event("error")));
   await expect(page.locator("#radioPlayerFallback")).toBeVisible();
   await expect(page.locator("#radioPlayerFallback")).toHaveAttribute("href", "https://zeno.fm/radio/radiando-ando/");
+  await expect(page.locator("#radioPlayerFallback")).toHaveAttribute("rel", "noopener noreferrer");
 });
 
 test("la dedicatoria se adapta a móvil y mantiene el retrato", async ({ page }) => {
