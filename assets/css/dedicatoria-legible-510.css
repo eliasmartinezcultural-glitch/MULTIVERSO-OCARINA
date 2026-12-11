@@ -1,0 +1,49 @@
+/* MULTIVERSO OCARINA · 5.1 · DEDICATORIA LEGIBLE
+   Prioridad: lectura cómoda, contraste alto y ritmo claro en cualquier pantalla. */
+.simple-origin .origin-card .dedication-message{
+  align-self:start!important;
+  width:100%!important;
+  max-width:680px!important;
+  margin:16px 0 10px!important;
+  padding:clamp(20px,2.8vw,30px)!important;
+  border:1px solid rgba(220,198,164,.24)!important;
+  border-left:4px solid #dfbd89!important;
+  border-radius:0 16px 16px 0!important;
+  background:rgba(3,15,25,.68)!important;
+  color:#fffdf7!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(1.08rem,1.55vw,1.2rem)!important;
+  font-weight:400!important;
+  line-height:1.82!important;
+  letter-spacing:.005em!important;
+  text-align:left!important;
+  text-wrap:pretty;
+  overflow-wrap:break-word!important;
+}
+.simple-origin .origin-card .dedication-message p{margin:0!important}
+.simple-origin .origin-card .dedication-message p+p{margin-top:1.05em!important}
+.simple-origin .origin-card .dedication-relation{
+  font-size:1rem!important;
+  line-height:1.6!important;
+}
+.simple-origin .origin-card h2{
+  line-height:1.12!important;
+  letter-spacing:-.025em!important;
+}
+.simple-origin .origin-card .dedication-signature{
+  font-size:1.3rem!important;
+  line-height:1.55!important;
+}
+@media(max-width:560px){
+  .simple-origin{padding:42px 14px!important}
+  .simple-origin .origin-card{gap:15px!important;padding:25px 18px 27px!important}
+  .simple-origin .origin-card .dedication-message{
+    width:100%!important;
+    margin:8px 0 0!important;
+    padding:19px 17px!important;
+    border-left-width:4px!important;
+    font-size:1.06rem!important;
+    line-height:1.78!important;
+  }
+  .simple-origin .origin-card .dedication-relation{font-size:.95rem!important}
+}
