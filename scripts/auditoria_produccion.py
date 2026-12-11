@@ -36,15 +36,15 @@ if len(assets.css) > 12:
 if len(assets.js) > 6:
     warnings.append(f"La portada carga {len(assets.js)} scripts. Mantener la carga diferida.")
 
-image_paths = re.findall(r'<img[^>]+src="(assets/img/mundos/[^"]+)"', html)
+image_paths = re.findall(r'<img class="initiative-image" src="([^"]+)"', html)
 if len(image_paths) != 9 or len(set(image_paths)) != 9:
-    errors.append("Las nueve puertas necesitan nueve recursos visuales únicos.")
+    errors.append("Las nueve puertas necesitan nueve fotografías públicas únicas.")
 for path in image_paths:
-    file = ROOT / path
-    if not file.is_file():
-        errors.append("Imagen no encontrada: " + path)
-    elif file.stat().st_size > 120_000:
-        warnings.append("Imagen pesada para una tarjeta móvil: " + path)
+    parsed = urlsplit(path)
+    if parsed.scheme != "https" or parsed.hostname != "images.unsplash.com":
+        errors.append("Fotografía externa fuera del CDN autorizado: " + path)
+if html.count("unsplash.com/photos/") != 9 or "https://unsplash.com/license" not in html:
+    errors.append("Faltan créditos o referencia de licencia de las fotografías.")
 
 portrait = ROOT / "assets/img/rosa-benita-bustos.jpg"
 if not portrait.is_file():
