@@ -27,6 +27,10 @@ test("cada puerta tiene una imagen temática local que se carga correctamente", 
   await page.goto("/");
   const images = page.locator(".initiative-card .initiative-image");
   await expect(images).toHaveCount(9);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  }
   const results = await images.evaluateAll(items => items.map(img => ({
     src: img.getAttribute("src"),
     loaded: img.complete && img.naturalWidth > 0,
