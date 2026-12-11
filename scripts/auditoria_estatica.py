@@ -135,6 +135,14 @@ if index.exists():
         if parsed.scheme or parsed.netloc: fail("No se permiten CSS/JS externos en la portada: " + value)
         if "defer" not in asset and attr == "src": fail("Script sin defer: " + value)
         if version and parse_qs(parsed.query).get("v", [None])[0] != version: fail("Caché desincronizada: " + value)
+    rooms_js = read(ROOT / "assets/js/salas.js")
+    if "roomPhotoCredits" not in rooms_js or "room-photo-credit" not in rooms_js or "room-index" not in rooms_js:
+        fail("Las salas deben mostrar su índice de mundo y crédito fotográfico.")
+    for name in ("LIBRITO", "OCARINA TV", "OCARINA WILD", "¿SABÍAS QUE?", "CHAÑAR HUB", "CÓDIGO CERO", "YOUTUBE", "RADIO ONLINE", "OCARINA SOCIAL"):
+        if name not in rooms_js: fail("Falta una sala configurada: " + name)
+    if not (ROOT / "assets/css/experiencia-mundos-500.css").is_file():
+        fail("Falta la hoja visual de los nueve mundos.")
+    if "experiencia-mundos-500.css" not in html: fail("La hoja visual de los mundos no está cargada.")
     if "https://stream.zeno.fm/amfjjcz4tlgtv" not in read(ROOT / "assets/js/salas.js"): fail("No coincide el stream configurado de Radiando Ando.")
     if "https://zeno.fm/radio/radiando-ando/" not in read(ROOT / "assets/js/salas.js"): fail("Falta el enlace público oficial de Radiando Ando.")
     if "youtube-nocookie.com/embed/" not in read(ROOT / "assets/js/salas.js"): fail("Falta el reproductor de YouTube con dominio de privacidad.")
