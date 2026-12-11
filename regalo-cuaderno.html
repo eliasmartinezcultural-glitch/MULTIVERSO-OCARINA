@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f1e7">
+<meta name="description" content="Cuaderno gratuito para descubrir, observar y conservar recuerdos de San Patricio del Chañar.">
+<title>Chañar para descubrir · Cuaderno de campo | Universo Ocarina</title>
+<style>
+:root{--ink:#304438;--muted:#68766b;--sage:#657f62;--paper:#f7f4e9;--line:#d8ddcf}
+*{box-sizing:border-box}
+body{margin:0;background:#e9ebe4;color:var(--ink);font-family:Georgia,serif}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#263a30;color:white;font:13px system-ui,sans-serif}
+.toolbar span{margin-right:10px;color:#dce6d9;font-size:11px;font-weight:800;letter-spacing:.12em}
+.toolbar button,.toolbar a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border:1px solid #d4dfd0;border-radius:30px;background:#f7f5ec;color:#344b39;font-weight:800;text-decoration:none;cursor:pointer}
+main{width:min(900px,calc(100% - 24px));margin:28px auto 60px}
+.page{position:relative;min-height:1120px;margin:0 auto 25px;padding:58px clamp(28px,7vw,76px);border:1px solid #d8dbcf;background:var(--paper);box-shadow:0 12px 40px #1b2c2515;overflow:hidden}
+.page:after{position:absolute;content:"";left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#78906e,#c1cda9,#d9cba5)}
+.eyebrow{color:#75876e;font:800 10px system-ui,sans-serif;letter-spacing:.18em}
+h1,h2,h3{color:#304738}
+h1{margin:30px 0 14px;font-size:clamp(48px,9vw,86px);line-height:.9;letter-spacing:-.07em}
+h1 em{font-weight:400}
+.lead{max-width:560px;color:#667368;font:16px/1.7 system-ui,sans-serif}
+.cover-art{position:relative;height:380px;margin:40px -15px 30px;overflow:hidden;background:linear-gradient(#e4e9df 0 48%,#c7d4bd 48% 100%)}
+.cover-art:before{position:absolute;content:"";left:-10%;right:-10%;bottom:26%;height:45%;border-radius:50% 50% 0 0;background:#9eb393;transform:rotate(-6deg)}
+.cover-art:after{position:absolute;content:"";left:-10%;right:-10%;bottom:-7%;height:38%;background:#6e886a;transform:rotate(4deg)}
+.sun{position:absolute;right:15%;top:12%;width:85px;height:85px;border-radius:50%;background:#e5d5a9}
+.tree{position:absolute;z-index:2;bottom:20%;width:5px;height:110px;background:#536d50}
+.tree:before{position:absolute;content:"";left:-27px;top:-25px;width:58px;height:80px;border-radius:90% 0 90% 0;background:#6e8c65;transform:rotate(-30deg)}
+.t1{left:18%;height:80px}.t2{left:37%;height:130px}.t3{left:70%;height:105px}.t4{left:85%;height:75px}
+.cover-footer{display:flex;justify-content:space-between;gap:15px;margin-top:34px;padding-top:15px;border-top:1px solid var(--line);color:#758276;font:10px system-ui,sans-serif;letter-spacing:.1em}
+h2{margin:16px 0 10px;font-size:42px;line-height:1.02;letter-spacing:-.04em}
+.intro{max-width:650px;color:#667368;font:14px/1.7 system-ui,sans-serif}
+.instruction{margin:25px 0;padding:15px 18px;border-left:3px solid #83967a;background:#edf0e7;color:#5f6e61;font:13px/1.6 system-ui,sans-serif}
+.field{margin:24px 0}
+.field label{display:block;margin-bottom:9px;color:#3c5141;font:800 12px system-ui,sans-serif}
+.write-lines{height:82px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 26px,#d7ddcf 27px,#d7ddcf 28px)}
+.write-lines.tall{height:150px}
+.write-lines.short{height:54px}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.check{display:flex;align-items:flex-start;gap:9px;color:#5f6e62;font:13px/1.45 system-ui,sans-serif}
+.check i{flex:none;width:16px;height:16px;border:1px solid #9eae98;background:#fbfaf4}
+.prompt-list{display:grid;gap:13px;margin:20px 0}
+.prompt{padding:13px 15px;border:1px solid #dce1d6;background:#fbfaf5}
+.prompt strong{display:block;margin-bottom:5px;color:#415844;font:13px system-ui,sans-serif}
+.prompt span{color:#758176;font:12px/1.5 system-ui,sans-serif}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}
+.photo-box{display:flex;flex-direction:column;justify-content:space-between;min-height:190px;padding:13px;border:1px dashed #aab8a3;background:#f3f3e9}
+.photo-box strong{font:12px system-ui,sans-serif;color:#52674f}
+.photo-box span{font:11px system-ui,sans-serif;color:#869184}
+.footer-line{position:absolute;left:clamp(28px,7vw,76px);right:clamp(28px,7vw,76px);bottom:28px;display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);color:#879184;font:9px system-ui,sans-serif;letter-spacing:.1em}
+@media(max-width:600px){.page{min-height:0;padding:34px 24px 70px}.cover-art{height:260px;margin:28px -8px}.check-grid,.photo-grid{grid-template-columns:1fr}.footer-line{left:24px;right:24px}.toolbar span{width:100%;text-align:center}}
+@page{size:A4;margin:0}
+@media print{body{background:white}.toolbar{display:none!important}main{width:210mm;margin:0}.page{width:210mm;height:297mm;min-height:297mm;margin:0;padding:17mm 19mm;border:0;box-shadow:none;break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}.cover-art{height:95mm}.footer-line{left:19mm;right:19mm;bottom:12mm}}
+</style>
+</head>
+<body>
+<div class="toolbar"><span>UNIVERSO OCARINA · MATERIAL GRATUITO</span><button type="button" onclick="window.print()">Imprimir / guardar como PDF</button><a href="./index.html#regalos">Volver a Multiverso</a></div>
+<main>
+<section class="page">
+<span class="eyebrow">CUADERNO DE CAMPO · SAN PATRICIO DEL CHAÑAR</span>
+<h1>Chañar<br><em>para descubrir.</em></h1>
+<p class="lead">Un cuaderno para mirar con otros ojos el lugar donde vivimos, preguntar, escuchar y guardar pequeñas historias.</p>
+<div class="cover-art"><span class="sun"></span><i class="tree t1"></i><i class="tree t2"></i><i class="tree t3"></i><i class="tree t4"></i></div>
+<p class="lead">No hace falta viajar lejos para descubrir algo nuevo. A veces alcanza con caminar despacio, prestar atención y conversar.</p>
+<div class="cover-footer"><span>OBSERVAR · PREGUNTAR · RECORDAR</span><span>UNIVERSO OCARINA</span></div>
+<div class="footer-line"><span>UNA CREACIÓN DE UNIVERSO OCARINA · ELÍAS MARTÍNEZ</span><span>01 / 05</span></div>
+</section>
+<section class="page">
+<span class="eyebrow">01 · SALIR A MIRAR</span>
+<h2>Una caminata<br>con los sentidos.</h2>
+<p class="intro">Elegí un recorrido seguro y conocido. Puede ser una cuadra, una plaza, un camino rural o un paseo junto al paisaje. Andá acompañado si sos chico y respetá siempre los espacios privados.</p>
+<div class="instruction">La consigna no es llegar rápido: es descubrir tres cosas que normalmente pasan desapercibidas.</div>
+<div class="field"><label>¿Dónde hicimos el recorrido? ¿Con quién?</label><div class="write-lines short"></div></div>
+<div class="check-grid">
+<div class="check"><i></i><span>Algo que vi y nunca había observado.</span></div><div class="check"><i></i><span>Un sonido que reconocí.</span></div>
+<div class="check"><i></i><span>Un aroma que me llamó la atención.</span></div><div class="check"><i></i><span>Una textura o superficie diferente.</span></div>
+<div class="check"><i></i><span>Un detalle que me hizo sonreír.</span></div><div class="check"><i></i><span>Algo que quiero volver a mirar.</span></div>
+</div>
+<div class="field"><label>Mi descubrimiento de hoy fue…</label><div class="write-lines tall"></div></div>
+<div class="field"><label>Un lugar al que me gustaría volver</label><div class="write-lines short"></div></div>
+<div class="footer-line"><span>CUADERNO PARA DESCUBRIR Y RECORDAR</span><span>02 / 05</span></div>
+</section>
+<section class="page">
+<span class="eyebrow">02 · MEMORIA VIVA</span>
+<h2>Una historia<br>que merece quedar.</h2>
+<p class="intro">Conversá con una persona mayor, un vecino, un familiar o alguien que conozca bien el lugar. Escuchar también es una forma de cuidar la memoria.</p>
+<div class="field"><label>Nombre de la persona entrevistada (si desea compartirlo)</label><div class="write-lines short"></div></div>
+<div class="prompt-list">
+<div class="prompt"><strong>¿Qué recuerdo guarda de San Patricio del Chañar?</strong><span>Un lugar, una costumbre, un trabajo, una celebración o una persona.</span></div>
+<div class="prompt"><strong>¿Qué cambió desde que llegó o desde su infancia?</strong><span>Escuchá sin apurarte. No hace falta que todo sea exacto: registrá el recuerdo como recuerdo.</span></div>
+<div class="prompt"><strong>¿Qué le gustaría que las nuevas generaciones no olviden?</strong><span>Una enseñanza, una palabra, una historia o una manera de hacer las cosas.</span></div>
+</div>
+<div class="field"><label>La frase o el recuerdo que quiero conservar</label><div class="write-lines tall"></div></div>
+<div class="field"><label>Fecha y lugar de la conversación</label><div class="write-lines short"></div></div>
+<div class="instruction">Pedí permiso antes de grabar, fotografiar o publicar una historia. La memoria de otra persona se comparte con respeto y autorización.</div>
+<div class="footer-line"><span>CUADERNO PARA DESCUBRIR Y RECORDAR</span><span>03 / 05</span></div>
+</section>
+<section class="page">
+<span class="eyebrow">03 · NATURALEZA CERCANA</span>
+<h2>Pequeño diario<br>del paisaje.</h2>
+<p class="intro">Observá sin arrancar plantas ni molestar animales. No hace falta conocer los nombres de todo: podés describir formas, colores, sonidos y cambios.</p>
+<div class="field"><label>Fecha · hora · lugar de observación</label><div class="write-lines short"></div></div>
+<div class="check-grid">
+<div class="check"><i></i><span>¿Cómo estaba el cielo?</span></div><div class="check"><i></i><span>¿Qué colores dominaban?</span></div>
+<div class="check"><i></i><span>¿Había viento? ¿Cómo se sentía?</span></div><div class="check"><i></i><span>¿Qué aves o animales observé?</span></div>
+<div class="check"><i></i><span>¿Qué plantas o árboles reconocí?</span></div><div class="check"><i></i><span>¿Qué señales de la estación encontré?</span></div>
+</div>
+<div class="field"><label>Dibujá aquí una forma, hoja, huella o paisaje que te llamó la atención</label><div class="write-lines tall" style="height:240px;border:1px dashed #aab8a3;background:none"></div></div>
+<div class="field"><label>¿Qué cambió si vuelvo a observar este lugar otro día?</label><div class="write-lines"></div></div>
+<div class="footer-line"><span>CUADERNO PARA DESCUBRIR Y RECORDAR</span><span>04 / 05</span></div>
+</section>
+<section class="page">
+<span class="eyebrow">04 · CONTAR CON IMÁGENES</span>
+<h2>Mi pequeño<br>relato fotográfico.</h2>
+<p class="intro">Hacé cuatro fotografías propias que cuenten algo del lugar. No busques solamente paisajes famosos: una herramienta, una sombra, una ventana o una escena cotidiana también pueden contar una historia.</p>
+<div class="photo-grid">
+<div class="photo-box"><strong>01 · UN DETALLE</strong><span>Algo pequeño que suele pasar desapercibido.</span></div>
+<div class="photo-box"><strong>02 · UN PAISAJE</strong><span>Un lugar que ayude a reconocer dónde estamos.</span></div>
+<div class="photo-box"><strong>03 · UNA HUELLA</strong><span>Una señal de trabajo, historia o vida cotidiana.</span></div>
+<div class="photo-box"><strong>04 · UNA EMOCIÓN</strong><span>Una imagen que transmita lo que sentís por este lugar.</span></div>
+</div>
+<div class="field"><label>El título de mi historia en cuatro imágenes</label><div class="write-lines short"></div></div>
+<div class="field"><label>¿Qué quiero que otras personas descubran al verla?</label><div class="write-lines tall"></div></div>
+<div class="instruction">Antes de fotografiar personas, pedí permiso. Si vas a publicar las imágenes, respetá también la privacidad de quienes aparecen.</div>
+<div class="cover-footer"><span>GRACIAS POR MIRAR CON ATENCIÓN</span><span>OCARINA · HISTORIAS, PERSONAS Y TERRITORIO</span></div>
+<div class="footer-line"><span>UN DESARROLLO DE UNIVERSO OCARINA · ELÍAS MARTÍNEZ</span><span>05 / 05</span></div>
+</section>
+</main>
+</body></html>
