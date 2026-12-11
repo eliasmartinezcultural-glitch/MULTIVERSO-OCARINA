@@ -8,7 +8,7 @@ const doors = [
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", error => { throw error; });
   // El portal se prueba aislado: la disponibilidad de terceros no invalida la UI.
-  await page.route(url => url.hostname !== "127.0.0.1" || url.port !== "4173", route => route.abort());
+  await page.route(url => (url.hostname !== "127.0.0.1" || url.port !== "4173") && url.hostname !== "images.unsplash.com", route => route.abort());
 });
 
 test("carga la portada institucional y conserva sus nueve universos", async ({ page }) => {
@@ -80,6 +80,24 @@ test("las nueve puertas abren su sala y devuelven el foco al cerrar", async ({ p
     await dialog.locator(".room-close").click();
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
+  }
+});
+
+test("cada mundo tiene identidad visual propia y fotografía referencial acreditada", async ({ page }) => {
+  await page.goto("/");
+  const themes = ["theme-library","theme-cinema","theme-wild","theme-curiosity","theme-hub","theme-safety","theme-channel","theme-radio","theme-social"];
+  for (let i = 0; i < doors.length; i++) {
+    await page.locator('.initiative-card[data-room-open="' + doors[i] + '"]').click();
+    const dialog = page.locator("#worldDialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveClass(new RegExp(themes[i]));
+    await expect(dialog.locator(".room-photo-tag")).toHaveText("FOTOGRAFÍA REFERENCIAL");
+    await expect(dialog.locator(".room-photo-credit")).toBeVisible();
+    await expect(dialog.locator(".room-photo-credit")).toHaveAttribute("href", /^https:\/\/unsplash\.com\/photos\//);
+    await expect(dialog.locator(".room-index")).toContainText("MUNDO");
+    await expect(dialog.locator(".room-world-image")).toHaveAttribute("alt", "Fotografía referencial para " + doors[i]);
+    await dialog.locator(".room-close").click();
+    await expect(dialog).toBeHidden();
   }
 });
 
