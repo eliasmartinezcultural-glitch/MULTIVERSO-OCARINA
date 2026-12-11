@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 4.15**  
+**Versión pública actualizada: 4.26**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -12,9 +12,13 @@ Su identidad nace en San Patricio del Chañar. Su vocación es local y comunitar
 
 Ocarina Producciones forma parte del mismo universo y aporta capacidades de producción audiovisual, fotografía, comunicación y desarrollo creativo. No existe una jerarquía de importancia entre los proyectos: cada uno es una expresión valiosa de la misión común.
 
-## Actualización pública · versión 4.15
+## Actualización pública · versión 4.26
 
-La versión 4.15 unifica la dirección editorial de la portada, la jerarquía tipográfica, la paleta cromática, las tarjetas de iniciativas, la presentación de regalos y el cierre institucional. Se corrigen textos de navegación y presentación, se elimina un enlace redundante del menú y se sincroniza el número de versión entre metadatos, interfaz y código. Se preservan las nueve iniciativas, sus destinos, las salas integradas, los regalos vinculados al archivo audiovisual y la dedicatoria permanente. Esta actualización no afirma pruebas visuales que no hayan sido realizadas.
+La versión 4.26 incorpora una capa universal de experiencia y accesibilidad sobre la arquitectura existente. La navegación de iniciativas toma sus categorías del catálogo central de proyectos, por lo que los filtros no dependen de una lista duplicada. Se agregan búsqueda por nombre, descripción y categoría; recuento de resultados; limpieza rápida; atajos de teclado; progreso de lectura; controles locales de tamaño tipográfico; alto contraste; y retorno al inicio. La interfaz respeta la preferencia del sistema por movimiento reducido, mantiene controles táctiles amplios y conserva el funcionamiento esencial del sitio sin depender de las nuevas mejoras.
+
+La portada mantiene su identidad institucional y las nueve puertas. Las salas conservan sus experiencias específicas, sus enlaces de origen y la posibilidad de compartir cada iniciativa. No se incorporan cuentas, seguimiento de visitantes ni servicios pagos. Las preferencias de lectura se guardan localmente en el dispositivo.
+
+Esta actualización no declara una auditoría visual o de accesibilidad completa: esas pruebas requieren revisar la publicación real en navegadores, tamaños de pantalla y tecnologías de asistencia.
 
 ## Acceso
 
