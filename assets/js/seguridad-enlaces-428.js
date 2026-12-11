@@ -2,13 +2,14 @@
    No realiza solicitudes automáticas a terceros. Valida destinos antes de usarlos. */
 (()=>{"use strict";
 const PROJECT_HOSTS=["eliasmartinezcultural-glitch.github.io","youtube.com","www.youtube.com","zeno.fm","www.zeno.fm","instagram.com","www.instagram.com","facebook.com","www.facebook.com"];
-const EXTERNAL_HOSTS=[...PROJECT_HOSTS,"youtube-nocookie.com","www.youtube-nocookie.com","stream.zeno.fm","wa.me","www.facebook.com"];
 const hostAllowed=(host,list)=>list.some(domain=>host===domain||host.endsWith("."+domain));
 const parseHttps=(value,list)=>{
  try{const url=new URL(String(value),location.href);if(url.protocol!=="https:"||!hostAllowed(url.hostname.toLowerCase(),list))return null;return url;}catch(error){return null;}
 };
 const isProjectUrl=value=>Boolean(parseHttps(value,PROJECT_HOSTS));
-const isExternalUrl=value=>Boolean(parseHttps(value,EXTERNAL_HOSTS));
+const isExternalUrl=value=>{
+ try{const url=new URL(String(value),location.href);return url.protocol==="https:"&&Boolean(url.hostname)&&!url.username&&!url.password;}catch(error){return false;}
+};
 const secureAnchor=anchor=>{
  if(!(anchor instanceof HTMLAnchorElement))return;
  const raw=anchor.getAttribute("href")||"";
