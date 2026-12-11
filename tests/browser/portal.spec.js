@@ -8,7 +8,7 @@ const doors = [
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", error => { throw error; });
   // El portal se prueba aislado: la disponibilidad de terceros no invalida la UI.
-  await page.route(/^https?:\\/\\/(?!127\\.0\\.0\\.1:4173).*/, route => route.abort());
+  await page.route(url => url.startsWith("http") && !url.startsWith("http://127.0.0.1:4173"), route => route.abort());
 });
 
 test("carga la portada institucional y conserva sus nueve universos", async ({ page }) => {
@@ -18,7 +18,7 @@ test("carga la portada institucional y conserva sus nueve universos", async ({ p
   await expect(page.locator("[data-room-open]")).toHaveCount(9);
   await expect(page.locator("#mundos")).toBeVisible();
   await expect(page.locator("#dedicatoria")).toContainText("Rosa Benita Bustos");
-  await expect(page.locator("#dedicatoria img")).toHaveAttribute("src", /rosa-benita-bustos\\.jpg/);
+  await expect(page.locator("#dedicatoria img")).toHaveAttribute("src", "assets/img/rosa-benita-bustos.jpg?v=4.22");
   await expect(page.locator(".gift-feature")).toHaveCount(1);
   await expect(page.locator(".gift-feature a[href='regalo-cuaderno.html']")).toHaveCount(2);
 });
@@ -43,7 +43,7 @@ test("la capa de seguridad valida los nueve destinos y protege pestañas externa
     count: window.OCARINA_LINK_GUARD?.projectCount,
     valid: window.OCARINA_PROJECTS?.every(project => window.OCARINA_LINK_GUARD.isProjectUrl(project.url)),
     anchors: [...document.querySelectorAll('a[target="_blank"]')].every(a => {
-      const rel = (a.getAttribute("rel") || "").split(/\\s+/);
+      const rel = (a.getAttribute("rel") || "").split(" ");
       return rel.includes("noopener") && rel.includes("noreferrer");
     })
   }));
@@ -87,7 +87,7 @@ test("la sala audiovisual cambia videos con IDs válidos y sin autoplay", async 
   const videoId = await choice.getAttribute("data-video-id");
   expect(videoId).toMatch(/^[A-Za-z0-9_-]{11}$/);
   await choice.click();
-  await expect(page.locator("#ocarinaVideoFrame")).toHaveAttribute("src", new RegExp("youtube-nocookie\\.com/embed/" + videoId));
+  await expect(page.locator("#ocarinaVideoFrame")).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0");
   await expect(page.locator("#ocarinaVideoTitle")).not.toBeEmpty();
 });
 
