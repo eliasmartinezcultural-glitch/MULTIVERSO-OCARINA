@@ -23,7 +23,7 @@ test("carga la portada institucional y conserva sus nueve universos", async ({ p
   await expect(page.locator(".gift-feature a[href='regalo-cuaderno.html']")).toHaveCount(2);
 });
 
-test("cada puerta tiene una imagen temática local que se carga correctamente", async ({ page }) => {
+test("cada puerta tiene una fotografía pública referencial que se carga correctamente", async ({ page }) => {
   await page.goto("/");
   const images = page.locator(".initiative-card .initiative-image");
   await expect(images).toHaveCount(9);
@@ -37,7 +37,9 @@ test("cada puerta tiene una imagen temática local que se carga correctamente", 
     ratio: img.naturalWidth / Math.max(1, img.naturalHeight)
   })));
   expect(results.every(item => item.loaded)).toBe(true);
+  expect(results.every(item => item.src.startsWith("https://images.unsplash.com/"))).toBe(true);
   expect(new Set(results.map(item => item.src)).size).toBe(9);
+  await expect(page.locator(".photo-credits a[href*=\"unsplash.com/photos\"]")).toHaveCount(9);
   expect(results.every(item => item.ratio > 1.3)).toBe(true);
 });
 
