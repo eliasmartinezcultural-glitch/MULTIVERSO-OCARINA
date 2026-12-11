@@ -1,37 +1,58 @@
 const { test, expect } = require("@playwright/test");
 
 const doors = [
-  "LIBRITO",
-  "OCARINA TV",
-  "OCARINA WILD",
-  "¿SABÍAS QUE?",
-  "CHAÑAR HUB",
-  "CÓDIGO CERO",
-  "YOUTUBE",
-  "RADIO ONLINE",
-  "OCARINA SOCIAL"
+  "LIBRITO", "OCARINA TV", "OCARINA WILD", "¿SABÍAS QUE?",
+  "CHAÑAR HUB", "CÓDIGO CERO", "YOUTUBE", "RADIO ONLINE", "OCARINA SOCIAL"
 ];
 
 test.beforeEach(async ({ page }) => {
-  page.on("pageerror", error => {
-    throw error;
-  });
-  // The suite validates the portal shell and its behavior, not availability
-  // or policies of third-party platforms.
-  await page.route(/^https?:\/\/(?!127\.0\.0\.1:4173).*/, route => route.abort());
+  page.on("pageerror", error => { throw error; });
+  // El portal se prueba aislado: la disponibilidad de terceros no invalida la UI.
+  await page.route(/^https?:\\/\\/(?!127\\.0\\.0\\.1:4173).*/, route => route.abort());
 });
 
-test("loads the institutional portal and preserves its nine doors", async ({ page }) => {
+test("carga la portada institucional y conserva sus nueve universos", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Ocarina Producciones/);
   await expect(page.locator("main h1")).toHaveCount(1);
   await expect(page.locator("[data-room-open]")).toHaveCount(9);
+  await expect(page.locator("#mundos")).toBeVisible();
   await expect(page.locator("#dedicatoria")).toContainText("Rosa Benita Bustos");
-  await expect(page.locator("#dedicatoria img")).toHaveAttribute("src", /rosa-benita-bustos\.jpg/);
-  await expect(page.locator(".gift-card")).toHaveCount(6);
+  await expect(page.locator("#dedicatoria img")).toHaveAttribute("src", /rosa-benita-bustos\\.jpg/);
+  await expect(page.locator(".gift-feature")).toHaveCount(1);
+  await expect(page.locator(".gift-feature a[href='regalo-cuaderno.html']")).toHaveCount(2);
 });
 
-test("all nine doors open the correct room and return keyboard focus", async ({ page }) => {
+test("cada puerta tiene una imagen temática local que se carga correctamente", async ({ page }) => {
+  await page.goto("/");
+  const images = page.locator(".initiative-card .initiative-image");
+  await expect(images).toHaveCount(9);
+  const results = await images.evaluateAll(items => items.map(img => ({
+    src: img.getAttribute("src"),
+    loaded: img.complete && img.naturalWidth > 0,
+    ratio: img.naturalWidth / Math.max(1, img.naturalHeight)
+  })));
+  expect(results.every(item => item.loaded)).toBe(true);
+  expect(new Set(results.map(item => item.src)).size).toBe(9);
+  expect(results.every(item => item.ratio > 1.3)).toBe(true);
+});
+
+test("la capa de seguridad valida los nueve destinos y protege pestañas externas", async ({ page }) => {
+  await page.goto("/");
+  const state = await page.evaluate(() => ({
+    count: window.OCARINA_LINK_GUARD?.projectCount,
+    valid: window.OCARINA_PROJECTS?.every(project => window.OCARINA_LINK_GUARD.isProjectUrl(project.url)),
+    anchors: [...document.querySelectorAll('a[target="_blank"]')].every(a => {
+      const rel = (a.getAttribute("rel") || "").split(/\\s+/);
+      return rel.includes("noopener") && rel.includes("noreferrer");
+    })
+  }));
+  expect(state.count).toBe(9);
+  expect(state.valid).toBe(true);
+  expect(state.anchors).toBe(true);
+});
+
+test("las nueve puertas abren su sala y devuelven el foco al cerrar", async ({ page }) => {
   await page.goto("/");
   for (const name of doors) {
     const trigger = page.locator('.initiative-card[data-room-open="' + name + '"]');
@@ -47,7 +68,7 @@ test("all nine doors open the correct room and return keyboard focus", async ({ 
   }
 });
 
-test("deep links and browser back/forward keep room state synchronized", async ({ page }) => {
+test("los enlaces profundos y atrás/adelante mantienen sincronizada la sala", async ({ page }) => {
   await page.goto("/#mundo=LIBRITO");
   await expect(page.locator("#worldDialog")).toBeVisible();
   await expect(page.locator("#roomTitle")).toHaveText("LIBRITO");
@@ -58,61 +79,56 @@ test("deep links and browser back/forward keep room state synchronized", async (
   await expect(page.locator("#roomTitle")).toHaveText("LIBRITO");
 });
 
-test("the audiovisual room changes the selected video without autoplaying audio", async ({ page }) => {
+test("la sala audiovisual cambia videos con IDs válidos y sin autoplay", async ({ page }) => {
   await page.goto("/");
   await page.locator('[data-room-open="OCARINA TV"]').click();
   const choice = page.locator("#ocarinaVideoChoices [data-video-id]").first();
   await expect(choice).toBeVisible();
   const videoId = await choice.getAttribute("data-video-id");
+  expect(videoId).toMatch(/^[A-Za-z0-9_-]{11}$/);
   await choice.click();
   await expect(page.locator("#ocarinaVideoFrame")).toHaveAttribute("src", new RegExp("youtube-nocookie\\.com/embed/" + videoId));
   await expect(page.locator("#ocarinaVideoTitle")).not.toBeEmpty();
 });
 
-test("the radio room initializes paused and does not request playback automatically", async ({ page }) => {
+test("la radio inicia pausada y ofrece salida a Zeno ante un fallo", async ({ page }) => {
   await page.goto("/");
   await page.locator('[data-room-open="RADIO ONLINE"]').click();
   const audio = page.locator("#ocarinaPersistentRadio");
   await expect(audio).toHaveAttribute("preload", "none");
   expect(await audio.evaluate(element => element.paused)).toBe(true);
+  await audio.evaluate(element => element.dispatchEvent(new Event("error")));
+  await expect(page.locator("#radioPlayerFallback")).toBeVisible();
+  await expect(page.locator("#radioPlayerFallback")).toHaveAttribute("href", "https://zeno.fm/radio/radiando-ando/");
 });
 
-test("gift previews open and restore focus; PNG download is generated", async ({ page }) => {
+test("la dedicatoria se adapta a móvil y mantiene el retrato", async ({ page }) => {
   await page.goto("/");
-  const preview = page.locator("[data-gift-preview]").first();
-  await preview.click();
-  const dialog = page.locator("#giftPreviewDialog");
-  await expect(dialog).toBeVisible();
-  await expect(dialog.locator("[data-gift-dialog-title]")).not.toBeEmpty();
-  await dialog.locator("[data-gift-dialog-close]").click();
-  await expect(dialog).toBeHidden();
-  await expect(preview).toBeFocused();
-
-  const downloadButton = page.locator("[data-gift-download]").first();
-  const downloadPromise = page.waitForEvent("download");
-  await downloadButton.click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/\.png$/i);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect(page.locator("#dedicatoria img")).toBeVisible();
+  await expect(page.locator("#dedication-title")).toHaveText("Rosa Benita Bustos");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  expect(overflow).toBe(false);
 });
 
-test("keyboard users can reveal and use the skip link", async ({ page }) => {
+test("usuarios de teclado pueden revelar y usar el enlace de salto", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
   const skip = page.locator(".skip-link");
   await expect(skip).toBeFocused();
   await expect(skip).toBeVisible();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#iniciativas")).toBeFocused();
+  await expect(page.locator("#mundos")).toBeFocused();
 });
 
-test("mobile and desktop layouts do not overflow horizontally", async ({ page }) => {
+test("la portada no tiene desbordamiento horizontal en tamaños habituales", async ({ page }) => {
   await page.goto("/");
-  for (const width of [320, 360, 390, 768, 1024, 1365]) {
+  for (const width of [320, 360, 390, 430, 560, 768, 1024, 1365]) {
     await page.setViewportSize({ width, height: 900 });
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       content: document.documentElement.scrollWidth
     }));
-    expect(dimensions.content, "horizontal overflow at " + width + "px").toBeLessThanOrEqual(dimensions.viewport + 1);
+    expect(dimensions.content, "desbordamiento horizontal a " + width + "px").toBeLessThanOrEqual(dimensions.viewport + 1);
   }
 });
