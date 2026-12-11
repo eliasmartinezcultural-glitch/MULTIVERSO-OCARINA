@@ -1,6 +1,6 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 4.29**  
+**Versión pública actualizada: 5.0**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
 > Historias, personas y territorio.  
@@ -12,9 +12,13 @@ Su identidad nace en San Patricio del Chañar. Su vocación es local y comunitar
 
 Ocarina Producciones forma parte del mismo universo y aporta capacidades de producción audiovisual, fotografía, comunicación y desarrollo creativo. No existe una jerarquía de importancia entre los proyectos: cada uno es una expresión valiosa de la misión común.
 
-## Experiencia, memoria y enlaces · versión 4.28
+## Identidad visual de los nueve mundos · versión 5.0
 
-Las nueve puertas incorporan láminas visuales originales y temáticas: lectura, audiovisual, fauna, aprendizaje, comunidad, orientación, canal, radio y comunicación social. Son ilustraciones originales de Ocarina, no fotografías de terceros. La dedicatoria permanente a Rosa Benita Bustos recibe un tratamiento editorial propio y conserva el retrato existente y la firma de Elías Martínez, fundador.
+Se conserva como base congelada la versión 4.29, con nueve fotografías públicas referenciales de Unsplash, sus créditos y los enlaces de procedencia. La rama `archivo/v4.29-fotografias-publicas` preserva ese estado aprobado.
+
+La versión 5.0 transforma la presentación interna de cada sala sin fusionar ni alterar los repositorios originales: LIBRITO adopta una estética editorial de archivo y papel; OCARINA TV, una sala cinematográfica oscura; OCARINA WILD, un atlas natural; ¿SABÍAS QUE?, una experiencia luminosa de aprendizaje; CHAÑAR HUB, una cartografía de conexiones; CÓDIGO CERO, una interfaz de orientación de alto contraste; YOUTUBE, una identidad de canal audiovisual; RADIO ONLINE, un estudio sonoro nocturno; y OCARINA SOCIAL, una galería editorial comunitaria.
+
+Cada sala conserva sus herramientas, muestras, fuentes, enlaces y recorridos existentes. Se refuerzan la fotografía referencial con crédito visible dentro de cada sala, la jerarquía visual, el contraste, los estados de foco, el tamaño de los controles y la adaptación móvil. La navegación estructural sigue siendo consistente para que la estética distinta no se convierta en una barrera de uso.
 
 Se añade una capa de validación de destinos HTTPS para los nueve proyectos y protección de pestañas externas con `noopener` y `noreferrer`. El catálogo de videos valida los identificadores antes de construir reproductores. El reproductor de Radiando Ando informa estados de conexión y ofrece el enlace oficial de Zeno cuando la señal no puede iniciarse. La disponibilidad del stream y de plataformas externas depende de sus proveedores y de la conexión del visitante.
 
