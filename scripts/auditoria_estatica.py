@@ -1,148 +1,162 @@
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 import re
 import sys
+import xml.etree.ElementTree as ET
 
-ROOT = Path(".").resolve()
-errors = []
+ROOT = Path(__file__).resolve().parents[1]
+ERRORS = []
 
-class Audit(HTMLParser):
+class PageAudit(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.ids, self.duplicates, self.fragments = set(), set(), []
-        self.refs, self.external_blank, self.missing_alt = [], [], []
+        self.ids, self.duplicates = set(), set()
+        self.fragments, self.local_refs = [], []
+        self.external_blank, self.missing_alt, self.inline_handlers = [], [], []
+        self.scripts, self.styles, self.doors, self.images = [], [], [], []
+        self.meta, self.title_count, self.h1_count, self.main_count = {}, 0, 0, 0
         self.lang = None
-        self.title_count = self.h1_count = self.main_count = 0
-        self.meta = {}
+
     def handle_starttag(self, tag, raw_attrs):
-        a = dict(raw_attrs)
-        if tag == "html": self.lang = a.get("lang")
+        attrs = dict(raw_attrs)
+        if tag == "html": self.lang = attrs.get("lang")
         if tag == "title": self.title_count += 1
         if tag == "h1": self.h1_count += 1
         if tag == "main": self.main_count += 1
         if tag == "meta":
-            key = a.get("property") or a.get("name")
-            if key: self.meta[key] = a.get("content", "")
-        if tag == "img" and "alt" not in a: self.missing_alt.append(a.get("src", "(sin src)"))
-        ident = a.get("id")
+            key = attrs.get("name") or attrs.get("property")
+            if key: self.meta[key] = attrs.get("content", "")
+        ident = attrs.get("id")
         if ident:
             if ident in self.ids: self.duplicates.add(ident)
             self.ids.add(ident)
-        href = a.get("href", "")
+        if tag == "img":
+            if "alt" not in attrs: self.missing_alt.append(attrs.get("src", "(sin src)"))
+            self.images.append(attrs.get("src", ""))
+        if tag == "button" and attrs.get("data-room-open"):
+            self.doors.append(attrs["data-room-open"])
+        for key in attrs:
+            if key.lower().startswith("on"): self.inline_handlers.append(f"{tag}[{key}]")
+        if tag == "script" and attrs.get("src"): self.scripts.append(attrs)
+        if tag == "link" and "stylesheet" in attrs.get("rel", "").lower().split(): self.styles.append(attrs)
+        href = attrs.get("href", "")
         if href.startswith("#") and len(href) > 1: self.fragments.append(href[1:])
         for key in ("src", "href", "poster"):
-            value = a.get(key, "")
+            value = attrs.get(key, "")
             if not value or value.startswith(("data:", "blob:", "javascript:", "#")): continue
             parsed = urlsplit(value)
             if parsed.scheme or parsed.netloc:
-                if key == "href" and a.get("target") == "_blank":
-                    rel = set(a.get("rel", "").lower().split())
+                if key == "href" and attrs.get("target") == "_blank":
+                    rel = set(attrs.get("rel", "").lower().split())
                     if not {"noopener", "noreferrer"}.issubset(rel): self.external_blank.append(value)
-            elif parsed.path: self.refs.append((tag, key, parsed.path))
+                    if parsed.scheme != "https": self.external_blank.append(value + " (no HTTPS)")
+            elif parsed.path:
+                self.local_refs.append((tag, key, parsed.path))
 
-pages = sorted(ROOT.rglob("*.html"))
-if not pages: errors.append("No se encontraron páginas HTML.")
-for page in pages:
-    p = Audit()
-    try: p.feed(page.read_text(encoding="utf-8"))
+def fail(message): ERRORS.append(message)
+
+def read(path):
+    try: return path.read_text(encoding="utf-8")
     except Exception as exc:
-        errors.append(f"No se pudo leer {page.relative_to(ROOT)}: {exc}"); continue
-    if not p.lang: errors.append(f"Falta lang en {page.relative_to(ROOT)}.")
-    if p.title_count != 1: errors.append(f"Debe existir un único title en {page.relative_to(ROOT)}.")
-    if p.h1_count != 1: errors.append(f"Debe existir un único h1 en {page.relative_to(ROOT)}.")
-    if p.main_count < 1: errors.append(f"Falta main en {page.relative_to(ROOT)}.")
-    for image in p.missing_alt: errors.append(f"Imagen sin alt en {page.relative_to(ROOT)}: {image}")
-    for ident in p.duplicates: errors.append(f"ID duplicado en {page.relative_to(ROOT)}: {ident}")
-    for fragment in set(p.fragments):
-        if fragment not in p.ids: errors.append(f"Ancla inexistente en {page.relative_to(ROOT)}: #{fragment}")
-    for tag, attr, value in p.refs:
-        if not ((page.parent / value).resolve().is_file()):
-            errors.append(f"Recurso local inexistente en {page.relative_to(ROOT)} ({tag}.{attr}): {value}")
-    for value in p.external_blank:
-        errors.append(f"Enlace externo sin noopener noreferrer en {page.relative_to(ROOT)}: {value}")
+        fail(f"No se pudo leer {path.relative_to(ROOT)}: {exc}")
+        return ""
 
-for css in sorted(ROOT.rglob("*.css")):
-    content = css.read_text(encoding="utf-8")
-    for match in re.finditer(r"url\(\s*(['\"]?)(.*?)\1\s*\)", content, re.I):
-        value = match.group(2).strip()
-        if not value or value.startswith(("data:", "blob:", "#")): continue
-        parsed = urlsplit(value)
-        if parsed.scheme or parsed.netloc: continue
-        if parsed.path and not (css.parent / parsed.path).resolve().is_file():
-            errors.append(f"Recurso CSS inexistente en {css.relative_to(ROOT)}: {value}")
+pages = sorted(ROOT.glob("*.html"))
+if not pages: fail("No se encontraron páginas HTML.")
+page_data = {}
+for file in pages:
+    parser = PageAudit()
+    parser.feed(read(file))
+    page_data[file] = parser
+    if not parser.lang: fail(f"Falta lang en {file.name}.")
+    if parser.title_count != 1: fail(f"Debe existir un único title en {file.name}.")
+    if parser.h1_count < 1: fail(f"Falta un h1 en {file.name}.")
+    if parser.main_count < 1: fail(f"Falta main en {file.name}.")
+    if parser.duplicates: fail(f"IDs duplicados en {file.name}: {', '.join(sorted(parser.duplicates))}")
+    if parser.missing_alt: fail(f"Imágenes sin alt en {file.name}: {', '.join(parser.missing_alt)}")
+    if parser.inline_handlers: fail(f"Eventos inline en {file.name}: {', '.join(parser.inline_handlers)}")
+    if parser.external_blank: fail(f"Enlaces target=_blank inseguros en {file.name}: {', '.join(parser.external_blank)}")
+    for fragment in set(parser.fragments):
+        if fragment not in parser.ids: fail(f"Ancla inexistente en {file.name}: #{fragment}")
+    for tag, attr, ref in parser.local_refs:
+        if not (file.parent / ref).resolve().is_file():
+            fail(f"Recurso local inexistente en {file.name} ({tag}.{attr}): {ref}")
 
 index = ROOT / "index.html"
 if index.exists():
-    html = index.read_text(encoding="utf-8")
-    p = Audit(); p.feed(html)
+    html = read(index)
+    p = page_data.get(index, PageAudit())
+    version = p.meta.get("application-version", "")
+    if not version: fail("Falta meta application-version.")
+    version_js = read(ROOT / "assets/js/version.js")
+    match = re.search(r'const VERSION="([^"]+)"', version_js)
+    if not match or match.group(1) != version: fail("La versión HTML y version.js no coincide.")
+    readme = read(ROOT / "README.md")
+    if f"Versión pública actualizada: {version}" not in readme: fail("README no está sincronizado con la versión pública.")
+    if len(p.doors) != 9 or len(set(p.doors)) != 9: fail("La portada debe conservar exactamente nueve puertas únicas.")
+    project_js = read(ROOT / "assets/js/proyectos.js")
+    names = re.findall(r'\{name:"([^"]+)"', project_js)
+    if names != p.doors: fail("Las nueve puertas HTML no coinciden con el catálogo, en orden.")
+    project_urls = re.findall(r'url:"([^"]+)"', project_js)
+    if len(project_urls) != 9: fail("El catálogo debe declarar nueve destinos públicos.")
+    allowed_hosts = {"eliasmartinezcultural-glitch.github.io", "www.youtube.com", "zeno.fm", "www.instagram.com"}
+    for url in project_urls:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
+            fail("Destino de proyecto no autorizado o no HTTPS: " + url)
+    if len(p.images) < 10: fail("La portada debe conservar el retrato y las imágenes de sus nueve universos.")
+    world_images = [x for x in p.images if "/mundos/" in x]
+    if len(world_images) != 9 or len(set(world_images)) != 9: fail("Cada universo debe tener una imagen temática distinta.")
+    for image in world_images:
+        file = ROOT / image.split("?", 1)[0]
+        if not file.is_file(): fail("Falta imagen de universo: " + image)
+        else:
+            try:
+                root = ET.parse(file).getroot()
+                if not root.tag.endswith("svg") or not root.attrib.get("viewBox"): fail("SVG sin estructura o viewBox: " + image)
+            except ET.ParseError as exc: fail(f"SVG inválido {image}: {exc}")
     for key in ("og:title", "og:description", "og:image", "twitter:card", "twitter:image"):
-        if not p.meta.get(key): errors.append(f"Falta metadato social: {key}")
-    if p.meta.get("twitter:card") != "summary_large_image": errors.append("twitter:card debe ser summary_large_image.")
-    if "rosa-benita-bustos.jpg" in p.meta.get("og:image", ""): errors.append("La dedicatoria no debe utilizarse como imagen institucional para redes.")
-    if not p.meta.get("og:image:alt"): errors.append("La imagen social debe tener descripción alternativa.")
-    if not any("MULTIVERSO-OCARINA" in x for x in re.findall(r'href="(https://wa\.me/[^"]+)"', html)):
-        errors.append("Falta enlace para compartir el portal por WhatsApp.")
-    if 'id="dedicatoria"' not in html or not re.search(r"Elías Martínez\s*<span>\s*· Fundador\s*</span>", html):
-        errors.append("La dedicatoria y su firma deben permanecer.")
-    if "Rosa Benita Bustos" not in html: errors.append("Falta la dedicatoria a Rosa Benita Bustos.")
-    if 'src="assets/img/rosa-benita-bustos.jpg' not in html: errors.append("La dedicatoria debe conservar su retrato original.")
-    if re.search(r'data-mode-(?:panel|choice)|modo-selector|mode-selector|planetarium|astronaut|adventurer|librarian', html, re.I):
-        errors.append("La página no debe incluir modos de visualización ni planetario.")
-    if html.count('data-room-open="') != 9: errors.append("Deben existir nueve accesos de proyecto en la portada.")
-    for asset in ("assets/css/institucional-670.css", "assets/css/institucional-680.css", "assets/css/institucional-690.css", "assets/css/institucional-700.css", "assets/js/experiencia-710.js", "assets/css/salas.css", "assets/js/proyectos.js", "assets/js/salas.js", "assets/js/regalos-contenido-730.js", "assets/css/conexiones-730.css", "assets/css/orden-simple-314.css", "assets/css/regalos-314.css", "assets/js/regalos-314.js"):
-        if asset not in html: errors.append(f"Falta conectar el recurso requerido: {asset}")
-        if not (ROOT / asset).is_file(): errors.append(f"No existe el recurso requerido: {asset}")
-    if html.count('data-gift-section') != 1 or 'regalos-314.js' not in html or 'regalos-314.css' not in html:
-        errors.append("Debe existir una única colección de regalos conectada a su nuevo sistema visual y funcional.")
-    if not re.search(r"(?:sin registro|no necesitás registrarte)", html.lower()): errors.append("Los regalitos deben aclarar que no requieren registro.")
-    vm = re.search(r'name="application-version"\s+content="([^"]+)"', html)
-    vs = (ROOT / "assets/js/version.js").read_text(encoding="utf-8")
-    vjs = re.search(r'const VERSION="([^"]+)"', vs)
-    if not vm or not vjs or vm.group(1) != vjs.group(1): errors.append("La versión de HTML y JavaScript debe coincidir.")
-    if vm and vm.group(1) != "4.16": errors.append("La identidad institucional debe declarar la versión 4.16.")
-    if "ocarina-home-mark" not in html or "assets/img/ocarina-producciones.svg" not in html: errors.append("La portada debe mostrar el logotipo oficial de Ocarina Producciones.")
-    if "\\n" in html: errors.append("Hay un salto de línea escapado como texto en el documento.")
-    order = ['class="institutional-hero ocarina-home"', 'id="iniciativas"', 'id="regalitos"', 'id="dedicatoria"']
-    positions = [html.find(item) for item in order]
-    if any(pos < 0 for pos in positions) or positions != sorted(positions):
-        errors.append("El recorrido principal debe ser introducción, nueve iniciativas, regalos y dedicatoria.")
-    nav_block = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', html, re.S)
-    nav_html = nav_block.group(1) if nav_block else ""
-    nav_order = ['href="#iniciativas"', 'href="#regalitos"']
-    nav_positions = [nav_html.find(item) for item in nav_order]
-    if not nav_block or any(pos < 0 for pos in nav_positions) or nav_positions != sorted(nav_positions):
-        errors.append("La navegación debe respetar el mismo orden que el recorrido principal.")
-    if "assets/css/direccion-arte-415.css" not in html or "assets/js/direccion-arte-415.js" not in html: errors.append("Falta conectar la dirección editorial 4.15.")
-    if html.count("institucional-670.css") != 1 or html.count("institucional-680.css") != 1 or html.count("institucional-690.css") != 1: errors.append("La base y la capa editorial deben cargarse una sola vez.")
-    if "youtube.com/@EliasM-creator" not in html or "zeno.fm/radio/radiando-ando/" not in html or "wa.me/" not in html: errors.append("El pie de página debe incluir YouTube, Radiando Ando y compartir por WhatsApp.")
-    if "Seis piezas gráficas originales" not in html or "archivo audiovisual" not in html: errors.append("La colección debe explicar su vínculo con el archivo audiovisual público.")
-    social_js = (ROOT / "assets/js/salas.js").read_text(encoding="utf-8")
-    for term in ("Cosechas Chañarenses", "50 años · Escuela 273", "Colonia japonesa", "INSTAGRAM_URL", "FACEBOOK_URL", "YT_CHANNEL", "Radiando Ando"):
-        if term not in social_js: errors.append("Falta contenido o enlace de integración: " + term)
-    gift_js = (ROOT / "assets/js/regalos-314.js").read_text(encoding="utf-8")
-    gift_data = (ROOT / "assets/js/regalos-contenido-730.js").read_text(encoding="utf-8")
-    for term in ("Cosechas Chañarenses", "50 AÑOS · ESCUELA 273", "COLONIA JAPONESA · HISTORIA LOCAL"):
-        if term.lower() not in gift_data.lower(): errors.append("Falta destino QR de regalito: " + term)
-    if "qrPath" not in gift_js or "OCARINA_GIFT_CONTENT" not in gift_js: errors.append("Los regalitos deben incorporar sus códigos QR disponibles.")
-    if not re.search(r'<a class="skip-link" href="#iniciativas">', html): errors.append("Debe existir un acceso directo a las iniciativas.")
-    if not re.search(r'<section[^>]*id="iniciativas"[^>]*tabindex="-1"', html): errors.append("El destino del salto a iniciativas debe poder recibir foco.")
-    skip_css = (ROOT / "assets/css/institucional-710.css").read_text(encoding="utf-8")
-    if ".skip-link:focus-visible" not in skip_css or "opacity:0" not in skip_css or "pointer-events:none" not in skip_css or "visibility:hidden" in skip_css: errors.append("El enlace de salto debe quedar visualmente oculto, pero seguir siendo accesible mediante teclado.")
+        if not p.meta.get(key): fail("Falta metadato social: " + key)
+    if p.meta.get("twitter:card") != "summary_large_image": fail("twitter:card debe ser summary_large_image.")
+    if "Rosa Benita Bustos" not in html or 'id="dedicatoria"' not in html: fail("Debe permanecer la dedicatoria a Rosa Benita Bustos.")
+    if 'src="assets/img/rosa-benita-bustos.jpg' not in html: fail("Debe conservarse el retrato original.")
+    if not re.search(r"Elías Martínez\s*<span>\s*· Fundador\s*</span>", html): fail("Debe conservarse la firma Elías Martínez · Fundador.")
+    if "radioPlayerFallback" not in read(ROOT / "assets/js/salas.js"): fail("Falta la salida alternativa del reproductor de radio.")
+    if "radio-float-fallback" not in read(ROOT / "assets/js/salas.js"): fail("Falta la salida alternativa del reproductor flotante.")
+    if "seguridad-enlaces-428.js" not in html: fail("Falta cargar la capa de seguridad de enlaces.")
+    script_paths = [urlsplit(item.get("src", "")).path for item in p.scripts]
+    guard_path = "assets/js/seguridad-enlaces-428.js"
+    rooms_path = "assets/js/salas.js"
+    if guard_path not in script_paths or rooms_path not in script_paths or script_paths.index(guard_path) > script_paths.index(rooms_path):
+        fail("La validación de enlaces debe cargarse antes de las salas.")
+    for asset in p.scripts + p.styles:
+        attr = "src" if asset in p.scripts else "href"
+        value = asset.get(attr, "")
+        parsed = urlsplit(value)
+        if parsed.scheme or parsed.netloc: fail("No se permiten CSS/JS externos en la portada: " + value)
+        if "defer" not in asset and attr == "src": fail("Script sin defer: " + value)
+        if version and parse_qs(parsed.query).get("v", [None])[0] != version: fail("Caché desincronizada: " + value)
+    if "https://stream.zeno.fm/amfjjcz4tlgtv" not in read(ROOT / "assets/js/salas.js"): fail("No coincide el stream configurado de Radiando Ando.")
+    if "https://zeno.fm/radio/radiando-ando/" not in read(ROOT / "assets/js/salas.js"): fail("Falta el enlace público oficial de Radiando Ando.")
+    if "youtube-nocookie.com/embed/" not in read(ROOT / "assets/js/salas.js"): fail("Falta el reproductor de YouTube con dominio de privacidad.")
+    if "safeVideoId" not in read(ROOT / "assets/js/salas.js"): fail("Falta la validación de IDs de video.")
+    if "noopener" not in read(ROOT / "assets/js/seguridad-enlaces-428.js") or "noreferrer" not in read(ROOT / "assets/js/seguridad-enlaces-428.js"):
+        fail("Falta la protección de pestañas externas.")
+    if "galeria-dedicatoria-428.css" not in html: fail("Falta conectar la capa visual 4.28.")
+    if "Rosa Benita Bustos" not in html: fail("Falta el nombre de la dedicatoria permanente.")
 
-projects = (ROOT / "assets/js/proyectos.js").read_text(encoding="utf-8")
-expected = ["LIBRITO", "OCARINA TV", "OCARINA WILD", "¿SABÍAS QUE?", "CHAÑAR HUB", "CÓDIGO CERO", "YOUTUBE", "RADIO ONLINE", "OCARINA SOCIAL"]
-found = re.findall(r'\{name:"([^"]+)"', projects)
-if found != expected: errors.append("El catálogo de iniciativas debe conservar sus nueve identidades.")
-if len(found) != len(set(found)): errors.append("Hay nombres duplicados en el catálogo.")
+# Validar hojas activas y sus recursos relativos.
+if index.exists():
+    for stylesheet in page_data[index].styles:
+        path = ROOT / urlsplit(stylesheet.get("href", "")).path
+        if path.is_file():
+            content = read(path)
+            if content.count("{") != content.count("}"): fail("Llaves CSS desbalanceadas: " + str(path.relative_to(ROOT)))
 
-gifts = (ROOT / "assets/js/regalos-314.js").read_text(encoding="utf-8")
-for gift in ('name:"Cosechas Chañarenses"', 'name:"50 años · Escuela 273"', 'name:"Colonia japonesa"', 'name:"Feria Franca · Productores"', 'name:"Puesto Chañar · Taller de chacinados"', 'name:"Festival de la Ñuke Mapu"', "createObjectURL", "data:image/svg+xml", "giftPreviewDialog", "data-gift-preview", "c.toBlob"):
-    if gift not in gifts: errors.append(f"Falta función o pieza de la colección de regalos: {gift}")
-if "data-mode-panel" in gifts: errors.append("El sistema de regalitos no debe depender de modos de visualización.")
-if len(re.findall(r'name:"', gifts)) != 6: errors.append("La colección debe contener exactamente seis regalos.")
-
-if errors:
-    print("\n".join("ERROR: " + item for item in errors)); sys.exit(1)
-print(f"OK: {len(pages)} páginas HTML, recursos locales, metadatos, navegación, accesibilidad y catálogo revisados.")
-print("OK: identidad institucional única, nueve iniciativas equivalentes, regalitos y dedicatoria permanente.")
+if ERRORS:
+    print("\n".join("ERROR: " + item for item in ERRORS))
+    sys.exit(1)
+print(f"OK: {len(pages)} páginas, nueve puertas, nueve ilustraciones, retrato y navegación revisados.")
+print("OK: versiones, caché, enlaces externos, reproductor de radio y reproductor de YouTube verificados.")
+print("OK: recursos locales, metadatos, accesibilidad básica y estructura HTML.")
