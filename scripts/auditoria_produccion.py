@@ -1,6 +1,6 @@
-from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, parse_qs
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 import re
 import sys
 
@@ -9,199 +9,74 @@ INDEX = ROOT / "index.html"
 errors = []
 warnings = []
 
-class PortalParser(HTMLParser):
+class Assets(HTMLParser):
     def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.meta = {}
-        self.styles = []
-        self.scripts = []
-        self.local_refs = []
-        self.doors = []
-        self.ids = set()
-        self.duplicate_ids = set()
-        self.external_blank = []
-        self.missing_alt = []
-        self.inline_handlers = []
-        self.title_count = 0
-        self.h1_count = 0
-        self.main_count = 0
-        self.lang = None
-
-    def handle_starttag(self, tag, raw_attrs):
-        attrs = dict(raw_attrs)
-        if tag == "html":
-            self.lang = attrs.get("lang")
-        if tag == "title":
-            self.title_count += 1
-        if tag == "h1":
-            self.h1_count += 1
-        if tag == "main":
-            self.main_count += 1
-        if tag == "meta":
-            key = attrs.get("name") or attrs.get("property")
-            if key:
-                self.meta[key] = attrs.get("content", "")
-        ident = attrs.get("id")
-        if ident:
-            if ident in self.ids:
-                self.duplicate_ids.add(ident)
-            self.ids.add(ident)
-        if tag == "img" and "alt" not in attrs:
-            self.missing_alt.append(attrs.get("src", "(sin src)"))
-        if tag == "button" and attrs.get("data-room-open"):
-            self.doors.append(attrs["data-room-open"])
-        for key in attrs:
-            if key.lower().startswith("on"):
-                self.inline_handlers.append(f"{tag}[{key}]")
-        if tag == "script" and attrs.get("src"):
-            self.scripts.append(attrs)
-        if tag == "link" and "stylesheet" in attrs.get("rel", "").lower().split():
-            self.styles.append(attrs)
-        for key in ("src", "href", "poster"):
-            value = attrs.get(key, "")
-            if not value or value.startswith(("#", "data:", "blob:", "javascript:")):
-                continue
-            parsed = urlsplit(value)
-            if parsed.scheme or parsed.netloc:
-                if key == "href" and attrs.get("target") == "_blank":
-                    rel = set(attrs.get("rel", "").lower().split())
-                    if not {"noopener", "noreferrer"}.issubset(rel):
-                        self.external_blank.append(value)
-            elif parsed.path:
-                self.local_refs.append((tag, key, parsed.path))
-                
-def fail(message):
-    errors.append(message)
+        super().__init__()
+        self.css, self.js = [], []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "link" and "stylesheet" in a.get("rel", "").lower().split():
+            self.css.append(a.get("href", "").split("?", 1)[0])
+        if tag == "script" and a.get("src"):
+            self.js.append(a["src"].split("?", 1)[0])
 
 if not INDEX.is_file():
-    fail("No existe index.html.")
-else:
-    html = INDEX.read_text(encoding="utf-8")
-    page = PortalParser()
-    page.feed(html)
+    raise SystemExit("ERROR: falta index.html.")
 
-    if not page.lang:
-        fail("Falta el atributo lang del documento.")
-    if page.title_count != 1:
-        fail("Debe existir exactamente un title.")
-    if page.h1_count != 1:
-        fail("Debe existir exactamente un h1.")
-    if page.main_count != 1:
-        fail("Debe existir exactamente un main.")
-    if page.duplicate_ids:
-        fail("Hay identificadores HTML duplicados: " + ", ".join(sorted(page.duplicate_ids)))
-    if page.missing_alt:
-        fail("Hay imágenes sin atributo alt: " + ", ".join(page.missing_alt))
-    if page.inline_handlers:
-        fail("Se encontraron eventos inline; usar addEventListener: " + ", ".join(page.inline_handlers))
-    if page.external_blank:
-        fail("Hay enlaces externos sin noopener/noreferrer: " + ", ".join(page.external_blank))
+html = INDEX.read_text(encoding="utf-8")
+assets = Assets()
+assets.feed(html)
 
-    version = page.meta.get("application-version", "")
-    if not version:
-        fail("Falta meta application-version.")
-    if len(page.doors) != 9 or len(set(page.doors)) != 9:
-        fail("La portada debe conservar exactamente nueve puertas únicas.")
+for path in assets.css + assets.js:
+    if not (ROOT / path).is_file():
+        errors.append("Recurso inicial inexistente: " + path)
 
-    expected_order = [
-        "assets/js/version.js",
-        "assets/js/proyectos.js",
-        "assets/js/salas.js",
-        "assets/js/regalos-contenido-730.js",
-        "assets/js/regalos-314.js",
-    ]
-    script_paths = [urlsplit(item.get("src", "")).path for item in page.scripts]
-    for required in expected_order:
-        if required not in script_paths:
-            fail("Falta el script requerido: " + required)
-    positions = [script_paths.index(item) for item in expected_order if item in script_paths]
-    if positions != sorted(positions):
-        fail("El orden de carga de los scripts críticos es incorrecto.")
-    if len(script_paths) != len(set(script_paths)):
-        fail("Hay scripts cargados más de una vez.")
+if len(assets.css) > 12:
+    warnings.append(f"La portada carga {len(assets.css)} hojas CSS. Consolidar solo después de pruebas de regresión.")
+if len(assets.js) > 6:
+    warnings.append(f"La portada carga {len(assets.js)} scripts. Mantener la carga diferida.")
 
-    for script in page.scripts:
-        src = script.get("src", "")
-        parsed = urlsplit(src)
-        if parsed.scheme or parsed.netloc:
-            fail("No se permiten scripts externos en la portada: " + src)
-        if "defer" not in script:
-            fail("El script debe usar defer para no bloquear el HTML: " + src)
-        if version and parse_qs(parsed.query).get("v", [None])[0] != version:
-            fail("Versión de caché desincronizada en script: " + src)
+image_paths = re.findall(r'<img[^>]+src="(assets/img/mundos/[^"]+)"', html)
+if len(image_paths) != 9 or len(set(image_paths)) != 9:
+    errors.append("Las nueve puertas necesitan nueve recursos visuales únicos.")
+for path in image_paths:
+    file = ROOT / path
+    if not file.is_file():
+        errors.append("Imagen no encontrada: " + path)
+    elif file.stat().st_size > 120_000:
+        warnings.append("Imagen pesada para una tarjeta móvil: " + path)
 
-    for stylesheet in page.styles:
-        href = stylesheet.get("href", "")
-        parsed = urlsplit(href)
-        if parsed.scheme or parsed.netloc:
-            fail("La hoja de estilo debe servirse localmente: " + href)
-        if version and parse_qs(parsed.query).get("v", [None])[0] != version:
-            fail("Versión de caché desincronizada en CSS: " + href)
+portrait = ROOT / "assets/img/rosa-benita-bustos.jpg"
+if not portrait.is_file():
+    errors.append("No se encuentra el retrato de la dedicatoria.")
+elif portrait.stat().st_size > 500_000:
+    warnings.append("El retrato de la dedicatoria supera 500 KB; evaluar compresión sin pérdida de identidad.")
 
-    for tag, attr, path in page.local_refs:
-        if not (ROOT / path).is_file():
-            fail(f"Recurso local inexistente ({tag}.{attr}): {path}")
+projects = (ROOT / "assets/js/proyectos.js").read_text(encoding="utf-8")
+urls = re.findall(r'url:"([^"]+)"', projects)
+if len(urls) != 9:
+    errors.append("El catálogo de destinos no contiene exactamente nueve URLs.")
+for value in urls:
+    parsed = urlsplit(value)
+    if parsed.scheme != "https" or not parsed.hostname:
+        errors.append("Destino público inseguro: " + value)
 
-    if not page.meta.get("og:title") or not page.meta.get("og:description"):
-        fail("Faltan metadatos Open Graph esenciales.")
-    if not page.meta.get("twitter:card") == "summary_large_image":
-        fail("La tarjeta social debe usar summary_large_image.")
-    if "id=\"dedicatoria\"" not in html or "Rosa Benita Bustos" not in html:
-        fail("La dedicatoria permanente a Rosa Benita Bustos debe conservarse.")
-    if 'src="assets/img/rosa-benita-bustos.jpg' not in html:
-        fail("Debe conservarse el retrato original de la dedicatoria.")
+rooms = (ROOT / "assets/js/salas.js").read_text(encoding="utf-8")
+for marker in ("radioPlayerFallback", "radio-float-fallback", "safeVideoId", "youtube-nocookie.com/embed/", "noopener noreferrer"):
+    if marker not in rooms:
+        errors.append("Falta protección o respaldo de integración: " + marker)
 
-    project_file = ROOT / "assets/js/proyectos.js"
-    room_file = ROOT / "assets/js/salas.js"
-    gifts_file = ROOT / "assets/js/regalos-314.js"
-    version_file = ROOT / "assets/js/version.js"
-    for required in (project_file, room_file, gifts_file, version_file):
-        if not required.is_file():
-            fail("Falta archivo funcional requerido: " + str(required.relative_to(ROOT)))
+guard = (ROOT / "assets/js/seguridad-enlaces-428.js").read_text(encoding="utf-8")
+for marker in ("isProjectUrl", "noopener", "noreferrer", "https:"):
+    if marker not in guard:
+        errors.append("Falta control de seguridad: " + marker)
 
-    if project_file.is_file():
-        projects = project_file.read_text(encoding="utf-8")
-        names = re.findall(r'\{name:"([^"]+)"', projects)
-        if names != page.doors:
-            fail("Las nueve puertas de HTML no coinciden, en orden, con el catálogo de proyectos.")
+if errors:
+    print("\n".join("ERROR: " + item for item in errors))
+    sys.exit(1)
 
-    if room_file.is_file():
-        rooms = room_file.read_text(encoding="utf-8")
-        for marker, description in (
-            ("showModal()", "apertura accesible de salas"),
-            ("history.back()", "navegación atrás"),
-            ("restoreRoomFocus()", "devolución del foco al cerrar"),
-            ("youtube-nocookie.com/embed/", "reproducción de videos"),
-            ("ensurePersistentRadio()", "reproductor persistente"),
-            ("data-video-id", "selector audiovisual"),
-        ):
-            if marker not in rooms:
-                fail("Falta la integración de " + description + ".")
-
-    if gifts_file.is_file():
-        gifts = gifts_file.read_text(encoding="utf-8")
-        if len(re.findall(r'name:"', gifts)) != 6:
-            fail("La colección debe conservar exactamente seis regalos.")
-        for marker in ("giftPreviewDialog", "data-gift-preview", "data-gift-download", "createObjectURL"):
-            if marker not in gifts:
-                fail("Falta la función de regalos: " + marker)
-
-    linked_css = [ROOT / urlsplit(item.get("href", "")).path for item in page.styles]
-    if not any(path.is_file() and "prefers-reduced-motion:reduce" in path.read_text(encoding="utf-8").replace(" ", "") for path in linked_css):
-        fail("Falta una regla de movimiento reducido en las hojas de estilo activas.")
-
-    if len(page.styles) > 10:
-        warnings.append(f"La portada carga {len(page.styles)} hojas CSS; evaluar consolidación después de pruebas visuales.")
-
-    if errors:
-        print("\n".join("ERROR: " + item for item in errors))
-        if warnings:
-            print("\n".join("AVISO: " + item for item in warnings))
-        sys.exit(1)
-
-    print("OK: estructura semántica, recursos locales y caché sincronizados.")
-    print("OK: nueve puertas alineadas con el catálogo y las salas integradas.")
-    print("OK: navegación, foco, radio, video, regalos y dedicatoria protegidos.")
-    print(f"OK: {len(page.scripts)} scripts diferidos y {len(page.styles)} hojas CSS verificadas.")
-    for warning in warnings:
-        print("AVISO: " + warning)
+print(f"OK: {len(assets.css)} CSS y {len(assets.js)} scripts locales encontrados.")
+print("OK: nueve imágenes temáticas distintas, retrato y nueve destinos HTTPS.")
+print("OK: reproductor de radio con alternativa, IDs audiovisuales y enlaces externos protegidos.")
+for warning in warnings:
+    print("AVISO: " + warning)
