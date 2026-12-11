@@ -98,6 +98,7 @@ test("la sala audiovisual cambia videos con IDs válidos y sin autoplay", async 
   await choice.click();
   await expect(page.locator("#ocarinaVideoFrame")).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0");
   await expect(page.locator("#ocarinaVideoTitle")).not.toBeEmpty();
+  await expect(page.locator(".video-open-fallback")).toHaveAttribute("href", "https://www.youtube.com/@EliasM-creator");
 });
 
 test("la radio inicia pausada y ofrece salida a Zeno ante un fallo", async ({ page }) => {
