@@ -174,3 +174,8 @@
   font:800 .76rem/1.35 system-ui,sans-serif!important;text-decoration:none!important;
 }
 .video-open-fallback:hover{background:#e9d7b9!important}
+
+/* 4.29 · Créditos discretos para las fotografías públicas referenciales. */
+.photo-credits{max-width:1040px;margin:18px auto 4px;padding:13px 16px;border-top:1px solid #d8c8b0;color:#746452;font-size:.72rem;line-height:1.7;text-align:center}
+.photo-credits>span{display:block;margin-bottom:4px;color:#806044;font-size:.62rem;font-weight:850;letter-spacing:.14em}
+.photo-credits p{margin:0}.photo-credits a{color:#17465f;text-decoration:underline;text-underline-offset:2px}
