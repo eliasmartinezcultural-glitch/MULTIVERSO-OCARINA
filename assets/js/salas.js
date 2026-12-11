@@ -1,10 +1,10 @@
 (()=>{"use strict";
 const projects=Array.isArray(window.OCARINA_PROJECTS)?window.OCARINA_PROJECTS:[];
 const projectUrlIsSafe=value=>Boolean(window.OCARINA_LINK_GUARD?.isProjectUrl(value));
+const safeVideoId=value=>/^[A-Za-z0-9_-]{11}$/.test(String(value||""));
 const RADIO_STREAM="https://stream.zeno.fm/amfjjcz4tlgtv";
 const OCARINA_VIDEOS=[{"id":"hnZ0HWZPlOw","title":"Cosechas Chañarenses","category":"Producción local"},{"id":"xY9ppN2HM-s","title":"50 años · Escuela 273","category":"Memoria educativa"},{"id":"G8rbbeZMMVk","title":"Colonia japonesa","category":"Historia local"},{"id":"n1-49ICezi0","title":"Feria Franca · Productores","category":"Producción local"},{"id":"TlRAOqRwADQ","title":"Puesto Chañar · Taller de chacinados","category":"Saberes y oficios"},{"id":"wyOjlTHdAZ0","title":"Festival de la Ñuke Mapu","category":"Cultura y encuentro"}].filter(video=>safeVideoId(video.id));
 const YT_CHANNEL="https://www.youtube.com/@EliasM-creator";
-const safeVideoId=value=>/^[A-Za-z0-9_-]{11}$/.test(String(value||""));
 const INSTAGRAM_URL="https://www.instagram.com/ocarina_producciones.spch/";
 const FACEBOOK_URL="https://www.facebook.com/profile.php?id=61572235945053";
 const LIBRITO_URL="https://eliasmartinezcultural-glitch.github.io/LIBRITO/";
