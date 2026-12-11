@@ -8,7 +8,7 @@ const doors = [
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", error => { throw error; });
   // El portal se prueba aislado: la disponibilidad de terceros no invalida la UI.
-  await page.route(url => url.startsWith("http") && !url.startsWith("http://127.0.0.1:4173"), route => route.abort());
+  await page.route(url => url.hostname !== "127.0.0.1" || url.port !== "4173", route => route.abort());
 });
 
 test("carga la portada institucional y conserva sus nueve universos", async ({ page }) => {
