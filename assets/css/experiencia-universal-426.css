@@ -60,7 +60,7 @@ button,a,input{ -webkit-tap-highlight-color:transparent}
 .room-share-link,.room-complete-link{min-height:46px}
 .mo-reading-progress{position:fixed;inset:0 0 auto;z-index:10040;height:3px;background:transparent;pointer-events:none}
 .mo-reading-progress span{display:block;width:100%;height:100%;background:#bd8a4e;transform:scaleX(0);transform-origin:left center;will-change:transform}
-.mo-tools{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:10020;display:flex;align-items:center;gap:7px;padding:7px;border:1px solid #d9e1d7;border-radius:16px;background:#fffefa;box-shadow:0 10px 30px #15231d20}
+.mo-tools{position:fixed;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom));z-index:10020;display:flex;align-items:center;gap:7px;padding:7px;border:1px solid #d9e1d7;border-radius:16px;background:#fffefa;box-shadow:0 10px 30px #15231d20}
 .mo-tools button{min-width:40px;min-height:40px;padding:7px 10px;border:1px solid #d8dfd6;border-radius:10px;background:#fff;color:#304637;font:750 13px/1 system-ui,sans-serif;cursor:pointer}
 .mo-tools button[aria-pressed=true]{background:#314d3c;color:#fff;border-color:#314d3c}
 .mo-tools .mo-top-button{font-size:18px}
@@ -109,7 +109,7 @@ body.mo-high-contrast .world-filter[aria-pressed=true]{background:#142b1b;color:
  .room-body{padding:16px}
  .room-hero{grid-template-columns:1fr}
  .room-art{max-height:210px}
- .mo-tools{right:8px;bottom:max(8px,env(safe-area-inset-bottom));gap:4px;padding:5px;border-radius:13px}
+ .mo-tools{left:8px;right:auto;bottom:max(8px,env(safe-area-inset-bottom));gap:4px;padding:5px;border-radius:13px}
  .mo-tools button{min-width:36px;min-height:38px;padding:6px 8px}
 }
 @media(prefers-reduced-motion:reduce){
