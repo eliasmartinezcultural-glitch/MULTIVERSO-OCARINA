@@ -167,3 +167,27 @@ test("la portada no tiene desbordamiento horizontal en tamaños habituales", asy
     expect(dimensions.content, "desbordamiento horizontal a " + width + "px").toBeLessThanOrEqual(dimensions.viewport + 1);
   }
 });
+
+
+test("cada sala entrega una herramienta práctica propia y permite copiar su ficha", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async value => { window.__roomToolkitCopied = value; } }
+    });
+  });
+  for (const name of doors) {
+    await page.locator('[data-room-open="' + name + '"]').click();
+    const toolkit = page.locator("#worldDialog .room-toolkit");
+    await expect(toolkit).toBeVisible();
+    await expect(toolkit.locator(".room-toolkit-head h3")).not.toBeEmpty();
+    await expect(toolkit.locator(".room-toolkit-steps li")).toHaveCount(4);
+    await toolkit.locator("[data-copy-room-toolkit]").click();
+    await expect(toolkit.locator("#roomToolkitStatus")).toContainText("Ficha copiada");
+    const copied = await page.evaluate(() => window.__roomToolkitCopied);
+    expect(copied.split("\\n").length).toBeGreaterThan(7);
+    await page.locator("#worldDialog .room-close").click();
+    await expect(page.locator("#worldDialog")).toBeHidden();
+  }
+});
