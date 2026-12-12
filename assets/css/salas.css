@@ -692,3 +692,32 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d09c
 
 /* 3.39 · no ofrecer instalación ni regreso redundante */
 .install-app-button,.room-home-link{display:none!important}
+
+
+/* 5.3 · Herramientas prácticas específicas de cada sala */
+.world-room .room-toolkit{
+ margin:24px 0;padding:clamp(18px,3.2vw,30px);
+ border:1px solid color-mix(in srgb,var(--room-accent),transparent 68%);
+ border-radius:22px;background:linear-gradient(145deg,var(--room-paper),color-mix(in srgb,var(--room-accent),var(--room-paper) 96%));
+ box-shadow:0 14px 34px #17271e0c;
+}
+.world-room .room-toolkit-head>span{display:inline-block;color:var(--room-accent);font-size:.62rem;font-weight:900;letter-spacing:.15em}
+.world-room .room-toolkit-head h3{max-width:760px;margin:9px 0;color:var(--room-deep);font:clamp(1.55rem,3vw,2.15rem)/1.08 "DM Serif Display",Georgia,serif;text-wrap:balance}
+.world-room .room-toolkit-head p{max-width:760px;margin:0;color:var(--room-muted);font-size:.87rem;line-height:1.7}
+.world-room .room-toolkit-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:21px 0 0;padding:0;list-style:none;counter-reset:toolstep}
+.world-room .room-toolkit-steps li{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:14px;border:1px solid color-mix(in srgb,var(--room-accent),transparent 82%);border-radius:14px;background:var(--room-paper)}
+.world-room .room-toolkit-steps li>span{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:10px;background:color-mix(in srgb,var(--room-accent),var(--room-paper) 84%);color:var(--room-deep);font-size:.67rem;font-weight:900}
+.world-room .room-toolkit-steps li p{margin:2px 0 0;color:var(--room-ink);font-size:.78rem;line-height:1.55}
+.world-room .room-toolkit-action{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:17px;padding:15px 16px;border-radius:15px;background:color-mix(in srgb,var(--room-accent),var(--room-paper) 91%)}
+.world-room .room-toolkit-action>div b{display:block;color:var(--room-deep);font-size:.83rem}
+.world-room .room-toolkit-action>div p{max-width:570px;margin:4px 0 0;color:var(--room-muted);font-size:.72rem;line-height:1.5}
+.world-room .room-toolkit-action button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 17px;border:0;border-radius:999px;background:var(--room-deep);color:var(--room-bg);font-size:.75rem;font-weight:900;cursor:pointer}
+.world-room .room-toolkit-action button:disabled{opacity:.6;cursor:wait}
+.world-room .room-toolkit-status{grid-column:1/-1;min-height:1em;color:var(--room-deep);font-size:.7rem}
+.world-room .room-toolkit button:focus-visible{outline:3px solid var(--room-accent);outline-offset:3px}
+@media(max-width:620px){
+ .world-room .room-toolkit-steps{grid-template-columns:1fr;gap:8px}
+ .world-room .room-toolkit-action{grid-template-columns:1fr}
+ .world-room .room-toolkit-action button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.world-room .room-toolkit *{scroll-behavior:auto!important;transition:none!important}}
