@@ -142,14 +142,16 @@ if index.exists():
         if name not in rooms_js: fail("Falta una sala configurada: " + name)
     if not (ROOT / "assets/css/experiencia-mundos-500.css").is_file():
         fail("Falta la hoja visual de los nueve mundos.")
-    if "experiencia-mundos-500.css" not in html: fail("La hoja visual de los mundos no está cargada.")
+    active_stylesheets = [ROOT / urlsplit(item.get("href", "")).path for item in p.styles]
+    active_css = "\n".join(read(path) for path in active_stylesheets if path.is_file())
+    if "experiencia-mundos-500.css" not in active_css: fail("La hoja visual de los mundos no está cargada.")
     if "https://stream.zeno.fm/amfjjcz4tlgtv" not in read(ROOT / "assets/js/salas.js"): fail("No coincide el stream configurado de Radiando Ando.")
     if "https://zeno.fm/radio/radiando-ando/" not in read(ROOT / "assets/js/salas.js"): fail("Falta el enlace público oficial de Radiando Ando.")
     if "youtube-nocookie.com/embed/" not in read(ROOT / "assets/js/salas.js"): fail("Falta el reproductor de YouTube con dominio de privacidad.")
     if "safeVideoId" not in read(ROOT / "assets/js/salas.js"): fail("Falta la validación de IDs de video.")
     if "noopener" not in read(ROOT / "assets/js/seguridad-enlaces-428.js") or "noreferrer" not in read(ROOT / "assets/js/seguridad-enlaces-428.js"):
         fail("Falta la protección de pestañas externas.")
-    if "galeria-dedicatoria-428.css" not in html: fail("Falta conectar la capa visual 4.28.")
+    if "galeria-dedicatoria-428.css" not in active_css: fail("Falta conectar la capa visual 4.28.")
     if "Rosa Benita Bustos" not in html: fail("Falta el nombre de la dedicatoria permanente.")
 
 # Validar hojas activas y sus recursos relativos.
