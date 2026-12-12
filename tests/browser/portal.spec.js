@@ -186,7 +186,7 @@ test("cada sala entrega una herramienta práctica propia y permite copiar su fic
     await toolkit.locator("[data-copy-room-toolkit]").click();
     await expect(toolkit.locator("#roomToolkitStatus")).toContainText("Ficha copiada");
     const copied = await page.evaluate(() => window.__roomToolkitCopied);
-    expect(copied.split("\\n").length).toBeGreaterThan(7);
+    expect(copied.split("\n").length).toBeGreaterThan(7);
     await page.locator("#worldDialog .room-close").click();
     await expect(page.locator("#worldDialog")).toBeHidden();
   }
