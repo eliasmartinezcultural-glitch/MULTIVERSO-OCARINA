@@ -191,3 +191,30 @@ test("cada sala entrega una herramienta práctica propia y permite copiar su fic
     await expect(page.locator("#worldDialog")).toBeHidden();
   }
 });
+
+
+test("cada sala permite volver a mundos y avanzar o retroceder entre puertas", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-room-open="OCARINA TV"]').click();
+  const dialog = page.locator("#worldDialog");
+  await expect(dialog.locator(".room-navigation")).toBeVisible();
+  await expect(dialog.locator(".room-nav-step b")).toHaveText("02");
+  await dialog.locator('[data-room-nav="prev"]').click();
+  await expect(dialog.locator("#roomTitle")).toHaveText("LIBRITO");
+  await expect(page).toHaveURL(/#mundo=LIBRITO$/);
+  await dialog.locator('[data-room-nav="next"]').click();
+  await expect(dialog.locator("#roomTitle")).toHaveText("OCARINA TV");
+  await dialog.locator('[data-room-nav="back"]').click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/#puertas$/);
+  await expect(page.locator("#mundos")).toBeVisible();
+});
+
+test("la primera y última sala deshabilitan el desplazamiento fuera del recorrido", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-room-open="LIBRITO"]').click();
+  await expect(page.locator("#worldDialog [data-room-nav=prev]")).toBeDisabled();
+  await page.locator("#worldDialog [data-room-nav=back]").click();
+  await page.locator('[data-room-open="OCARINA SOCIAL"]').click();
+  await expect(page.locator("#worldDialog [data-room-nav=next]")).toBeDisabled();
+});
