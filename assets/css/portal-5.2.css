@@ -1251,3 +1251,912 @@ body{background:var(--mo-cream);color:var(--mo-ink);letter-spacing:.002em}
  .initiative-card{min-height:300px!important}
  .initiative-image{height:150px!important}
 }
+
+/* ===== SOURCE experiencia-universal-425.css · cascade order preserved ===== */
+/* Multiverso Ocarina · Experiencia universal 4.25
+   Capa de mejora progresiva: lectura, navegación, foco y adaptación multidispositivo. */
+:root{--mo-ink:#26352f;--mo-muted:#68766e;--mo-paper:#f7f7f1;--mo-line:#dfe5dc;--mo-green:#58765d;--mo-radius:22px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{color:var(--mo-ink);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a,button,input{touch-action:manipulation}
+:focus-visible{outline:3px solid #c28c48!important;outline-offset:4px!important}
+.skip-link{z-index:10000}
+.site-header{position:sticky;top:0;z-index:1000;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.header-inner{gap:18px}
+.main-nav{display:flex;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap}
+.main-nav a{min-height:42px;display:inline-flex;align-items:center}
+.institutional-hero{min-height:clamp(560px,76svh,790px)}
+.ocarina-home-inner{width:min(100% - 36px,1120px)}
+.ocarina-home h1{max-width:900px;text-wrap:balance}
+.hero-lead{max-width:680px;text-wrap:pretty}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-actions a,.studio-actions a{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.studio-inner{width:min(100% - 40px,1160px)}
+.studio-copy,.studio-manifesto{min-width:0}
+.section-wrap{width:min(100% - 36px,1160px)}
+.section-heading{align-items:end;gap:24px}
+.section-heading h2{max-width:760px;text-wrap:balance}
+.initiative-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.initiative-card{min-width:0;min-height:290px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:var(--mo-radius);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.initiative-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px #20352a16}
+.initiative-card:focus-visible{transform:translateY(-2px)}
+.initiative-image{width:100%;height:142px;object-fit:cover;object-position:center}
+.initiative-card strong{font-size:clamp(17px,2vw,22px);line-height:1.2}
+.initiative-card p{line-height:1.6;max-width:34ch}
+.card-action{margin-top:auto;padding-top:14px}
+.initiatives-note,.production-role{max-width:900px;line-height:1.75}
+.world-finder{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:14px;align-items:center;margin:24px 0 22px;padding:18px;border:1px solid var(--mo-line);border-radius:18px;background:#fffefa}
+.world-finder label{display:block;min-width:0}
+.world-finder label span{display:block;margin:0 0 7px;color:var(--mo-muted);font-size:12px;font-weight:750;letter-spacing:.06em}
+.world-finder input{width:100%;min-height:48px;padding:12px 15px;border:1px solid #cfd9cf;border-radius:12px;background:#fff;color:var(--mo-ink);font:inherit}
+.world-filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.world-filter{min-height:42px;padding:9px 13px;border:1px solid #d6dfd5;border-radius:999px;background:#fff;color:#53675a;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.world-filter[aria-pressed=true]{background:#526f59;border-color:#526f59;color:white}
+.world-results{grid-column:1/-1;margin:0;color:var(--mo-muted);font-size:12px}
+.world-empty{grid-column:1/-1;padding:26px;border:1px dashed #cbd6ca;border-radius:16px;color:var(--mo-muted);text-align:center}
+.gift-feature{overflow:hidden;border-radius:26px}
+.gift-feature-art{min-width:0}
+.gift-feature-copy{min-width:0}
+.gift-feature-copy p,.gift-feature-copy li{line-height:1.7}
+.gift-feature-actions{display:flex;flex-wrap:wrap;gap:10px}
+.gift-feature-actions a{min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+.simple-origin{padding-inline:18px}
+.origin-card{max-width:820px;margin-inline:auto}
+.dedication-message{line-height:1.9;text-wrap:pretty}
+.site-footer{padding-block:46px 32px}
+.footer-inner{width:min(100% - 36px,1160px);gap:30px}
+.footer-social{display:flex;flex-wrap:wrap;gap:12px}
+.footer-social a{min-height:38px;display:inline-flex;align-items:center}
+.world-room{max-width:min(1080px,calc(100vw - 24px));max-height:calc(100svh - 24px);border:1px solid #dbe3da;border-radius:24px;overflow:auto}
+.world-room::backdrop{background:#15231dcc;backdrop-filter:blur(5px)}
+.room-content{max-height:none}
+.room-hero{gap:clamp(18px,4vw,44px)}
+.room-body{padding-inline:clamp(18px,4vw,48px)}
+.room-experience,.room-bridge,.room-value-gift,.room-complete{border-radius:18px}
+.room-close{position:sticky;top:10px;z-index:5}
+@media(max-width:900px){
+ .initiative-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .world-finder{grid-template-columns:1fr}
+ .world-filters{justify-content:flex-start}
+ .section-heading{align-items:start}
+}
+@media(max-width:640px){
+ html{scroll-padding-top:74px}
+ .header-inner{align-items:center;flex-wrap:wrap;padding-block:8px}
+ .main-nav{width:100%;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;gap:8px;padding:2px 0 5px;scrollbar-width:thin}
+ .main-nav a{flex:none;padding-inline:11px;font-size:12px}
+ .institutional-hero{min-height:620px}
+ .ocarina-home-inner{width:calc(100% - 34px)}
+ .ocarina-home h1{font-size:clamp(44px,13vw,68px);line-height:.98}
+ .hero-actions{align-items:stretch;flex-direction:column}
+ .hero-actions a{width:100%}
+ .studio-inner{width:calc(100% - 32px)}
+ .section-wrap{width:calc(100% - 24px)}
+ .initiative-grid{grid-template-columns:1fr;gap:12px}
+ .initiative-card{min-height:0;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:14px;padding:12px}
+ .initiative-image{grid-column:1;grid-row:1/4;width:104px;height:104px;border-radius:12px}
+ .initiative-category,.initiative-card strong,.initiative-card p,.card-action{grid-column:2}
+ .initiative-category{align-self:end;font-size:9px}
+ .initiative-card strong{font-size:18px}
+ .initiative-card p{margin:4px 0;font-size:13px}
+ .card-action{padding-top:3px;font-size:11px}
+ .world-finder{padding:14px}
+ .world-filters{gap:6px}
+ .world-filter{min-height:40px;padding:8px 11px}
+ .gift-feature{grid-template-columns:1fr}
+ .gift-feature-art{min-height:260px}
+ .gift-feature-copy{padding:24px 20px}
+ .gift-feature-actions{flex-direction:column}
+ .gift-feature-actions a{width:100%}
+ .footer-inner{width:calc(100% - 28px);grid-template-columns:1fr}
+ .world-room{width:calc(100vw - 12px);max-width:none;max-height:calc(100svh - 12px);border-radius:16px}
+ .room-body{padding:16px}
+ .room-hero{grid-template-columns:1fr}
+ .room-art{max-height:210px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{
+ .site-header,.site-footer,.hero-actions,.world-finder{display:none!important}
+ body{background:#fff!important}
+}
+
+/* ===== SOURCE experiencia-universal-426.css · cascade order preserved ===== */
+/* MULTIVERSO OCARINA · 4.26
+   Sistema de experiencia: lectura, orientación, accesibilidad y adaptación.
+   Mejora progresiva: el contenido principal sigue disponible sin JavaScript. */
+:root{--mo-forest:#314d3c;--mo-leaf:#58765d;--mo-paper:#f7f7f1;--mo-ink:#26352f;--mo-line:#dfe5dc;--mo-focus:#b8752d}
+html{font-size:calc(100% * var(--mo-reading-scale,1));scroll-behavior:smooth;scroll-padding-top:104px}
+body{color:var(--mo-ink);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+a,button,input,select,textarea{touch-action:manipulation}
+button,a,input{ -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--mo-focus)!important;outline-offset:4px!important}
+[hidden]{display:none!important}
+.skip-link{position:fixed;top:10px;left:10px;z-index:10050;transform:translateY(-160%);padding:13px 17px;border-radius:12px;background:#fff;color:#18271e;font-weight:800;box-shadow:0 8px 24px #0002}
+.skip-link:focus{transform:translateY(0)}
+.site-header{z-index:1000}
+.main-nav a{min-height:44px}
+.institutional-hero{min-height:clamp(560px,76svh,790px)}
+.ocarina-home h1,.section-heading h2,.gift-rebuild-intro h2{text-wrap:balance}
+.hero-lead,.studio-lead,.initiatives-note,.production-role{max-width:70ch;text-wrap:pretty;line-height:1.75}
+.hero-actions,.studio-actions,.gift-feature-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-actions a,.studio-actions a,.gift-feature-actions a{min-height:48px;align-items:center;justify-content:center}
+.section-wrap{width:min(100% - 36px,1160px)}
+.initiative-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.initiative-card{min-width:0;min-height:290px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.initiative-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px #20352a16}
+.initiative-card[hidden]{display:none!important}
+.initiative-image{width:100%;height:150px;object-fit:cover;object-position:center}
+.initiative-card strong{font-size:clamp(17px,2vw,22px);line-height:1.2}
+.initiative-card p{max-width:36ch;line-height:1.6}
+.card-action{margin-top:auto;padding-top:14px}
+.world-finder{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:14px;align-items:center;margin:24px 0 22px;padding:18px;border:1px solid var(--mo-line);border-radius:18px;background:#fffefa}
+.world-search-wrap{display:flex;gap:8px;min-width:0}
+.world-search-wrap input{width:100%;min-width:0;min-height:48px;padding:12px 15px;border:1px solid #cfd9cf;border-radius:12px;background:#fff;color:var(--mo-ink);font:inherit}
+.world-clear{min-width:46px;min-height:46px;border:1px solid #cfd9cf;border-radius:12px;background:#fff;color:var(--mo-ink);font-size:19px;cursor:pointer}
+.world-finder label{display:block;min-width:0}
+.world-finder label>span{display:block;margin:0 0 7px;color:#58665e;font-size:12px;font-weight:800;letter-spacing:.06em}
+.world-filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.world-filter{min-height:42px;padding:9px 13px;border:1px solid #d6dfd5;border-radius:999px;background:#fff;color:#425b49;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.world-filter[aria-pressed=true]{background:#405f48;border-color:#405f48;color:#fff}
+.world-results{grid-column:1/-1;margin:0;color:#58665e;font-size:13px;line-height:1.5}
+.world-empty{grid-column:1/-1;padding:26px;border:1px dashed #cbd6ca;border-radius:16px;color:#536258;text-align:center}
+.gift-feature{overflow:hidden;border-radius:26px}
+.gift-feature-art,.gift-feature-copy{min-width:0}
+.gift-feature-copy p,.gift-feature-copy li{line-height:1.75}
+.gift-feature-actions{align-items:stretch}
+.simple-origin{padding-inline:18px}
+.origin-card{max-width:820px;margin-inline:auto}
+.dedication-message{line-height:1.9;text-wrap:pretty}
+.footer-inner{width:min(100% - 36px,1160px)}
+.footer-social{display:flex;flex-wrap:wrap;gap:12px}
+.footer-social a{min-height:42px;display:inline-flex;align-items:center}
+.world-room{max-width:min(1080px,calc(100vw - 24px));max-height:calc(100svh - 24px);border:1px solid #dbe3da;border-radius:24px;overflow:auto}
+.world-room::backdrop{background:#15231dcc;backdrop-filter:blur(5px)}
+.room-content{max-height:none}
+.room-body{padding-inline:clamp(18px,4vw,48px)}
+.room-experience,.room-bridge,.room-value-gift,.room-complete{border-radius:18px}
+.room-close{position:sticky;top:10px;z-index:5}
+.experience-frame iframe,.video-screen iframe{max-width:100%}
+.experience-foot,.experience-footnote{line-height:1.6}
+.tv-catalog-search input,.world-finder input{font-size:16px}
+.room-share-link,.room-complete-link{min-height:46px}
+.mo-reading-progress{position:fixed;inset:0 0 auto;z-index:10040;height:3px;background:transparent;pointer-events:none}
+.mo-reading-progress span{display:block;width:100%;height:100%;background:#bd8a4e;transform:scaleX(0);transform-origin:left center;will-change:transform}
+.mo-tools{position:fixed;left:max(14px,env(safe-area-inset-left));right:auto;bottom:max(14px,env(safe-area-inset-bottom));z-index:10020;display:flex;align-items:center;gap:7px;padding:7px;border:1px solid #d9e1d7;border-radius:16px;background:#fffefa;box-shadow:0 10px 30px #15231d20}
+.mo-tools button{min-width:40px;min-height:40px;padding:7px 10px;border:1px solid #d8dfd6;border-radius:10px;background:#fff;color:#304637;font:750 13px/1 system-ui,sans-serif;cursor:pointer}
+.mo-tools button[aria-pressed=true]{background:#314d3c;color:#fff;border-color:#314d3c}
+.mo-tools .mo-top-button{font-size:18px}
+.mo-tools button:disabled{opacity:.45;cursor:not-allowed}
+body.mo-high-contrast{--mo-ink:#101b14;--mo-line:#6c7d70;background:#fff;color:#101b14}
+body.mo-high-contrast a{ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+body.mo-high-contrast .initiative-card,body.mo-high-contrast .world-finder,body.mo-high-contrast .gift-feature,body.mo-high-contrast .origin-card{border:2px solid #26392c!important;background:#fff!important;color:#101b14!important}
+body.mo-high-contrast .initiative-card p,body.mo-high-contrast .world-results,body.mo-high-contrast .gift-feature-copy p{color:#1d2b21!important}
+body.mo-high-contrast .world-filter{border:2px solid #26392c;color:#101b14}
+body.mo-high-contrast .world-filter[aria-pressed=true]{background:#142b1b;color:#fff}
+@media(max-width:900px){
+ .initiative-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .world-finder{grid-template-columns:1fr}
+ .world-filters{justify-content:flex-start}
+}
+@media(max-width:640px){
+ html{scroll-padding-top:82px}
+ .header-inner{align-items:center;flex-wrap:wrap;padding-block:8px}
+ .main-nav{width:100%;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;gap:8px;padding:2px 0 5px;scrollbar-width:thin}
+ .main-nav a{flex:none;padding-inline:11px;font-size:12px}
+ .institutional-hero{min-height:620px}
+ .ocarina-home-inner{width:calc(100% - 34px)}
+ .ocarina-home h1{font-size:clamp(44px,13vw,68px);line-height:.98}
+ .hero-actions{align-items:stretch;flex-direction:column}
+ .hero-actions a{width:100%}
+ .studio-inner{width:calc(100% - 32px)}
+ .section-wrap{width:calc(100% - 24px)}
+ .initiative-grid{grid-template-columns:1fr;gap:12px}
+ .initiative-card{min-height:0;display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:14px;padding:12px}
+ .initiative-image{grid-column:1;grid-row:1/4;width:104px;height:104px;border-radius:12px}
+ .initiative-category,.initiative-card strong,.initiative-card p,.card-action{grid-column:2}
+ .initiative-category{align-self:end;font-size:9px}
+ .initiative-card strong{font-size:18px}
+ .initiative-card p{margin:4px 0;font-size:13px}
+ .card-action{padding-top:3px;font-size:11px}
+ .world-finder{padding:14px}
+ .world-filters{gap:6px}
+ .world-filter{min-height:40px;padding:8px 11px}
+ .gift-feature{grid-template-columns:1fr}
+ .gift-feature-art{min-height:260px}
+ .gift-feature-copy{padding:24px 20px}
+ .gift-feature-actions{flex-direction:column}
+ .gift-feature-actions a{width:100%}
+ .footer-inner{width:calc(100% - 28px);grid-template-columns:1fr}
+ .world-room{width:calc(100vw - 12px);max-width:none;max-height:calc(100svh - 12px);border-radius:16px}
+ .room-body{padding:16px}
+ .room-hero{grid-template-columns:1fr}
+ .room-art{max-height:210px}
+ .mo-tools{left:8px;right:auto;bottom:max(8px,env(safe-area-inset-bottom));gap:4px;padding:5px;border-radius:13px}
+ .mo-tools button{min-width:36px;min-height:38px;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{
+ .site-header,.site-footer,.hero-actions,.world-finder,.mo-tools,.mo-reading-progress{display:none!important}
+ body{background:#fff!important}
+}
+
+/* ===== SOURCE paleta-territorio-427.css · cascade order preserved ===== */
+/* MULTIVERSO OCARINA · 4.27
+   Paleta TERRITORIO + CIELO DIGITAL.
+   Aplicación a la portada institucional; las salas conservan sus identidades propias. */
+:root{
+  --mo-earth-950:#302319;
+  --mo-earth-800:#4a3425;
+  --mo-earth-650:#76513a;
+  --mo-earth-500:#9a704f;
+  --mo-earth-300:#c8aa83;
+  --mo-earth-150:#e7d8bf;
+  --mo-sand-100:#f5f0e5;
+  --mo-sand-50:#fbf8f1;
+  --mo-night-950:#061522;
+  --mo-night-900:#0a2032;
+  --mo-night-800:#10334a;
+  --mo-night-700:#17465f;
+  --mo-sky-500:#78aebb;
+  --mo-sky-300:#b7d2d4;
+  --mo-night-text:#eaf0ed;
+  --mo-day-text:#34291f;
+  --mo-day-muted:#76695b;
+  --mo-day-line:#e3d8c6;
+  --mo-focus:#d0a66f;
+  color-scheme:light;
+}
+html{background:var(--mo-sand-100)}
+body{background:var(--mo-sand-100)!important;color:var(--mo-day-text)!important}
+::selection{background:#d9c09a;color:#2c2118}
+
+/* Navegación: papel cálido y tinta oscura. */
+.site-header{
+  background:rgba(248,244,234,.96)!important;
+  border-bottom:1px solid var(--mo-day-line)!important;
+  box-shadow:0 7px 24px rgba(54,39,24,.07)!important;
+}
+.identity strong{color:var(--mo-earth-950)!important}
+.identity small{color:var(--mo-day-muted)!important}
+.identity img{box-shadow:0 0 0 4px #e9dfce,0 5px 16px #30231920!important}
+.main-nav a{color:#65513e!important}
+.main-nav a:hover{color:var(--mo-night-700)!important}
+:where(a,button,input,textarea,select):focus-visible{
+  outline:3px solid var(--mo-focus)!important;
+  outline-offset:4px!important;
+}
+
+/* Portada: cielo nocturno, profundidad y señales de tecnología. */
+.presentation-section{
+  background:
+    radial-gradient(ellipse at 78% 8%,rgba(80,143,166,.22),transparent 34%),
+    radial-gradient(ellipse at 12% 88%,rgba(157,111,68,.18),transparent 36%),
+    linear-gradient(145deg,var(--mo-night-950) 0%,var(--mo-night-900) 52%,#102d40 100%)!important;
+  color:var(--mo-night-text)!important;
+}
+.ocarina-home{
+  background:
+    radial-gradient(ellipse at 78% 14%,rgba(101,174,192,.19),transparent 34%),
+    radial-gradient(ellipse at 18% 90%,rgba(196,154,105,.17),transparent 36%),
+    linear-gradient(145deg,#071a29 0%,#0b2639 58%,#10364a 100%)!important;
+  color:var(--mo-night-text)!important;
+}
+.ocarina-home:before,.ocarina-home:after{
+  border-color:rgba(194,218,215,.15)!important;
+}
+.ocarina-home:before{
+  box-shadow:0 0 0 54px rgba(183,210,212,.025),0 0 0 108px rgba(183,210,212,.018);
+}
+.ocarina-home-mark{
+  border:1px solid rgba(224,205,171,.58)!important;
+  background:#f5f0e5!important;
+  box-shadow:0 0 0 9px rgba(255,255,255,.045),0 24px 68px #0008,0 0 66px rgba(120,174,187,.22)!important;
+}
+.ocarina-home .eyebrow{
+  border-color:rgba(183,210,212,.34)!important;
+  background:rgba(183,210,212,.07)!important;
+  color:#e7e8dc!important;
+}
+.ocarina-home .eyebrow i{
+  background:var(--mo-earth-300)!important;
+  box-shadow:0 0 0 4px rgba(200,170,131,.18)!important;
+}
+.ocarina-home h1{color:#f8f4e9!important}
+.ocarina-home h1 em{color:#c7dfe0!important}
+.ocarina-home .hero-lead{color:#d1dfdf!important}
+.ocarina-home .button-primary{
+  background:linear-gradient(110deg,#d2b184,#b98d5d)!important;
+  border:1px solid #dfc39a!important;
+  color:#2c2118!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.3)!important;
+}
+.ocarina-home .button-primary:hover{background:#e0c69c!important}
+.ocarina-home .button-secondary{
+  background:rgba(8,28,42,.34)!important;
+  border:1px solid rgba(183,210,212,.48)!important;
+  color:#f1f2e9!important;
+}
+.home-signature{color:#b8cbca!important}
+.home-signature i{color:#d4b78c!important}
+
+/* Ocarina Producciones: continuidad visual entre paisaje y tecnología. */
+.studio-showcase{
+  background:
+    radial-gradient(ellipse at 92% 10%,rgba(88,151,168,.13),transparent 36%),
+    linear-gradient(180deg,#102d40 0%,#0a2032 100%)!important;
+  color:var(--mo-night-text)!important;
+}
+.studio-showcase:before{
+  background:linear-gradient(90deg,transparent,rgba(183,210,212,.035) 50%,transparent)!important;
+}
+.studio-kicker,.studio-note,.studio-index,.studio-footnote{color:#d2b184!important}
+.studio-brand .studio-wordmark{color:#f8f3e8!important}
+.studio-wordmark em{color:#c7dfe0!important}
+.studio-copy h2{color:#fff8eb!important}
+.studio-lead{color:#d0dddc!important}
+.studio-primary{
+  background:#c5a174!important;border-color:#dfc39a!important;color:#2d241b!important;
+}
+.studio-primary:hover{background:#dfc39a!important}
+.studio-secondary{
+  background:rgba(255,255,255,.04)!important;
+  border-color:rgba(183,210,212,.42)!important;color:#edf2ed!important;
+}
+.studio-manifesto{
+  border-color:rgba(183,210,212,.24)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025))!important;
+  box-shadow:0 25px 65px rgba(0,0,0,.25)!important;
+}
+.studio-orbit{border-color:#c7a77b88!important;color:#e2c79e!important}
+.studio-orbit:before,.studio-orbit:after{border-color:#b7d2d455!important}
+.studio-orbit span{background:#e8dfcd!important;color:#173246!important}
+.studio-principles>div{border-color:rgba(183,210,212,.17)!important}
+.studio-principles strong{color:#f4e8d4!important}
+.studio-principles span{color:#c8d8d8!important}
+
+/* Las nueve puertas: papel, arena y tinta color tierra. */
+.initiatives-section{
+  background:linear-gradient(180deg,#f5f0e5 0%,#eee6d7 100%)!important;
+  color:var(--mo-day-text)!important;
+}
+.initiatives-heading .section-kicker,.section-kicker{color:var(--mo-earth-650)!important}
+.section-heading h2,.initiatives-heading h2{color:var(--mo-earth-950)!important}
+.section-heading>p,.initiatives-heading>p{color:var(--mo-day-muted)!important}
+.initiative-card{
+  border:1px solid #dfd2bd!important;
+  background:linear-gradient(155deg,#fffdf8,#f4ecdf)!important;
+  color:var(--mo-earth-950)!important;
+  box-shadow:0 9px 28px rgba(62,43,27,.08)!important;
+}
+.initiative-card:hover{
+  border-color:#b99a70!important;
+  box-shadow:0 19px 40px rgba(62,43,27,.15)!important;
+}
+.initiative-image{background:#e8ddca!important}
+.initiative-category{color:var(--mo-earth-650)!important}
+.initiative-card>strong{color:#3d2b20!important}
+.initiative-card>p{color:#756858!important}
+.initiative-card .card-action{color:#17465f!important;border-color:#e6dac8!important}
+.initiatives-note{
+  border-left-color:#9a704f!important;
+  background:#e9dfce!important;
+  color:#5c4c3b!important;
+}
+
+/* Regalo local: cuaderno de papel, no tarjeta tecnológica. */
+.gift-rebuild{
+  border-color:#dfd2bd!important;
+  background:linear-gradient(145deg,#eee5d5,#f7f2e8)!important;
+  color:var(--mo-day-text)!important;
+  box-shadow:0 22px 60px rgba(62,43,27,.09)!important;
+}
+.gift-rebuild-kicker,.gift-feature-label{color:var(--mo-earth-650)!important}
+.gift-rebuild-intro h2,.gift-feature-copy h3{color:var(--mo-earth-950)!important}
+.gift-rebuild-intro p,.gift-feature-copy p,.gift-feature-copy li{color:#6f6253!important}
+.gift-feature{
+  border-color:#dfd2bd!important;
+  background:#fffdf8!important;
+  box-shadow:0 18px 46px rgba(62,43,27,.11)!important;
+}
+.gift-feature-art{
+  background:
+    radial-gradient(circle at 18% 18%,#e4d4b9,transparent 44%),
+    linear-gradient(145deg,#e8ddc9,#d9e2dc)!important;
+}
+.gift-cover{background:#f8f1e3!important;border-color:#c5ad8b!important;color:#4a3425!important}
+.gift-primary-action{background:#123b52!important;border-color:#123b52!important;color:#fff!important}
+.gift-primary-action:hover{background:#1a526b!important}
+.gift-secondary-action{border-color:#bda17b!important;background:#fbf8f1!important;color:#4a3425!important}
+.gift-feature-note,.gift-rebuild-credit{color:#82715e!important}
+
+/* Dedicatoria: noche serena con memoria de tierra. */
+.simple-origin{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(95,145,159,.20),transparent 43%),
+    linear-gradient(150deg,#0b2030,#102f40 68%,#17394a)!important;
+  color:#f5f0e5!important;
+}
+.simple-origin:before,.simple-origin:after{border-color:rgba(209,190,157,.18)!important}
+.origin-card{
+  border-color:rgba(210,177,132,.42)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035))!important;
+  color:#f5f0e5!important;
+  box-shadow:0 25px 70px rgba(0,0,0,.25)!important;
+}
+.origin-card .simple-eyebrow{color:#dfc39a!important}
+.dedication-portrait .portrait-halo{border-color:#d2b18488!important}
+.dedication-portrait img{border-color:rgba(245,240,229,.24)!important}
+.origin-card h2{color:#fff8eb!important}
+.origin-card .dedication-relation{color:#dfc39a!important}
+.dedication-message{color:#e0e6e1!important}
+.origin-card .dedication-signature{color:#fff8eb!important}
+.origin-card .dedication-signature span{color:#dfc39a!important}
+
+/* Cierre institucional: misma noche que la portada. */
+.site-footer{
+  background:#071a28!important;
+  border-top:1px solid rgba(183,210,212,.16)!important;
+  color:#e8eee8!important;
+}
+.footer-inner>div:first-child>strong{color:#f0dfc4!important}
+.footer-inner p,.footer-inner small{color:#b9c9c8!important}
+.footer-social a{color:#d6e3df!important;text-decoration-color:#9c815f!important}
+.footer-credit>span,.footer-credit>strong{color:#d6e3df!important}
+.footer-credit>a{color:#d5b78d!important}
+
+/* Herramientas de lectura y búsqueda en la misma familia cromática. */
+.world-finder{
+  border-color:#dfd2bd!important;
+  background:#fbf8f1!important;
+}
+.world-finder label>span,.world-results{color:#756858!important}
+.world-search-wrap input,.world-finder input{
+  border-color:#d8c9b3!important;background:#fffdf8!important;color:#34291f!important;
+}
+.world-filter{
+  border-color:#d6c5ad!important;background:#f8f2e7!important;color:#5f4935!important;
+}
+.world-filter[aria-pressed=true]{
+  background:#123b52!important;border-color:#123b52!important;color:#fff!important;
+}
+.world-clear{border-color:#d6c5ad!important;background:#fffdf8!important;color:#4a3425!important}
+.world-empty{border-color:#cdb99c!important;background:#fbf8f1!important;color:#65523e!important}
+.mo-tools{
+  border-color:#d9cbb7!important;background:#fbf8f1!important;
+  box-shadow:0 10px 30px rgba(48,35,25,.18)!important;
+}
+.mo-tools button{border-color:#d7c8b3!important;background:#fffdf8!important;color:#4a3425!important}
+.mo-tools button[aria-pressed=true]{background:#123b52!important;border-color:#123b52!important;color:#fff!important}
+.mo-reading-progress span{background:#c49b69!important}
+body.mo-high-contrast{background:#fff!important;color:#17120d!important}
+body.mo-high-contrast .initiative-card,body.mo-high-contrast .world-finder,
+body.mo-high-contrast .gift-feature,body.mo-high-contrast .origin-card{
+  border:2px solid #302319!important;background:#fff!important;color:#17120d!important;
+}
+@media(max-width:760px){
+  .site-header{background:rgba(248,244,234,.98)!important}
+  .main-nav a{color:#594631!important}
+  .presentation-section{background:linear-gradient(155deg,#071a29,#0e3044)!important}
+  .studio-showcase{background:linear-gradient(180deg,#103247,#091e2e)!important}
+  .initiatives-section{background:#f2eadc!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .initiative-card,.studio-actions a,.ocarina-home .hero-actions a{transition:none!important}
+}
+
+/* ===== SOURCE galeria-dedicatoria-428.css · cascade order preserved ===== */
+/* MULTIVERSO OCARINA · 4.28 · GALERÍA Y MEMORIA
+   Las puertas muestran una escena propia; la dedicatoria conserva el retrato original. */
+.initiatives-section{padding-top:clamp(58px,7vw,96px)!important;padding-bottom:clamp(62px,8vw,104px)!important}
+.initiative-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important}
+.initiative-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  min-width:0!important;min-height:390px!important;padding:0 0 22px!important;
+  overflow:hidden!important;border-radius:22px!important;
+  border:1px solid #d8c8b0!important;
+  background:linear-gradient(155deg,#fffdf8 0%,#f1e8d9 100%)!important;
+  text-align:left!important;
+  box-shadow:0 12px 32px rgba(48,35,25,.09)!important;
+}
+.initiative-card:focus-visible{outline:3px solid #17465f!important;outline-offset:4px!important}
+.initiative-image{
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+  object-fit:cover!important;margin:0 0 19px!important;
+  border-bottom:1px solid #d8c8b0!important;
+  background:#d9d0bf!important;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .35s!important;
+}
+.initiative-card:hover .initiative-image{transform:scale(1.025)!important;filter:saturate(1.08) contrast(1.02)!important}
+.initiative-category,.initiative-card>strong,.initiative-card>p,.initiative-card .card-action{
+  display:block!important;margin-left:22px!important;margin-right:22px!important;
+}
+.initiative-category{margin-bottom:8px!important;color:#806044!important;font-size:.61rem!important;font-weight:800!important;letter-spacing:.14em!important}
+.initiative-card>strong{margin-top:0!important;color:#38291f!important;font-size:1.25rem!important;line-height:1.2!important;letter-spacing:.015em!important}
+.initiative-card>p{flex:1!important;margin-top:9px!important;margin-bottom:18px!important;color:#716252!important;font-size:.88rem!important;line-height:1.65!important}
+.initiative-card .card-action{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;
+  margin-top:auto!important;padding-top:13px!important;border-top:1px solid #dfd3c1!important;
+  color:#17465f!important;font-size:.69rem!important;font-weight:850!important;letter-spacing:.1em!important;
+}
+.initiative-card .card-action i{font-style:normal!important;font-size:1rem!important}
+.initiative-card:hover{transform:translateY(-5px)!important;border-color:#b99870!important;box-shadow:0 22px 48px rgba(48,35,25,.16)!important}
+
+/* Dedicatoria: un pequeño espacio de memoria, no una tarjeta más del portal. */
+.simple-origin{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:clamp(66px,9vw,118px) 22px!important;
+  background:
+    radial-gradient(ellipse at 14% 20%,rgba(188,151,102,.17),transparent 34%),
+    radial-gradient(ellipse at 86% 78%,rgba(106,164,177,.17),transparent 38%),
+    linear-gradient(145deg,#071a29 0%,#0d2a3d 56%,#15394b 100%)!important;
+}
+.simple-origin:before,.simple-origin:after{
+  content:""!important;position:absolute!important;z-index:-1!important;pointer-events:none!important;
+  border:1px solid rgba(216,194,158,.15)!important;border-radius:50%!important;
+}
+.simple-origin:before{width:min(76vw,820px)!important;aspect-ratio:1!important;left:-28vw!important;top:-42%!important;box-shadow:0 0 0 28px #ffffff04,0 0 0 72px #ffffff03!important}
+.simple-origin:after{width:min(58vw,640px)!important;aspect-ratio:1!important;right:-22vw!important;bottom:-48%!important}
+.origin-card{
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(220px,.78fr) minmax(0,1.35fr)!important;
+  grid-template-rows:auto auto auto 1fr auto!important;
+  align-items:center!important;column-gap:clamp(30px,6vw,76px)!important;
+  row-gap:13px!important;width:min(100%,1040px)!important;max-width:1040px!important;
+  margin:0 auto!important;padding:clamp(30px,5vw,66px)!important;
+  overflow:hidden!important;border:1px solid rgba(218,190,148,.38)!important;
+  border-radius:30px!important;
+  background:linear-gradient(145deg,rgba(255,252,242,.105),rgba(255,252,242,.035))!important;
+  box-shadow:0 32px 90px rgba(0,0,0,.3)!important;
+  backdrop-filter:blur(12px)!important;
+}
+.origin-card:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,#d5b78b,#7eabb2 52%,transparent);
+}
+.origin-card .simple-eyebrow{
+  grid-column:1/-1!important;justify-self:start!important;
+  color:#d7bb91!important;font-size:.65rem!important;font-weight:850!important;letter-spacing:.2em!important;
+}
+.dedication-portrait{
+  grid-column:1!important;grid-row:2/6!important;
+  position:relative!important;display:grid!important;place-items:center!important;
+  width:100%!important;max-width:300px!important;aspect-ratio:4/5!important;height:auto!important;
+  margin:10px auto 0!important;padding:13px!important;
+  border:1px solid rgba(222,199,164,.6)!important;border-radius:180px 180px 22px 22px!important;
+  background:linear-gradient(155deg,#e9ddc8,#b6c4b4)!important;
+  box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 0 0 5px rgba(255,255,255,.24)!important;
+}
+.dedication-portrait:after{
+  content:"";position:absolute;inset:23px;border:1px solid rgba(80,64,43,.3);
+  border-radius:160px 160px 13px 13px;pointer-events:none;
+}
+.dedication-portrait .portrait-halo{
+  position:absolute!important;inset:-17px!important;border:1px solid rgba(213,183,139,.32)!important;
+  border-radius:190px 190px 28px 28px!important;
+}
+.dedication-portrait img{
+  position:relative!important;z-index:1!important;display:block!important;
+  width:100%!important;height:100%!important;max-height:390px!important;
+  object-fit:cover!important;object-position:center 34%!important;
+  border:5px solid rgba(250,244,230,.82)!important;
+  border-radius:160px 160px 14px 14px!important;
+  filter:saturate(.88) contrast(1.02)!important;
+}
+.origin-card h2{
+  grid-column:2!important;grid-row:2!important;max-width:none!important;
+  margin:0!important;color:#fff8eb!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(2.35rem,4.6vw,4.25rem)!important;font-weight:500!important;
+  line-height:1.02!important;letter-spacing:-.055em!important;
+}
+.origin-card h2:after{width:66px!important;margin-top:17px!important;background:linear-gradient(90deg,#d3b184,#79aab3)!important}
+.origin-card .dedication-relation{
+  grid-column:2!important;grid-row:3!important;margin:0!important;
+  color:#d9bd93!important;font-size:.95rem!important;letter-spacing:.035em!important;
+}
+.dedication-message{
+  grid-column:2!important;grid-row:4!important;align-self:start!important;
+  margin:14px 0 8px!important;padding:22px 25px!important;
+  border-left:2px solid #c6a477!important;
+  background:rgba(4,18,29,.28)!important;
+  color:#e5e9e2!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(1rem,1.35vw,1.13rem)!important;
+  line-height:1.95!important;font-style:normal!important;
+}
+.origin-card .dedication-signature{
+  grid-column:2!important;grid-row:5!important;justify-self:end!important;
+  margin:10px 0 0!important;color:#fff8eb!important;
+  font-family:Georgia,"Times New Roman",serif!important;font-size:1.25rem!important;
+}
+.origin-card .dedication-signature span{color:#d7bb91!important;font-family:system-ui,sans-serif!important;font-size:.72rem!important;letter-spacing:.08em!important}
+
+/* Respaldo visual cuando el retrato tarda o no puede cargarse. */
+.dedication-portrait img{background:#d8c7a8!important}
+@media(max-width:850px){
+ .initiative-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+ .initiative-card{min-height:365px!important}
+ .origin-card{grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr)!important;column-gap:28px!important;padding:30px!important}
+ .dedication-portrait{max-width:240px!important}
+}
+@media(max-width:560px){
+ .initiative-grid{grid-template-columns:1fr!important;gap:15px!important}
+ .initiative-card{min-height:0!important;border-radius:18px!important}
+ .initiative-image{aspect-ratio:16/8.5!important;margin-bottom:15px!important}
+ .initiative-category,.initiative-card>strong,.initiative-card>p,.initiative-card .card-action{margin-left:17px!important;margin-right:17px!important}
+ .initiative-card>strong{font-size:1.16rem!important}
+ .initiative-card>p{font-size:.85rem!important;margin-bottom:15px!important}
+ .initiative-card .card-action{margin-bottom:0!important}
+ .origin-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:13px!important;padding:27px 21px!important;border-radius:23px!important;
+ }
+ .origin-card .simple-eyebrow{align-self:center!important;text-align:center!important}
+ .dedication-portrait{width:min(74%,245px)!important;max-width:245px!important;margin:13px auto 16px!important}
+ .origin-card h2{text-align:center!important;font-size:clamp(2.35rem,10vw,3.2rem)!important}
+ .origin-card h2:after{margin-left:auto!important;margin-right:auto!important}
+ .origin-card .dedication-relation{text-align:center!important;font-size:.88rem!important}
+ .dedication-message{margin:9px 0 0!important;padding:19px!important;font-size:1rem!important;line-height:1.82!important}
+ .origin-card .dedication-signature{align-self:flex-end!important;margin-top:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.initiative-image{transition:none!important}}
+
+/* Salidas alternativas claras para radio y enlaces de escucha. */
+.radio-player-fallback,.radio-float-fallback{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;margin:10px auto 0!important;padding:10px 15px!important;
+  border:1px solid #c5a174!important;border-radius:999px!important;
+  background:#f7f0e3!important;color:#123b52!important;
+  font:800 .76rem/1.35 system-ui,sans-serif!important;text-decoration:none!important;
+}
+.radio-player-fallback:hover,.radio-float-fallback:hover{background:#e9d7b9!important}
+.radio-player-fallback[hidden],.radio-float-fallback[hidden]{display:none!important}
+.radio-float-fallback{margin:7px 0 0!important;font-size:.7rem!important}
+
+.video-open-fallback{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:100%!important;margin:12px 0 18px!important;
+  padding:10px 15px!important;border:1px solid #c5a174!important;border-radius:999px!important;
+  background:#f7f0e3!important;color:#123b52!important;
+  font:800 .76rem/1.35 system-ui,sans-serif!important;text-decoration:none!important;
+}
+.video-open-fallback:hover{background:#e9d7b9!important}
+
+/* 4.29 · Créditos discretos para las fotografías públicas referenciales. */
+.photo-credits{max-width:1040px;margin:18px auto 4px;padding:13px 16px;border-top:1px solid #d8c8b0;color:#746452;font-size:.72rem;line-height:1.7;text-align:center}
+.photo-credits>span{display:block;margin-bottom:4px;color:#806044;font-size:.62rem;font-weight:850;letter-spacing:.14em}
+.photo-credits p{margin:0}.photo-credits a{color:#17465f;text-decoration:underline;text-underline-offset:2px}
+
+/* ===== SOURCE experiencia-mundos-500.css · cascade order preserved ===== */
+/* MULTIVERSO OCARINA · 5.0 · IDENTIDAD VISUAL PROPIA PARA CADA MUNDO
+   Las nueve salas comparten orientación y accesibilidad, no una estética repetida. */
+.world-room{
+ --room-bg:#f6f0e5;--room-paper:#fffaf1;--room-ink:#3c342b;--room-muted:#756b5d;--room-accent:#b08a58;--room-deep:#4e3b29;
+ width:min(1160px,calc(100% - 24px));max-width:1160px;max-height:min(96dvh,1160px);
+ border:1px solid color-mix(in srgb,var(--room-accent),transparent 48%);
+ border-radius:30px;background:var(--room-bg);color:var(--room-ink);
+ box-shadow:0 36px 120px #07131e75;overflow:hidden;
+}
+.world-room .room-content{max-height:min(96dvh,1160px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.world-room .room-hero{
+ position:relative;isolation:isolate;display:grid;
+ grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);
+ align-items:center;gap:clamp(22px,4vw,56px);
+ min-height:350px;padding:clamp(26px,4.5vw,56px);
+ overflow:hidden;background:linear-gradient(125deg,var(--room-bg),var(--room-paper));
+}
+.world-room .room-hero:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.45;background:radial-gradient(ellipse at 10% 12%,color-mix(in srgb,var(--room-accent),transparent 72%),transparent 44%),radial-gradient(ellipse at 88% 92%,color-mix(in srgb,var(--room-accent),transparent 84%),transparent 42%)}
+.world-room .room-art{
+ position:relative;isolation:isolate;display:block;width:100%;height:clamp(230px,29vw,340px);
+ max-width:none;margin:0;overflow:hidden;aspect-ratio:1.45;
+ border:1px solid color-mix(in srgb,var(--room-accent),transparent 45%);
+ border-radius:22px 58px 22px 58px;background:var(--room-deep);
+ box-shadow:0 24px 56px color-mix(in srgb,var(--room-deep),transparent 72%);
+}
+.world-room .room-world-image{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1!important;mix-blend-mode:normal!important;filter:saturate(.94) contrast(1.03)}
+.world-room .room-art:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,#06131b05 42%,#06131b9c 100%)}
+.world-room .room-photo-tag,.world-room .room-photo-credit{position:absolute;z-index:2;color:#fff;text-decoration:none}
+.world-room .room-photo-tag{top:14px;left:14px;padding:7px 10px;border:1px solid #ffffff8a;border-radius:999px;background:#07131c99;font-size:.55rem;font-weight:900;letter-spacing:.13em}
+.world-room .room-photo-credit{right:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 9px;border-radius:7px;background:#07131ccc;font-size:.62rem;font-weight:750}
+.world-room .room-photo-credit:hover{text-decoration:underline;text-underline-offset:3px}
+.world-room .room-heading{position:relative;z-index:2;min-width:0;padding:8px 0}
+.world-room .room-universe{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:7px 11px;border:1px solid color-mix(in srgb,var(--room-accent),transparent 55%);border-radius:999px;background:color-mix(in srgb,var(--room-paper),transparent 8%);color:var(--room-muted);font-size:.58rem;font-weight:950;letter-spacing:.15em}
+.world-room .room-kicker{display:block;color:var(--room-accent);font-size:.65rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.world-room .room-index{display:block;margin-top:13px;color:var(--room-muted);font-size:.58rem;font-weight:900;letter-spacing:.16em}
+.world-room .room-heading h2{margin:9px 0 7px;color:var(--room-deep);font:clamp(2.8rem,6vw,5.25rem)/.91 Georgia,"Times New Roman",serif;letter-spacing:-.065em;text-wrap:balance}
+.world-room .room-kind{display:inline-block;margin:0 0 13px;padding:5px 9px;border-radius:5px;background:color-mix(in srgb,var(--room-accent),transparent 88%);color:var(--room-deep);font-size:.62rem;font-weight:850;letter-spacing:.07em}
+.world-room .room-headline{max-width:500px;margin:0;color:var(--room-ink);font-size:clamp(1rem,1.6vw,1.2rem);font-weight:650;line-height:1.55;text-wrap:balance}
+.world-room .room-body{padding:clamp(22px,3.5vw,42px) clamp(18px,4.5vw,56px) 46px}
+.world-room .room-experience{border-color:color-mix(in srgb,var(--room-accent),transparent 64%);border-radius:24px;background:var(--room-paper);box-shadow:0 18px 48px color-mix(in srgb,var(--room-deep),transparent 93%)}
+.world-room .room-bridge,.world-room .room-value-gift{border-color:color-mix(in srgb,var(--room-accent),transparent 68%);border-radius:22px;background:var(--room-paper)}
+.world-room .room-complete{border-color:color-mix(in srgb,var(--room-accent),transparent 55%);border-radius:22px;background:linear-gradient(125deg,color-mix(in srgb,var(--room-accent),var(--room-paper) 88%),var(--room-paper))}
+.world-room .room-complete-link{min-height:50px;padding:13px 20px;background:var(--room-deep);color:var(--room-bg);border-color:var(--room-deep)}
+.world-room .room-close-form{position:sticky;top:0;z-index:30;display:flex;justify-content:flex-end;height:0;padding:10px 12px 0;pointer-events:none}
+.world-room .room-close{pointer-events:auto;width:46px;height:46px;border:1px solid #ffffffa8;border-radius:50%;background:#10202c;color:#fff;font-size:1.7rem;box-shadow:0 6px 20px #0003}
+.world-room .room-close:focus-visible,.world-room button:focus-visible,.world-room a:focus-visible{outline:3px solid var(--room-accent);outline-offset:3px}
+.world-room .room-photo-credit,.world-room .room-bridge-links a,.world-room .room-complete-link,.world-room .room-share-link{min-height:44px}
+.world-room .room-bridge-next{min-height:62px}
+.world-room .experience-frame,.world-room .quiz-inline-frame,.world-room .hub-inline-frame,.world-room .zero-inline-frame{border-radius:18px}
+.world-room .video-screen{border-radius:20px;overflow:hidden}
+.world-room .room-bridge-head h3,.world-room .value-gift-copy h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+.world-room .room-bridge-head p,.world-room .value-gift-copy p{line-height:1.72}
+.world-room .room-bridge-links a{border-radius:12px}
+.world-room .room-share-link{border-radius:12px}
+
+/* 01 · LIBRITO — papel, archivo, estantería y lectura pausada. */
+.world-room.theme-library{--room-bg:#eee3ce;--room-paper:#fff9ec;--room-ink:#473a2b;--room-muted:#77664f;--room-accent:#a77a43;--room-deep:#49351f}
+.world-room.theme-library .room-hero{background:repeating-linear-gradient(90deg,#a77a4308 0 25px,transparent 26px 50px),linear-gradient(120deg,#e8d8b9,#fff8e9)}
+.world-room.theme-library .room-art{border-radius:12px 42px 12px 42px;border:7px solid #f6ead2;box-shadow:0 20px 0 -12px #a77a4355,0 26px 55px #4a341f2c}
+.world-room.theme-library .room-heading h2,.world-room.theme-library .library-intro h3{font-family:Georgia,"Times New Roman",serif}
+.world-room.theme-library .room-experience{background:repeating-linear-gradient(0deg,#fffaf0,#fffaf0 31px,#eee2cd 32px);border-radius:12px}
+.world-room.theme-library .library-open-note{border-left:4px solid #a77a43}
+
+/* 02 · OCARINA TV — sala oscura, fotogramas y acento cinematográfico. */
+.world-room.theme-cinema{--room-bg:#11191e;--room-paper:#202b31;--room-ink:#f5eee3;--room-muted:#c5b8a6;--room-accent:#e0a75e;--room-deep:#f7d5a4;background:#11191e;color:#f5eee3}
+.world-room.theme-cinema .room-hero{background:linear-gradient(110deg,#10171d,#26333a)}
+.world-room.theme-cinema .room-hero:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.22;background:repeating-linear-gradient(90deg,transparent 0 11%,#fff 11.1% 11.18%,transparent 11.3% 22%)}
+.world-room.theme-cinema .room-art{border:1px solid #e0a75e88;border-radius:8px;box-shadow:0 0 0 8px #ffffff08,0 24px 65px #0009}
+.world-room.theme-cinema .room-world-image{filter:saturate(.72) contrast(1.12)}
+.world-room.theme-cinema .room-heading h2{color:#fff1dc}
+.world-room.theme-cinema .room-universe,.world-room.theme-cinema .room-kind{background:#ffffff10;color:#f7d5a4}
+.world-room.theme-cinema .room-headline{color:#e7ddd0}
+.world-room.theme-cinema .room-experience,.world-room.theme-cinema .room-bridge,.world-room.theme-cinema .room-value-gift,.world-room.theme-cinema .room-complete{background:#202b31;border-color:#665844}
+.world-room.theme-cinema .room-complete-copy h3,.world-room.theme-cinema .room-bridge-head h3,.world-room.theme-cinema .value-gift-copy h3{color:#f7d5a4}
+.world-room.theme-cinema .room-complete-link,.world-room.theme-cinema .room-bridge-next{background:#e0a75e;color:#171c20;border-color:#e0a75e}
+
+/* 03 · OCARINA WILD — atlas botánico, verdes y formas orgánicas. */
+.world-room.theme-wild{--room-bg:#e7efe0;--room-paper:#f7faef;--room-ink:#263e2d;--room-muted:#637864;--room-accent:#668e50;--room-deep:#294a31}
+.world-room.theme-wild .room-hero{background:radial-gradient(ellipse at 5% 95%,#89a96a55,transparent 42%),linear-gradient(125deg,#dce9d3,#f6f7e9)}
+.world-room.theme-wild .room-art{border-radius:48% 48% 18px 18px;border:5px solid #f8f7eb;box-shadow:0 0 0 1px #64864d,0 22px 54px #2c4d302b}
+.world-room.theme-wild .room-art:after{background:linear-gradient(180deg,#10241405 40%,#102414a8)}
+.world-room.theme-wild .room-heading h2{font-family:Georgia,"Times New Roman",serif}
+.world-room.theme-wild .room-experience{background:linear-gradient(145deg,#f8faef,#e9f0df);border-radius:28px 12px 28px 12px}
+.world-room.theme-wild .room-bridge,.world-room.theme-wild .room-value-gift{border-radius:12px 26px 12px 26px}
+
+/* 04 · ¿SABÍAS QUE? — aprendizaje luminoso, tarjetas y curiosidad. */
+.world-room.theme-curiosity{--room-bg:#fff0c9;--room-paper:#fffaf0;--room-ink:#493c30;--room-muted:#806d56;--room-accent:#d28a38;--room-deep:#744b20}
+.world-room.theme-curiosity .room-hero{background:radial-gradient(circle at 86% 14%,#f1c85d66 0 8%,transparent 8.5%),radial-gradient(circle at 8% 85%,#e7a5a766 0 10%,transparent 10.5%),linear-gradient(125deg,#ffedbd,#fff8e9)}
+.world-room.theme-curiosity .room-art{border-radius:28px 28px 68px 28px;border:5px solid #fffaf0;transform:rotate(-1deg);box-shadow:0 18px 45px #8b642c2b}
+.world-room.theme-curiosity .room-heading h2{font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;font-weight:950;letter-spacing:-.07em}
+.world-room.theme-curiosity .room-index{color:#a86c2c}
+.world-room.theme-curiosity .room-experience{border:2px solid #e8c36f;background:#fffdf5;border-radius:26px}
+.world-room.theme-curiosity .quiz-universe-stamp{box-shadow:0 9px 0 #e6c56b}
+
+/* 05 · CHAÑAR HUB — mapa de conexiones, rutas y puntos de referencia. */
+.world-room.theme-hub{--room-bg:#e0eff0;--room-paper:#f7fcfc;--room-ink:#254a53;--room-muted:#64838b;--room-accent:#4b929d;--room-deep:#20515d}
+.world-room.theme-hub .room-hero{background-image:linear-gradient(#4b929d12 1px,transparent 1px),linear-gradient(90deg,#4b929d12 1px,transparent 1px),linear-gradient(130deg,#d6e9eb,#f6fbf9);background-size:28px 28px,28px 28px,auto}
+.world-room.theme-hub .room-art{border-radius:26px 58px 26px 58px;border:2px solid #6ba7ae;box-shadow:0 0 0 8px #ffffff77,0 20px 48px #24515b2b}
+.world-room.theme-hub .room-art:after{background:linear-gradient(180deg,#0d2a3210 35%,#0d2a328e)}
+.world-room.theme-hub .room-experience{background-image:linear-gradient(#4b929d0b 1px,transparent 1px),linear-gradient(90deg,#4b929d0b 1px,transparent 1px);background-size:24px 24px;background-color:#f8fcfc}
+.world-room.theme-hub .hub-map-mark{border-radius:50%;box-shadow:0 0 0 9px #4b929d1c}
+
+/* 06 · CÓDIGO CERO — orientación inmediata, alto contraste y serenidad. */
+.world-room.theme-safety{--room-bg:#081c1c;--room-paper:#102c2b;--room-ink:#f7fff8;--room-muted:#d0e0d7;--room-accent:#ffdb73;--room-deep:#fff4d0;background:#081c1c;color:#f7fff8}
+.world-room.theme-safety .room-hero{background:linear-gradient(125deg,#071918,#123b37)}
+.world-room.theme-safety .room-art{border:2px solid #ffdb73;border-radius:24px 24px 24px 5px;box-shadow:0 0 0 7px #ffdb731c,0 24px 55px #0008}
+.world-room.theme-safety .room-heading h2{color:#fff4d0}
+.world-room.theme-safety .room-universe,.world-room.theme-safety .room-kind{background:#ffffff12;color:#ffdb73}
+.world-room.theme-safety .room-headline{color:#e4f0e8}
+.world-room.theme-safety .room-experience,.world-room.theme-safety .room-bridge,.world-room.theme-safety .room-value-gift,.world-room.theme-safety .room-complete{background:#102c2b;border-color:#55756c}
+.world-room.theme-safety .room-bridge-head h3,.world-room.theme-safety .value-gift-copy h3,.world-room.theme-safety .room-complete-copy h3{color:#ffdb73}
+.world-room.theme-safety .room-complete-link,.world-room.theme-safety .room-bridge-next{background:#ffdb73;color:#10211e;border-color:#ffdb73}
+.world-room.theme-safety .value-emergency-grid a{background:#193c38;border:2px solid #87aa9a;color:#fff}
+.world-room.theme-safety .value-emergency-grid a b{color:#ffdb73}
+
+/* 07 · YOUTUBE — canal, pantalla y señal de video. */
+.world-room.theme-channel{--room-bg:#1a1719;--room-paper:#292326;--room-ink:#fff7f4;--room-muted:#d3c2c0;--room-accent:#f05a50;--room-deep:#fff1ed;background:#1a1719;color:#fff7f4}
+.world-room.theme-channel .room-hero{background:radial-gradient(ellipse at 90% 12%,#ef514a35,transparent 36%),linear-gradient(125deg,#171517,#342326)}
+.world-room.theme-channel .room-art{border-radius:20px;border:1px solid #f05a50;box-shadow:0 0 0 7px #f05a5018,0 24px 55px #0008}
+.world-room.theme-channel .room-heading h2{color:#fff}
+.world-room.theme-channel .room-universe,.world-room.theme-channel .room-kind{background:#ffffff10;color:#ff8d84}
+.world-room.theme-channel .room-headline{color:#eee0dc}
+.world-room.theme-channel .room-experience,.world-room.theme-channel .room-bridge,.world-room.theme-channel .room-value-gift,.world-room.theme-channel .room-complete{background:#292326;border-color:#654448}
+.world-room.theme-channel .room-complete-copy h3,.world-room.theme-channel .room-bridge-head h3{color:#ff8d84}
+.world-room.theme-channel .room-complete-link,.world-room.theme-channel .room-bridge-next{background:#f05a50;color:#fff;border-color:#f05a50}
+
+/* 08 · RADIO ONLINE — estudio nocturno, dial y ámbar. */
+.world-room.theme-radio{--room-bg:#101d2b;--room-paper:#192b3a;--room-ink:#f6f0e5;--room-muted:#c3c2b6;--room-accent:#e3b365;--room-deep:#f5d69c;background:#101d2b;color:#f6f0e5}
+.world-room.theme-radio .room-hero{background:repeating-radial-gradient(ellipse at 18% 65%,transparent 0 22px,#e3b36510 23px 24px),linear-gradient(125deg,#101d2b,#26394a)}
+.world-room.theme-radio .room-art{border-radius:50%;border:2px solid #e3b365;box-shadow:0 0 0 10px #e3b36516,0 24px 55px #0007}
+.world-room.theme-radio .room-art:after{border-radius:50%;background:linear-gradient(180deg,#0a152000 35%,#0a1520a8)}
+.world-room.theme-radio .room-heading h2{color:#f8e6c2}
+.world-room.theme-radio .room-universe,.world-room.theme-radio .room-kind{background:#ffffff10;color:#f2c97d}
+.world-room.theme-radio .room-headline{color:#e7e2d7}
+.world-room.theme-radio .room-experience,.world-room.theme-radio .room-bridge,.world-room.theme-radio .room-value-gift,.world-room.theme-radio .room-complete{background:#192b3a;border-color:#6b5b42}
+.world-room.theme-radio .room-complete-copy h3,.world-room.theme-radio .room-bridge-head h3{color:#f2c97d}
+.world-room.theme-radio .room-complete-link,.world-room.theme-radio .room-bridge-next{background:#e3b365;color:#18202a;border-color:#e3b365}
+
+/* 09 · OCARINA SOCIAL — galería editorial, comunidad y tonos ciruela. */
+.world-room.theme-social{--room-bg:#f0e8f4;--room-paper:#fffaff;--room-ink:#4b3d55;--room-muted:#7f7189;--room-accent:#a879b5;--room-deep:#513d61}
+.world-room.theme-social .room-hero{background:radial-gradient(circle at 88% 15%,#e3a9c866 0 10%,transparent 10.5%),radial-gradient(circle at 12% 88%,#a8c9d366 0 12%,transparent 12.5%),linear-gradient(125deg,#e9dff0,#fff8fc)}
+.world-room.theme-social .room-art{border-radius:30px 30px 90px 30px;border:5px solid #fffaff;box-shadow:0 0 0 1px #a879b5,0 22px 52px #513d6124}
+.world-room.theme-social .room-art:after{background:linear-gradient(180deg,#26132d00 38%,#26132d99)}
+.world-room.theme-social .room-experience{border-radius:28px;background:linear-gradient(145deg,#fffaff,#f4eaf7)}
+.world-room.theme-social .social-platform-card{border-radius:22px;overflow:hidden}
+.world-room.theme-social .room-bridge,.world-room.theme-social .room-value-gift{border-radius:28px 12px 28px 12px}
+
+/* Adaptación móvil y movimiento accesible. */
+@media(max-width:760px){
+ .world-room{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+ .world-room .room-content{max-height:100dvh}
+ .world-room .room-hero{grid-template-columns:1fr;gap:17px;min-height:0;padding:68px 18px 24px}
+ .world-room .room-art{height:clamp(190px,54vw,260px);width:100%;max-width:none;aspect-ratio:1.65;margin:0 auto;border-radius:20px}
+ .world-room.theme-wild .room-art,.world-room.theme-radio .room-art{width:min(100%,310px);height:240px;aspect-ratio:1}
+ .world-room .room-heading{text-align:left;padding:5px 2px 0}
+ .world-room .room-heading h2{font-size:clamp(2.5rem,12vw,4.1rem)}
+ .world-room .room-headline{margin:0}
+ .world-room .room-body{padding:18px 14px max(30px,env(safe-area-inset-bottom))}
+ .world-room .room-close-form{position:fixed;top:0;right:0;left:0;padding:9px 12px 0;height:0}
+ .world-room .room-close{width:48px;height:48px}
+ .world-room .room-complete{align-items:stretch;flex-direction:column}
+ .world-room .room-complete-link{width:100%}
+ .world-room .room-photo-tag{top:10px;left:10px}
+ .world-room .room-photo-credit{right:8px;bottom:8px}
+}
+@media(max-width:390px){
+ .world-room .room-hero{padding-inline:14px}
+ .world-room .room-body{padding-inline:10px}
+ .world-room .room-art{height:185px}
+ .world-room .room-photo-tag{font-size:.49rem}
+ .world-room .room-photo-credit{font-size:.56rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-room,.world-room *,.world-room *:before,.world-room *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ===== SOURCE dedicatoria-legible-510.css · cascade order preserved ===== */
+/* MULTIVERSO OCARINA · 5.1 · DEDICATORIA LEGIBLE
+   Prioridad: lectura cómoda, contraste alto y ritmo claro en cualquier pantalla. */
+.simple-origin .origin-card .dedication-message{
+  align-self:start!important;
+  width:100%!important;
+  max-width:680px!important;
+  margin:16px 0 10px!important;
+  padding:clamp(20px,2.8vw,30px)!important;
+  border:1px solid rgba(220,198,164,.24)!important;
+  border-left:4px solid #dfbd89!important;
+  border-radius:0 16px 16px 0!important;
+  background:rgba(3,15,25,.68)!important;
+  color:#fffdf7!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(1.08rem,1.55vw,1.2rem)!important;
+  font-weight:400!important;
+  line-height:1.82!important;
+  letter-spacing:.005em!important;
+  text-align:left!important;
+  text-wrap:pretty;
+  overflow-wrap:break-word!important;
+}
+.simple-origin .origin-card .dedication-message p{margin:0!important}
+.simple-origin .origin-card .dedication-message p+p{margin-top:1.05em!important}
+.simple-origin .origin-card .dedication-relation{
+  font-size:1rem!important;
+  line-height:1.6!important;
+}
+.simple-origin .origin-card h2{
+  line-height:1.12!important;
+  letter-spacing:-.025em!important;
+}
+.simple-origin .origin-card .dedication-signature{
+  font-size:1.3rem!important;
+  line-height:1.55!important;
+}
+@media(max-width:560px){
+  .simple-origin{padding:42px 14px!important}
+  .simple-origin .origin-card{gap:15px!important;padding:25px 18px 27px!important}
+  .simple-origin .origin-card .dedication-message{
+    width:100%!important;
+    margin:8px 0 0!important;
+    padding:19px 17px!important;
+    border-left-width:4px!important;
+    font-size:1.06rem!important;
+    line-height:1.78!important;
+  }
+  .simple-origin .origin-card .dedication-relation{font-size:.95rem!important}
+}
