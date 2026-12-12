@@ -2197,7 +2197,7 @@ body.mo-high-contrast .gift-feature,body.mo-high-contrast .origin-card{
  padding:10px clamp(14px,3vw,26px);background:color-mix(in srgb,var(--room-paper),transparent 5%);
  border-bottom:1px solid color-mix(in srgb,var(--room-accent),transparent 76%);backdrop-filter:blur(14px);
 }
-.world-room .room-navigation button{min-height:42px;border:1px solid color-mix(in srgb,var(--room-accent),transparent 62%);border-radius:12px;background:var(--room-paper);color:var(--room-ink);font:700 .78rem/1.2 inherit;cursor:pointer;padding:9px 13px;transition:background .18s,transform .18s,border-color .18s}
+.world-room .room-navigation button{min-height:42px;border:1px solid color-mix(in srgb,var(--room-accent),transparent 62%);border-radius:12px;background:var(--room-paper);color:var(--room-ink);font-family:inherit;font-size:.78rem;font-weight:700;line-height:1.2;cursor:pointer;padding:9px 13px;transition:background .18s,transform .18s,border-color .18s}
 .world-room .room-navigation button:hover:not(:disabled){background:color-mix(in srgb,var(--room-accent),var(--room-paper) 15%);transform:translateY(-1px)}
 .world-room .room-navigation button:focus-visible{outline:3px solid var(--room-accent);outline-offset:3px}
 .world-room .room-navigation button:disabled{opacity:.32;cursor:not-allowed}
