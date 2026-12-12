@@ -183,6 +183,15 @@ d.setAttribute("aria-labelledby","roomTitle");d.setAttribute("aria-describedby",
 const photoCredit=roomPhotoCredits[project.name]||{name:"Ocarina Producciones",url:"https://unsplash.com/license"};
 content.innerHTML='<div class="room-hero"><div class="room-art"><img class="room-world-image" src="'+esc(project.image)+'" alt="Fotografía referencial para '+esc(project.name)+'" loading="eager" decoding="async"><span class="room-photo-tag">FOTOGRAFÍA REFERENCIAL</span><a class="room-photo-credit" href="'+esc(photoCredit.url)+'" target="_blank" rel="noopener noreferrer">Foto: '+esc(photoCredit.name)+' ↗</a></div><div class="room-heading"><span class="room-universe">UNIVERSO OCARINA</span><span class="room-kicker">'+esc(room.kicker)+'</span><span class="room-index">MUNDO '+esc(project.number||"—")+' / 09</span><h2 id="roomTitle">'+esc(project.name)+'</h2><span class="room-kind">'+esc(project.kind||"Proyecto")+'</span><p class="room-headline" id="roomHeadline">'+esc(room.headline)+'</p></div></div><div class="room-body">'+roomExperience+roomToolkitMarkup+worldBridgeMarkup+valueGuideMarkup+'<section class="room-complete" aria-label="Proyecto completo: '+esc(project.name)+'"><div class="room-complete-copy"><span>SEGUÍ EXPLORANDO</span><h3>Conocé el proyecto completo.</h3><button class="room-share-link" id="roomShareButton" type="button">Compartir esta iniciativa <span aria-hidden="true">↗</span></button><span class="room-share-status" id="roomShareStatus" role="status" aria-live="polite"></span></div><a class="room-complete-link" href="'+esc(project.url)+'" target="_blank" rel="noopener noreferrer">Abrir proyecto completo <span aria-hidden="true">↗</span></a></section></div>';
 content.addEventListener("click",event=>{const trigger=event.target.closest("[data-room-open]");if(!trigger)return;const next=projects.find(item=>item.name===trigger.dataset.roomOpen);if(next){event.preventDefault();openRoom(next);}}, {signal:roomAbort.signal});
+const roomToolkitButton=content.querySelector("[data-copy-room-toolkit]");
+roomToolkitButton?.addEventListener("click",async()=>{
+ const status=content.querySelector("#roomToolkitStatus");
+ roomToolkitButton.disabled=true;
+ if(status)status.textContent="Preparando ficha…";
+ const copied=await copyText(roomToolkits[project.name]?.template||"");
+ if(status)status.textContent=copied?"Ficha copiada. Pegala en un documento o mensaje para completarla.":"No se pudo copiar automáticamente. Probá desde otro navegador.";
+ roomToolkitButton.disabled=false;
+},{signal:roomAbort.signal});
 const roomShareButton=content.querySelector("#roomShareButton");
 const roomShareStatus=content.querySelector("#roomShareStatus");
 roomShareButton?.addEventListener("click",async()=>{
