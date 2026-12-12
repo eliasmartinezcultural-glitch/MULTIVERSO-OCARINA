@@ -189,7 +189,7 @@ const prevButton=roomNav?.querySelector('[data-room-nav="prev"]');
 const nextButton=roomNav?.querySelector('[data-room-nav="next"]');
 if(prevButton){prevButton.disabled=!prevRoom;prevButton.addEventListener("click",()=>{if(prevRoom)openRoom(prevRoom);},{signal:roomAbort.signal});}
 if(nextButton){nextButton.disabled=!nextRoom;nextButton.addEventListener("click",()=>{if(nextRoom)openRoom(nextRoom);},{signal:roomAbort.signal});}
-roomNav?.querySelector('[data-room-nav="back"]')?.addEventListener("click",closeRoom,{signal:roomAbort.signal});
+roomNav?.querySelector('[data-room-nav="back"]')?.addEventListener("click",returnToDoors,{signal:roomAbort.signal});
 roomNav?.querySelector('[data-room-nav="close"]')?.addEventListener("click",closeRoom,{signal:roomAbort.signal});
 content.addEventListener("click",event=>{const trigger=event.target.closest("[data-room-open]");if(!trigger)return;const next=projects.find(item=>item.name===trigger.dataset.roomOpen);if(next){event.preventDefault();openRoom(next);}}, {signal:roomAbort.signal});
 const roomToolkitButton=content.querySelector("[data-copy-room-toolkit]");
@@ -225,6 +225,7 @@ content.querySelectorAll("[data-video-id]").forEach(button=>button.addEventListe
 if(!d.open){d.showModal();d.querySelector(".room-close")?.focus({preventScroll:true});}else{const heading=d.querySelector("#roomTitle");heading?.setAttribute("tabindex","-1");heading?.focus({preventScroll:true});}}
 document.addEventListener("click",event=>{const trigger=event.target.closest?.("[data-room-open]");if(!trigger||dialog?.contains(trigger))return;const project=projects.find(p=>p.name===trigger.dataset.roomOpen);if(project){event.preventDefault();openRoom(project);}});window.OCARINA_OPEN_ROOM=name=>{const project=projects.find(item=>item.name===name);if(project)openRoom(project);};
 let roomClosePending=false;
+function returnToDoors(){roomClosePending=false;if(dialog?.open)dialog.close();currentRoom=null;roomAbort?.abort();history.replaceState(null,"",location.pathname+location.search+"#puertas");restoreRoomFocus();}
 function closeRoom(){if(roomClosePending)return;if(history.state?.ocarinaRoom){roomClosePending=true;history.back();return;}if(dialog?.open)dialog.close();currentRoom=null;roomAbort?.abort();if(location.hash.startsWith("#mundo="))history.replaceState(null,"",location.pathname+location.search+"#puertas");restoreRoomFocus();}
 window.addEventListener("popstate",()=>{roomClosePending=false;const match=location.hash.match(/^#mundo=(.+)$/);let name=null;try{name=match?decodeURIComponent(match[1]):null;}catch(error){}const next=projects.find(project=>project.name===name);if(next){openRoom(next,{push:false});return;}currentRoom=null;roomAbort?.abort();if(dialog?.open)dialog.close();restoreRoomFocus();});
 const initialMatch=location.hash.match(/^#mundo=(.+)$/);if(initialMatch){let initialName=null;try{initialName=decodeURIComponent(initialMatch[1]);}catch(error){}const initialProject=projects.find(project=>project.name===initialName);if(initialProject)openRoom(initialProject,{push:false,deepLink:true});}
