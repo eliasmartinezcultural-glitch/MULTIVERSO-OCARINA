@@ -218,3 +218,15 @@ test("la primera y última sala deshabilitan el desplazamiento fuera del recorri
   await page.locator('[data-room-open="OCARINA SOCIAL"]').click();
   await expect(page.locator("#worldDialog [data-room-nav=next]")).toBeDisabled();
 });
+
+
+test("las nueve puertas abren su sala con validación independiente del script auxiliar", async ({ page }) => {
+  await page.goto("/");
+  for (const name of doors) {
+    await page.locator('[data-room-open="' + name + '"]').click();
+    await expect(page.locator("#worldDialog")).toBeVisible();
+    await expect(page.locator("#roomTitle")).toHaveText(name);
+    await page.locator("#worldDialog .room-close").click();
+    await expect(page.locator("#worldDialog")).toBeHidden();
+  }
+});
