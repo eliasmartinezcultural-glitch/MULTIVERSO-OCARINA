@@ -53,7 +53,13 @@ function ensurePersistentRadio(){
  radioFloat.id="radioFloatingDock";
  radioFloat.hidden=true;
  radioFloat.setAttribute("aria-label","Reproductor flotante de Radiando Ando");
- radioFloat.innerHTML='<div class="radio-floating-expanded"><div class="radio-floating-brand"><span class="radio-floating-disc">♫</span><span><b>RADIANDO ANDO</b><small id="radioFloatStatus">Señal en pausa</small></span></div><button class="radio-float-toggle" id="radioFloatToggle" type="button" aria-label="Reproducir radio">▶</button><label class="radio-float-volume"><span>VOLUMEN</span><input id="radioFloatVolume" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="Volumen de la radio"></label><button class="radio-float-minimize" id="radioFloatMinimize" type="button" aria-label="Minimizar reproductor">−</button></div><div class="radio-floating-mini"><button class="radio-float-restore" id="radioFloatRestore" type="button">♫ Radiando Ando · <span>EN VIVO</span></button><button class="radio-float-mini-toggle" id="radioFloatMiniToggle" type="button" aria-label="Pausar radio">Ⅱ</button></div><audio id="ocarinaPersistentRadio" preload="none" playsinline src="'+RADIO_STREAM+'">Tu navegador no admite audio.</audio><a class="radio-float-fallback" href="https://zeno.fm/radio/radiando-ando/" target="_blank" rel="noopener noreferrer" hidden>Escuchar en Zeno ↗</a>';
+ radioFloat.innerHTML='<div class="radio-floating-expanded"><div class="radio-floating-brand"><span class="radio-floating-disc">♫</span><span><b>RADIANDO ANDO</b><small id="radioFloatStatus">Señal en pausa</small></span></div><button class="radio-float-toggle" id="radioFloatToggle" type="button" aria-label="Reproducir radio">▶</button><label class="radio-float-volume"><span>VOLUMEN</span><input id="radioFloatVolume" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="Volumen de la radio"></label><button class="radio-float-minimize" id="radioFloatMinimize" type="button" aria-label="Minimizar reproductor">−</button><button class="radio-float-dismiss" id="radioFloatDismiss" type="button" aria-label="Quitar reproductor de la pantalla">×</button></div><div class="radio-floating-mini"><button class="radio-float-restore" id="radioFloatRestore" type="button">♫ Radiando Ando · <span>EN VIVO</span></button><button class="radio-float-mini-toggle" id="radioFloatMiniToggle" type="button" aria-label="Pausar radio">Ⅱ</button><button class="radio-float-dismiss radio-float-dismiss-mini" id="radioFloatDismissMini" type="button" aria-label="Quitar reproductor de la pantalla">×</button></div><audio id="ocarinaPersistentRadio" preload="none" playsinline src="'+RADIO_STREAM+'">Tu navegador no admite audio.</audio><a class="radio-float-fallback" href="https://zeno.fm/radio/radiando-ando/" target="_blank" rel="noopener noreferrer" hidden>Escuchar en Zeno ↗</a>';
+ document.body.append(radioFloat);
+ const radioLauncher=document.createElement("button");radioLauncher.type="button";radioLauncher.id="radioFloatingLauncher";radioLauncher.className="radio-floating-launcher";radioLauncher.innerHTML='<span aria-hidden="true">♫</span><span>RADIO</span>';radioLauncher.setAttribute("aria-label","Mostrar reproductor de Radiando Ando");radioLauncher.hidden=true;document.body.append(radioLauncher);
+ const userDismissed=()=>{try{return localStorage.getItem("ocarina-radio-dock-hidden")==="true";}catch(error){return false;}};
+ const setDockVisible=visible=>{radioFloat.hidden=!visible;radioLauncher.hidden=visible;try{localStorage.setItem("ocarina-radio-dock-hidden",String(!visible));}catch(error){}};
+ radioLauncher.addEventListener("click",()=>{radioFloat.classList.remove("is-minimized");setDockVisible(true);});
+ if(userDismissed()){radioFloat.hidden=true;radioLauncher.hidden=false;}
  document.body.append(radioFloat);
  persistentRadio=radioFloat.querySelector("audio");
  const toggle=radioFloat.querySelector("#radioFloatToggle");
@@ -74,20 +80,23 @@ function ensurePersistentRadio(){
   radioFloat.classList.toggle("is-playing",playing);
  };
  const play=async()=>{
-  radioFloat.hidden=false;
+  if(!userDismissed())setDockVisible(true);
   try{if(persistentRadio.error)persistentRadio.load();await persistentRadio.play();lastPlayFailed=false;render();return true;}
   catch(error){lastPlayFailed=true;render();status.textContent="No se pudo conectar. Podés abrir la emisora directamente en Zeno.";return false;}
  };
- const pause=()=>{persistentRadio.pause();radioFloat.hidden=false;render();};
+ const pause=()=>{persistentRadio.pause();if(!userDismissed())setDockVisible(true);render();};
  const togglePlay=()=>persistentRadio.paused?play():pause();
  toggle.addEventListener("click",togglePlay);
  miniToggle.addEventListener("click",togglePlay);
  volume.addEventListener("input",()=>{persistentRadio.volume=Number(volume.value);persistentRadio.muted=persistentRadio.volume===0;});
  radioFloat.querySelector("#radioFloatMinimize").addEventListener("click",()=>radioFloat.classList.add("is-minimized"));
  radioFloat.querySelector("#radioFloatRestore").addEventListener("click",()=>radioFloat.classList.remove("is-minimized"));
- persistentRadio.addEventListener("play",()=>{radioFloat.hidden=false;render();});
+ const dismiss=()=>setDockVisible(false);
+ radioFloat.querySelector("#radioFloatDismiss").addEventListener("click",dismiss);
+ radioFloat.querySelector("#radioFloatDismissMini").addEventListener("click",dismiss);
+ persistentRadio.addEventListener("play",()=>{if(!userDismissed())setDockVisible(true);render();});
  persistentRadio.addEventListener("pause",render);
- persistentRadio.addEventListener("error",()=>{lastPlayFailed=true;radioFloat.hidden=false;render();});
+ persistentRadio.addEventListener("error",()=>{lastPlayFailed=true;if(!userDismissed())setDockVisible(true);render();});
  persistentRadio.addEventListener("playing",()=>{lastPlayFailed=false;render();});
  persistentRadio.addEventListener("waiting",()=>{status.textContent="Conectando con la señal…";});
  persistentRadio.addEventListener("stalled",()=>{status.textContent="La señal está tardando. Podés abrir Zeno como alternativa.";if(fallback)fallback.hidden=false;});
@@ -100,7 +109,7 @@ function ensurePersistentRadio(){
    navigator.mediaSession.setActionHandler("pause",pause);
   }catch(error){}
  }
- window.OCARINA_RADIO={audio:persistentRadio,play,pause,toggle:togglePlay,reveal:()=>{radioFloat.hidden=false;radioFloat.classList.remove("is-minimized");},setVolume:value=>{persistentRadio.volume=Math.max(0,Math.min(1,Number(value)));persistentRadio.muted=persistentRadio.volume===0;render();},getVolume:()=>persistentRadio.volume};
+ window.OCARINA_RADIO={audio:persistentRadio,play,pause,toggle:togglePlay,reveal:()=>{radioFloat.classList.remove("is-minimized");setDockVisible(true)},setVolume:value=>{persistentRadio.volume=Math.max(0,Math.min(1,Number(value)));persistentRadio.muted=persistentRadio.volume===0;render();},getVolume:()=>persistentRadio.volume};
  render();
  return persistentRadio;
 }
