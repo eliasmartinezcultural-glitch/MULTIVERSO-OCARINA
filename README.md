@@ -1,7 +1,11 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 2.18**  
+**Versión pública actualizada: 2.19**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
+
+## Registro de cambios · versión 2.19
+
+La portada suma un explorador personal de iniciativas. Cada una de las nueve puertas puede guardarse o quitarse de favoritos con un control accesible; el usuario puede filtrar la grilla para mostrar únicamente su selección. Los favoritos se almacenan en el navegador del dispositivo mediante almacenamiento local, no requieren cuenta y no se envían a servidores. La experiencia conserva la búsqueda por texto y los filtros por categoría existentes. Se mantienen los nueve proyectos autónomos, sus enlaces originales y la dedicatoria permanente.
 
 ## Registro de cambios · versión 2.18
 
