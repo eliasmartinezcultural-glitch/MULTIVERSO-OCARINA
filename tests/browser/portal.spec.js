@@ -1,3 +1,16 @@
+test("la versión visible ofrece un registro de cambios accesible", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[name="application-version"]')).toHaveAttribute("content", "2.18");
+  await expect(page.locator("#versionHistory summary")).toContainText("2.18");
+  await page.locator("#versionHistory summary").click();
+  const panel = page.locator(".version-history-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("REGISTRO");
+  await expect(panel).toContainText("Radio y salas más compatibles");
+  await expect(page.locator(".site-footer")).toContainText("2.18");
+  await expect.poll(() => page.evaluate(() => window.OCARINA_VERSION)).toBe("2.18");
+});
+
 const { test, expect } = require("@playwright/test");
 
 const doors = [
@@ -241,13 +254,16 @@ test("el reproductor flotante de Radiando Ando se puede mostrar, ocultar y recup
   await expect(launcher).toBeAttached();
   await page.locator("#radioMainToggle").click();
   await expect(dock).toBeVisible();
-  await expect(dock).toHaveAttribute("popover", "manual");
-  await expect.poll(() => dock.evaluate(element => element.matches(":popover-open"))).toBe(true);
+  await expect.poll(() => dock.evaluate(element => element.parentElement?.id)).toBe("worldDialog");
   await page.locator("#radioFloatDismiss").click();
   await expect(dock).toBeHidden();
   await expect(launcher).toBeVisible();
-  await expect.poll(() => launcher.evaluate(element => element.matches(":popover-open"))).toBe(true);
+  await expect.poll(() => launcher.evaluate(element => element.parentElement?.id)).toBe("worldDialog");
   await launcher.click();
   await expect(dock).toBeVisible();
   await expect(launcher).toBeHidden();
+  await page.locator("#worldDialog .room-close").click();
+  await expect(page.locator("#worldDialog")).toBeHidden();
+  await expect.poll(() => dock.evaluate(element => element.parentElement === document.body)).toBe(true);
+  await expect(dock).toBeVisible();
 });
