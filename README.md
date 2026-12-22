@@ -1,13 +1,17 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 2.15**  
+**Versión pública actualizada: 2.16**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
 
-## Base de recuperación técnica · versión 2.15
+## Corrección del reproductor persistente · versión 2.16
+
+Se corrige la interacción del reproductor flotante cuando una sala está abierta. El dock y su lanzador utilizan la capa superior del navegador para seguir siendo visibles y operables sobre el diálogo modal. Las pruebas de navegación identifican las tarjetas principales de forma específica para evitar confundirlas con botones de recorrido generados dentro de las salas. La aceptación de la versión queda sujeta a la ejecución completa de GitHub Actions y a la verificación de Pages.
+
+## Base de recuperación técnica · versión 2.16
 
 Esta versión establece una base de mantenimiento correctivo. Se priorizan la integridad de JavaScript, la detección real de las nueve puertas, la sincronización del versionado y la ejecución completa de las pruebas automáticas. No se fusionan ni modifican los repositorios de las iniciativas independientes.
 
-- La versión pública, el runtime y las referencias de caché deben declarar `2.15`.
+- La versión pública, el runtime y las referencias de caché deben declarar `2.16`.
 - Las nueve puertas de la portada son enlaces semánticos y deben ser reconocidas por la auditoría.
 - La dedicatoria a Rosa Benita Bustos, los nueve mundos, las salas, los regalos y el reproductor de Radiando Ando son componentes protegidos.
 - La aceptación de esta versión depende de GitHub Actions y de la comprobación de publicación en GitHub Pages; un commit por sí solo no acredita que el sitio esté funcionando.
