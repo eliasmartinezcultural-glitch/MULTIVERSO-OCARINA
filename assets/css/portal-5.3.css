@@ -2233,3 +2233,46 @@ body.mo-high-contrast .gift-feature,body.mo-high-contrast .origin-card{
  .radio-float-dismiss{width:24px;height:24px}
  .radio-floating-launcher{right:12px;bottom:12px;min-height:46px;padding:0 15px}
 }
+
+
+/* 2.18 · Registro de cambios visible y accesible en el encabezado */
+.version-history{position:relative;z-index:160;flex:0 0 auto;margin-left:4px;color:#243345}
+.version-history>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 13px;border:1px solid #d8dfdf;border-radius:999px;background:#fffefa;color:#30463f;box-shadow:0 5px 18px #17271e0a;font-size:.68rem;font-weight:850;letter-spacing:.08em;cursor:pointer;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s}
+.version-history>summary::-webkit-details-marker{display:none}
+.version-history>summary::marker{content:""}
+.version-history>summary:hover{background:#f1f3ec;border-color:#aebeb1;transform:translateY(-1px)}
+.version-history>summary:focus-visible{outline:3px solid #637cce;outline-offset:4px}
+.version-history-indicator{width:8px;height:8px;border-radius:50%;background:#5c8668;box-shadow:0 0 0 4px #5c86681c}
+.version-history-label strong{font-size:.78rem;color:#5369a8;letter-spacing:.03em}
+.version-history-chevron{font-size:1rem;line-height:1;transition:transform .18s}
+.version-history[open] .version-history-chevron{transform:rotate(180deg)}
+.version-history-panel{position:absolute;top:calc(100% + 12px);right:0;width:min(380px,calc(100vw - 28px));max-height:min(72vh,560px);overflow:auto;padding:22px;border:1px solid #dfe4df;border-radius:20px;background:#fffefa;color:#27382f;box-shadow:0 22px 65px #101b2a2b;z-index:220}
+.version-history-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#718075;font-size:.59rem;font-weight:900;letter-spacing:.16em}
+.version-history-current{padding:5px 8px;border-radius:999px;background:#e8f0e7;color:#456b4d;font-size:.55rem;letter-spacing:.1em}
+.version-history-panel h2{margin:14px 0 7px;color:#24362d;font-family:Georgia,serif;font-size:1.55rem;line-height:1.1;letter-spacing:-.03em}
+.version-history-panel h2 span{color:#6578b7;font-family:inherit}
+.version-history-intro{margin:0 0 18px;color:#6e7c73;font-size:.8rem;line-height:1.55}
+.version-history-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.version-history-list li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid #edf0e9}
+.version-history-number{display:inline-flex;align-self:start;justify-content:center;padding:6px 5px;border-radius:8px;background:#f0eee6;color:#586b57;font-size:.65rem;font-weight:900;font-variant-numeric:tabular-nums}
+.version-history-list strong{display:block;margin:1px 0 4px;color:#304238;font-size:.79rem}
+.version-history-list p{margin:0;color:#748078;font-size:.72rem;line-height:1.5}
+.version-history-foot{margin:12px 0 0;padding-top:12px;border-top:1px solid #edf0e9;color:#8a948b;font-size:.64rem;line-height:1.5}
+/* Las salas contienen el reproductor mientras el diálogo modal está abierto. */
+.world-room .radio-floating,.world-room .radio-floating-launcher{position:fixed;z-index:30}
+@media(max-width:760px){
+ .header-inner{flex-wrap:wrap!important;min-height:auto!important;gap:10px!important;padding-block:10px!important}
+ .version-history{order:2;margin-left:auto}
+ .main-nav{order:3;width:100%;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-inline:contain;padding:5px 0 7px;scrollbar-width:thin}
+ .version-history-panel{position:fixed;top:88px;right:12px;max-height:calc(100dvh - 104px)}
+}
+@media(max-width:520px){
+ .world-room .room-close-form{display:none!important}
+ .world-room .room-navigation{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}
+ .world-room .room-navigation .room-nav-back{grid-column:1;grid-row:1}
+ .world-room .room-nav-step{grid-column:1/-1;grid-row:2;justify-self:center}
+ .world-room .room-navigation .room-nav-close{display:flex!important;grid-column:2;grid-row:1;justify-self:end}
+ .version-history>summary{min-height:40px;padding-inline:10px;gap:6px;font-size:.62rem}
+ .version-history-panel{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.version-history>summary,.version-history-chevron{transition:none!important}}
