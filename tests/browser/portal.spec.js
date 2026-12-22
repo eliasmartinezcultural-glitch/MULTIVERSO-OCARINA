@@ -230,3 +230,21 @@ test("las nueve puertas abren su sala con validación independiente del script a
     await expect(page.locator("#worldDialog")).toBeHidden();
   }
 });
+
+
+test("el reproductor flotante de Radiando Ando se puede mostrar, ocultar y recuperar", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-room-open="RADIO ONLINE"]').click();
+  const dock = page.locator("#radioFloatingDock");
+  const launcher = page.locator("#radioFloatingLauncher");
+  await expect(dock).toBeAttached();
+  await expect(launcher).toBeAttached();
+  await page.locator("#radioMainToggle").click();
+  await expect(dock).toBeVisible();
+  await page.locator("#radioFloatDismiss").click();
+  await expect(dock).toBeHidden();
+  await expect(launcher).toBeVisible();
+  await launcher.click();
+  await expect(dock).toBeVisible();
+  await expect(launcher).toBeHidden();
+});
