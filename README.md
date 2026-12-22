@@ -1,7 +1,11 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 2.16**  
+**Versión pública actualizada: 2.18**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
+
+## Registro de cambios · versión 2.18
+
+La portada incorpora un acceso visible en el margen superior para consultar las novedades del portal. El registro se despliega sin abandonar la página y funciona con teclado y pantallas táctiles. Se corrige la convivencia del reproductor de Radiando Ando con las salas modales: mientras una sala está abierta, el reproductor y su lanzador se alojan dentro del diálogo para que sus controles no queden bloqueados por la capa modal; al cerrar la sala, vuelven al documento principal. En teléfonos, la navegación entre mundos se reorganiza en dos filas y se evita la superposición del botón de cierre con los controles de avance. Se sincronizan la versión pública, el runtime, el pie de página y las referencias de caché.
 
 ## Corrección del reproductor persistente · versión 2.16
 
