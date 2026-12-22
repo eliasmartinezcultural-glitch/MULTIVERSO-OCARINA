@@ -1,0 +1,15 @@
+/* MULTIVERSO OCARINA · EXPLORADOR PERSONAL 2.19 */
+.mo-favorites-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 2px}
+.mo-favorites-filter{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 14px;border:1px solid #c9bca7;border-radius:999px;background:#fffdf8;color:#514737;font:inherit;font-size:.86rem;font-weight:750;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.mo-favorites-filter:hover{border-color:#9c7652;transform:translateY(-1px)}
+.mo-favorites-filter.is-active{background:#354b3b;border-color:#354b3b;color:#fff}
+.mo-favorites-count{font-variant-numeric:tabular-nums;opacity:.82}
+.mo-favorites-help{color:#6d6a61;font-size:.78rem}
+.initiative-card-shell{position:relative;display:flex;min-width:0;min-height:100%;isolation:isolate}
+.initiative-card-shell>.initiative-card{width:100%;min-width:0}
+.mo-favorite-button{position:absolute;z-index:3;top:12px;right:12px;display:grid;place-items:center;width:42px;height:42px;border:1px solid #fff9;border-radius:50%;background:#fffdf0ed;color:#75532e;font-size:1.45rem;line-height:1;box-shadow:0 3px 14px #17271e30;cursor:pointer;backdrop-filter:blur(8px)}
+.mo-favorite-button:hover,.mo-favorite-button[aria-pressed="true"]{background:#354b3b;color:#fff;border-color:#354b3b}
+.mo-favorite-button:focus-visible,.mo-favorites-filter:focus-visible{outline:3px solid #b57b42;outline-offset:3px}
+.initiative-grid.mo-favorites-only .initiative-card-shell.mo-not-favorite{display:none}
+@media(max-width:520px){.mo-favorites-toolbar{align-items:flex-start;gap:7px}.mo-favorites-help{flex-basis:100%}.mo-favorite-button{top:9px;right:9px;width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.mo-favorites-filter{transition:none}}
