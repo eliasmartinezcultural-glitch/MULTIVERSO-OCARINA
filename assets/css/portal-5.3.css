@@ -617,7 +617,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d09c
 
 /* 3.28 · experiencia serena, visual y reproductor persistente */
 .radio-floating{
- position:fixed;z-index:1200;right:20px;bottom:18px;width:min(410px,calc(100vw - 28px));
+ position:fixed;inset:auto;margin:0;z-index:1200;right:20px;bottom:18px;width:min(410px,calc(100vw - 28px));
  padding:10px 12px;border:1px solid #d9d5c5;border-radius:19px;
  background:rgba(250,248,239,.96);box-shadow:0 18px 55px #24372d2b;
  color:#33483c;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
@@ -2222,7 +2222,7 @@ body.mo-high-contrast .gift-feature,body.mo-high-contrast .origin-card{
 .radio-float-dismiss{display:grid;place-items:center;width:28px;height:28px;border:1px solid #e2d6d0;border-radius:50%;background:#fff8f5;color:#8a5146;font-size:1.15rem;line-height:1;cursor:pointer}
 .radio-float-dismiss:hover{background:#f4e3dc}
 .radio-float-dismiss-mini{flex:none}
-.radio-floating-launcher{position:fixed;z-index:1201;right:20px;bottom:18px;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid #d9d5c5;border-radius:999px;background:#405f4e;color:#fff;box-shadow:0 12px 34px #24372d38;font-size:.7rem;font-weight:900;letter-spacing:.12em;cursor:pointer}
+.radio-floating-launcher{position:fixed;inset:auto;margin:0;z-index:1201;right:20px;bottom:18px;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid #d9d5c5;border-radius:999px;background:#405f4e;color:#fff;box-shadow:0 12px 34px #24372d38;font-size:.7rem;font-weight:900;letter-spacing:.12em;cursor:pointer}
 .radio-floating-launcher[hidden]{display:none}
 .radio-floating-launcher span:first-child{font-size:1.25rem}
 .radio-floating-launcher:hover{transform:translateY(-2px);background:#304c3d}
