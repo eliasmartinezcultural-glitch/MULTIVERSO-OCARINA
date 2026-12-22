@@ -178,7 +178,7 @@ test("cada sala entrega una herramienta práctica propia y permite copiar su fic
     });
   });
   for (const name of doors) {
-    await page.locator('[data-room-open="' + name + '"]').click();
+    await page.locator('.initiative-card[data-room-open="' + name + '"]').click();
     const toolkit = page.locator("#worldDialog .room-toolkit");
     await expect(toolkit).toBeVisible();
     await expect(toolkit.locator(".room-toolkit-head h3")).not.toBeEmpty();
@@ -223,7 +223,7 @@ test("la primera y última sala deshabilitan el desplazamiento fuera del recorri
 test("las nueve puertas abren su sala con validación independiente del script auxiliar", async ({ page }) => {
   await page.goto("/");
   for (const name of doors) {
-    await page.locator('[data-room-open="' + name + '"]').click();
+    await page.locator('.initiative-card[data-room-open="' + name + '"]').click();
     await expect(page.locator("#worldDialog")).toBeVisible();
     await expect(page.locator("#roomTitle")).toHaveText(name);
     await page.locator("#worldDialog .room-close").click();
@@ -241,9 +241,12 @@ test("el reproductor flotante de Radiando Ando se puede mostrar, ocultar y recup
   await expect(launcher).toBeAttached();
   await page.locator("#radioMainToggle").click();
   await expect(dock).toBeVisible();
+  await expect(dock).toHaveAttribute("popover", "manual");
+  await expect.poll(() => dock.evaluate(element => element.matches(":popover-open"))).toBe(true);
   await page.locator("#radioFloatDismiss").click();
   await expect(dock).toBeHidden();
   await expect(launcher).toBeVisible();
+  await expect.poll(() => launcher.evaluate(element => element.matches(":popover-open"))).toBe(true);
   await launcher.click();
   await expect(dock).toBeVisible();
   await expect(launcher).toBeHidden();
