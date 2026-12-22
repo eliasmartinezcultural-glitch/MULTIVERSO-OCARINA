@@ -94,6 +94,7 @@ if index.exists():
     if not match or match.group(1) != version: fail("La versión HTML y version.js no coincide.")
     readme = read(ROOT / "README.md")
     if f"Versión pública actualizada: {version}" not in readme: fail("README no está sincronizado con la versión pública.")
+    if not re.search(r"Versión actualizada\\s*·\\s*" + re.escape(version), html): fail("El pie de página no está sincronizado con la versión pública.")
     if len(p.doors) != 9 or len(set(p.doors)) != 9: fail("La portada debe conservar exactamente nueve puertas únicas.")
     project_js = read(ROOT / "assets/js/proyectos.js")
     names = re.findall(r'\{name:"([^"]+)"', project_js)
