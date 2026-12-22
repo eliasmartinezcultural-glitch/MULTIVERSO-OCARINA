@@ -1,7 +1,17 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 5.6**  
+**Versión pública actualizada: 2.15**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
+
+## Base de recuperación técnica · versión 2.15
+
+Esta versión establece una base de mantenimiento correctivo. Se priorizan la integridad de JavaScript, la detección real de las nueve puertas, la sincronización del versionado y la ejecución completa de las pruebas automáticas. No se fusionan ni modifican los repositorios de las iniciativas independientes.
+
+- La versión pública, el runtime y las referencias de caché deben declarar `2.15`.
+- Las nueve puertas de la portada son enlaces semánticos y deben ser reconocidas por la auditoría.
+- La dedicatoria a Rosa Benita Bustos, los nueve mundos, las salas, los regalos y el reproductor de Radiando Ando son componentes protegidos.
+- La aceptación de esta versión depende de GitHub Actions y de la comprobación de publicación en GitHub Pages; un commit por sí solo no acredita que el sitio esté funcionando.
+
 
 > Historias, personas y territorio.  
 > Una sola identidad. Muchos proyectos. Una misión compartida: tender puentes.
