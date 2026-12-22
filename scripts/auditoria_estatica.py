@@ -34,7 +34,7 @@ class PageAudit(HTMLParser):
         if tag == "img":
             if "alt" not in attrs: self.missing_alt.append(attrs.get("src", "(sin src)"))
             self.images.append(attrs.get("src", ""))
-        if tag == "button" and attrs.get("data-room-open"):
+        if tag in ("a", "button") and attrs.get("data-room-open"):
             self.doors.append(attrs["data-room-open"])
         for key in attrs:
             if key.lower().startswith("on"): self.inline_handlers.append(f"{tag}[{key}]")
