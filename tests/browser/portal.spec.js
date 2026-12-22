@@ -1,3 +1,5 @@
+const { test, expect } = require("@playwright/test");
+
 test("la versión visible ofrece un registro de cambios accesible", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('meta[name="application-version"]')).toHaveAttribute("content", "2.18");
@@ -10,8 +12,6 @@ test("la versión visible ofrece un registro de cambios accesible", async ({ pag
   await expect(page.locator(".site-footer")).toContainText("2.18");
   await expect.poll(() => page.evaluate(() => window.OCARINA_VERSION)).toBe("2.18");
 });
-
-const { test, expect } = require("@playwright/test");
 
 const doors = [
   "LIBRITO", "OCARINA TV", "OCARINA WILD", "¿SABÍAS QUE?",
