@@ -2,15 +2,15 @@ const { test, expect } = require("@playwright/test");
 
 test("la versión visible ofrece un registro de cambios accesible", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('meta[name="application-version"]')).toHaveAttribute("content", "2.18");
-  await expect(page.locator("#versionHistory summary")).toContainText("2.18");
+  await expect(page.locator('meta[name="application-version"]')).toHaveAttribute("content", "2.19");
+  await expect(page.locator("#versionHistory summary")).toContainText("2.19");
   await page.locator("#versionHistory summary").click();
   const panel = page.locator(".version-history-panel");
   await expect(panel).toBeVisible();
   await expect(panel).toContainText("REGISTRO");
   await expect(panel).toContainText("Radio y salas más compatibles");
-  await expect(page.locator(".site-footer")).toContainText("2.18");
-  await expect.poll(() => page.evaluate(() => window.OCARINA_VERSION)).toBe("2.18");
+  await expect(page.locator(".site-footer")).toContainText("2.19");
+  await expect.poll(() => page.evaluate(() => window.OCARINA_VERSION)).toBe("2.19");
 });
 
 const doors = [
@@ -266,4 +266,25 @@ test("el reproductor flotante de Radiando Ando se puede mostrar, ocultar y recup
   await expect(page.locator("#worldDialog")).toBeHidden();
   await expect.poll(() => dock.evaluate(element => element.parentElement === document.body)).toBe(true);
   await expect(dock).toBeVisible();
+});
+
+test("el explorador guarda favoritos localmente y permite ver solo los elegidos", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => localStorage.clear());
+  const first = page.locator('.initiative-card[data-room-open="LIBRITO"]');
+  const second = page.locator('.initiative-card[data-room-open="OCARINA TV"]');
+  await first.locator("..").locator(".mo-favorite-button").click();
+  await second.locator("..").locator(".mo-favorite-button").click();
+  await expect(page.locator(".mo-favorites-count")).toHaveText("(2)");
+  await page.locator(".mo-favorites-filter").click();
+  await expect(first).toBeVisible();
+  await expect(second).toBeVisible();
+  await expect(page.locator(".initiative-card-shell:not(.mo-not-favorite)")).toHaveCount(2);
+  await first.locator("..").locator(".mo-favorite-button").click();
+  await expect(page.locator(".mo-favorites-count")).toHaveText("(1)");
+  await expect(first).toBeHidden();
+  await expect(second).toBeVisible();
+  await page.reload();
+  await expect(page.locator(".mo-favorites-count")).toHaveText("(1)");
+  await expect(page.locator(".mo-favorites-filter")).toHaveAttribute("aria-pressed","false");
 });
