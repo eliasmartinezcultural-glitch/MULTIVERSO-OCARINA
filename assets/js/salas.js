@@ -51,16 +51,17 @@ function ensurePersistentRadio(){
  radioFloat=document.createElement("aside");
  radioFloat.className="radio-floating";
  radioFloat.id="radioFloatingDock";
+ radioFloat.setAttribute("popover","manual");
  radioFloat.hidden=true;
  radioFloat.setAttribute("aria-label","Reproductor flotante de Radiando Ando");
  radioFloat.innerHTML='<div class="radio-floating-expanded"><div class="radio-floating-brand"><span class="radio-floating-disc">♫</span><span><b>RADIANDO ANDO</b><small id="radioFloatStatus">Señal en pausa</small></span></div><button class="radio-float-toggle" id="radioFloatToggle" type="button" aria-label="Reproducir radio">▶</button><label class="radio-float-volume"><span>VOLUMEN</span><input id="radioFloatVolume" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="Volumen de la radio"></label><button class="radio-float-minimize" id="radioFloatMinimize" type="button" aria-label="Minimizar reproductor">−</button><button class="radio-float-dismiss" id="radioFloatDismiss" type="button" aria-label="Quitar reproductor de la pantalla">×</button></div><div class="radio-floating-mini"><button class="radio-float-restore" id="radioFloatRestore" type="button">♫ Radiando Ando · <span>EN VIVO</span></button><button class="radio-float-mini-toggle" id="radioFloatMiniToggle" type="button" aria-label="Pausar radio">Ⅱ</button><button class="radio-float-dismiss radio-float-dismiss-mini" id="radioFloatDismissMini" type="button" aria-label="Quitar reproductor de la pantalla">×</button></div><audio id="ocarinaPersistentRadio" preload="none" playsinline src="'+RADIO_STREAM+'">Tu navegador no admite audio.</audio><a class="radio-float-fallback" href="https://zeno.fm/radio/radiando-ando/" target="_blank" rel="noopener noreferrer" hidden>Escuchar en Zeno ↗</a>';
  document.body.append(radioFloat);
- const radioLauncher=document.createElement("button");radioLauncher.type="button";radioLauncher.id="radioFloatingLauncher";radioLauncher.className="radio-floating-launcher";radioLauncher.innerHTML='<span aria-hidden="true">♫</span><span>RADIO</span>';radioLauncher.setAttribute("aria-label","Mostrar reproductor de Radiando Ando");radioLauncher.hidden=true;document.body.append(radioLauncher);
+ const radioLauncher=document.createElement("button");radioLauncher.type="button";radioLauncher.id="radioFloatingLauncher";radioLauncher.className="radio-floating-launcher";radioLauncher.innerHTML='<span aria-hidden="true">♫</span><span>RADIO</span>';radioLauncher.setAttribute("aria-label","Mostrar reproductor de Radiando Ando");radioLauncher.setAttribute("popover","manual");radioLauncher.hidden=true;document.body.append(radioLauncher);
  const userDismissed=()=>{try{return localStorage.getItem("ocarina-radio-dock-hidden")==="true";}catch(error){return false;}};
- const setDockVisible=visible=>{radioFloat.hidden=!visible;radioLauncher.hidden=visible;try{localStorage.setItem("ocarina-radio-dock-hidden",String(!visible));}catch(error){}};
+ const syncTopLayer=(element,visible)=>{if(!element)return;if(visible){element.hidden=false;if(typeof element.showPopover==="function"){try{if(!element.matches(":popover-open"))element.showPopover();}catch(error){}}}else{if(typeof element.hidePopover==="function"){try{if(element.matches(":popover-open"))element.hidePopover();}catch(error){}}element.hidden=true;}};
+ const setDockVisible=visible=>{syncTopLayer(radioFloat,visible);syncTopLayer(radioLauncher,!visible);try{localStorage.setItem("ocarina-radio-dock-hidden",String(!visible));}catch(error){}};
  radioLauncher.addEventListener("click",()=>{radioFloat.classList.remove("is-minimized");setDockVisible(true);});
- if(userDismissed()){radioFloat.hidden=true;radioLauncher.hidden=false;}
- document.body.append(radioFloat);
+ if(userDismissed())setDockVisible(false);
  persistentRadio=radioFloat.querySelector("audio");
  const toggle=radioFloat.querySelector("#radioFloatToggle");
  const miniToggle=radioFloat.querySelector("#radioFloatMiniToggle");
