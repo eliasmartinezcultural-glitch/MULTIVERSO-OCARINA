@@ -314,6 +314,7 @@ test("el buscador responde a atajos de teclado y Escape en la portada real", asy
   await page.keyboard.press("Escape");
   await expect(search).toHaveValue("");
   await expect(page.locator(".initiative-card-shell:visible")).toHaveCount(9);
+  await search.evaluate(element => element.blur());
   await page.keyboard.press("Control+k");
   await expect(search).toBeFocused();
 });
