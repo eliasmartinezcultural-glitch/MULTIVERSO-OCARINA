@@ -12,6 +12,9 @@ try{const saved=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(sav
 let favoritesOnly=false;
 let activeFilter="todos";
 const status=finder.querySelector(".world-results");
+const emptyState=finder.querySelector("#worldEmptyState");
+const resetButton=finder.querySelector("#worldResetFilters");
+
 const announce=message=>{if(status)status.textContent=message;};
 const save=()=>{try{localStorage.setItem(key,JSON.stringify([...favorites]));}catch(error){announce("No se pudieron guardar los favoritos en este navegador.");}};
 const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -63,12 +66,14 @@ function refresh(){
   button.setAttribute("aria-pressed",String(active));
  });
  if(clear)clear.hidden=!search||!search.value;
+ if(emptyState)emptyState.hidden=visible!==0;
  if(status){
   const suffix=favoritesOnly?" · favoritos":activeFilter!=="todos"?" · "+activeFilter:"";
   status.textContent=visible+" de "+cards.length+" iniciativas"+suffix+".";
  }
 }
 if(search)search.addEventListener("input",refresh);
+if(resetButton)resetButton.addEventListener("click",()=>{if(search)search.value="";activeFilter="todos";favoritesOnly=false;refresh();if(search)search.focus();});
 if(clear)clear.addEventListener("click",()=>{search.value="";search.focus();refresh();});
 filters.forEach(button=>button.addEventListener("click",()=>{activeFilter=button.dataset.worldFilter||"todos";refresh();}));
 toggle.addEventListener("click",()=>{favoritesOnly=!favoritesOnly;refresh();announce(favoritesOnly?(favorites.size+" iniciativas guardadas. Mostrando favoritos."):"Mostrando todas las iniciativas.");});
