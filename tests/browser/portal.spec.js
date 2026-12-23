@@ -2,15 +2,15 @@ const { test, expect } = require("@playwright/test");
 
 test("la versión visible ofrece un registro de cambios accesible", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('meta[name="application-version"]')).toHaveAttribute("content", "2.19");
-  await expect(page.locator("#versionHistory summary")).toContainText("2.19");
+  await expect(page.locator('meta[name="application-version"]')).toHaveAttribute("content", "2.22");
+  await expect(page.locator("#versionHistory summary")).toContainText("2.22");
   await page.locator("#versionHistory summary").click();
   const panel = page.locator(".version-history-panel");
   await expect(panel).toBeVisible();
   await expect(panel).toContainText("REGISTRO");
-  await expect(panel).toContainText("Radio y salas más compatibles");
-  await expect(page.locator(".site-footer")).toContainText("2.19");
-  await expect.poll(() => page.evaluate(() => window.OCARINA_VERSION)).toBe("2.19");
+  await expect(panel).toContainText("Herramientas universales y navegación simplificada");
+  await expect(page.locator(".site-footer")).toContainText("2.22");
+  await expect.poll(() => page.evaluate(() => window.OCARINA_VERSION)).toBe("2.22");
 });
 
 const doors = [
@@ -287,4 +287,33 @@ test("el explorador guarda favoritos localmente y permite ver solo los elegidos"
   await page.reload();
   await expect(page.locator(".mo-favorites-count")).toHaveText("(1)");
   await expect(page.locator(".mo-favorites-filter")).toHaveAttribute("aria-pressed","false");
+});
+
+
+test("la barra universal permite ampliar, contrastar y restablecer preferencias", async ({ page }) => {
+  await page.goto("/");
+  const toolbar = page.locator(".mo-tools");
+  await expect(toolbar).toBeVisible();
+  await toolbar.getByRole("button", { name: "Aumentar el tamaño del texto" }).click();
+  await expect(page.locator("html")).toHaveCSS("font-size", "17.6px");
+  await toolbar.getByRole("button", { name: "Activar o desactivar alto contraste" }).click();
+  await expect(page.locator("body")).toHaveClass(/mo-high-contrast/);
+  await toolbar.getByRole("button", { name: "Restablecer todas las preferencias de lectura y accesibilidad" }).click();
+  await expect(page.locator("html")).toHaveCSS("font-size", "16px");
+  await expect(page.locator("body")).not.toHaveClass(/mo-high-contrast/);
+  await expect(toolbar.locator('[role="status"]')).toContainText("Preferencias restablecidas");
+});
+
+test("el buscador responde a atajos de teclado y Escape en la portada real", async ({ page }) => {
+  await page.goto("/");
+  const search = page.locator("#worldSearch");
+  await page.keyboard.press("/");
+  await expect(search).toBeFocused();
+  await search.fill("naturaleza");
+  await expect(page.locator(".initiative-card-shell:visible")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(search).toHaveValue("");
+  await expect(page.locator(".initiative-card-shell:visible")).toHaveCount(9);
+  await page.keyboard.press("Control+k");
+  await expect(search).toBeFocused();
 });
