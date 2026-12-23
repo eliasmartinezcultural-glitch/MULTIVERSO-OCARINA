@@ -31,11 +31,10 @@ if(grid&&section&&!$(".world-finder",section)){
  const buttons=options.map(([category,name],index)=>{
   const button=document.createElement("button");button.type="button";button.className="world-filter";button.dataset.worldFilter=category;button.textContent=name;button.setAttribute("aria-pressed",String(index===0));filters.append(button);return button;
  });
- const reset=document.createElement("button");reset.type="button";reset.id="worldResetFilters";reset.className="world-reset";reset.textContent="Restablecer filtros";finder.append(label,filters,reset,status);grid.before(finder);grid.append(empty);
+ finder.append(label,filters,status);grid.before(finder);grid.append(empty);
  const projectByName=new Map(projects.map(project=>[project.name,project]));
  cards.forEach(card=>{const project=projectByName.get(card.dataset.roomOpen);card.dataset.category=project?.category||"";card.dataset.search=normalize([project?.name,project?.kind,project?.category,project?.description,card.innerText].join(" "));});
 
- update();
  window.addEventListener("keydown",event=>{
   const target=event.target;const typing=target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
   if((event.key==="/"||((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"))&&!typing&&!event.altKey){event.preventDefault();input.focus();}

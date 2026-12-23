@@ -2,15 +2,15 @@ const { test, expect } = require("@playwright/test");
 
 test("la versión visible ofrece un registro de cambios accesible", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('meta[name="application-version"]')).toHaveAttribute("content", "2.23");
-  await expect(page.locator("#versionHistory summary")).toContainText("2.23");
+  await expect(page.locator('meta[name="application-version"]')).toHaveAttribute("content", "2.24");
+  await expect(page.locator("#versionHistory summary")).toContainText("2.24");
   await page.locator("#versionHistory summary").click();
   const panel = page.locator(".version-history-panel");
   await expect(panel).toBeVisible();
   await expect(panel).toContainText("REGISTRO");
   await expect(panel).toContainText("Núcleo modular y servicios comunes");
-  await expect(page.locator(".site-footer")).toContainText("2.23");
-  await expect.poll(() => page.evaluate(() => window.OCARINA_VERSION)).toBe("2.23");
+  await expect(page.locator(".site-footer")).toContainText("2.24");
+  await expect.poll(() => page.evaluate(() => window.OCARINA_VERSION)).toBe("2.24");
 });
 
 const doors = [
@@ -351,4 +351,24 @@ test("las imágenes de las nueve iniciativas se cargan de forma diferida", async
   await page.goto("/");
   await expect(page.locator(".initiative-image")).toHaveCount(9);
   await expect(page.locator(".initiative-image[loading='lazy']")).toHaveCount(9);
+});
+
+
+test("búsqueda, categorías y favoritos funcionan combinados sin ocultar tarjetas", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => localStorage.clear());
+  const search = page.locator("#worldSearch");
+  await search.fill("naturaleza");
+  await expect(page.locator(".initiative-card-shell:visible")).toHaveCount(1);
+  await page.locator('[data-world-filter="cultura"]').click();
+  await expect(page.locator(".initiative-card-shell:visible")).toHaveCount(0);
+  await search.fill("");
+  await expect(page.locator(".initiative-card-shell:visible")).toHaveCount(2);
+  const first = page.locator('.initiative-card[data-room-open="LIBRITO"]');
+  await first.locator("..").locator(".mo-favorite-button").click();
+  await page.locator(".mo-favorites-filter").click();
+  await expect(page.locator(".initiative-card-shell:visible")).toHaveCount(1);
+  await expect(first).toBeVisible();
+  await page.locator(".mo-favorites-filter").click();
+  await expect(page.locator(".initiative-card-shell:visible")).toHaveCount(2);
 });
