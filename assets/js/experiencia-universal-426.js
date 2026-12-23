@@ -59,6 +59,19 @@ if(grid&&section&&!$(".world-finder",section)){
   if(event.key==="Escape"&&document.activeElement===input&&input.value){input.value="";update();}
  });
 }
+const globalSearch=$("#worldSearch");
+if(globalSearch){
+ window.addEventListener("keydown",event=>{
+  const target=event.target;
+  const typing=target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+  const shortcut=event.key==="/"||((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k");
+  if(shortcut&&!typing&&!event.altKey){event.preventDefault();globalSearch.focus();globalSearch.select();}
+  if(event.key==="Escape"&&document.activeElement===globalSearch&&globalSearch.value){
+   globalSearch.value="";
+   globalSearch.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+ });
+}
 const progress=document.createElement("div");progress.className="mo-reading-progress";progress.setAttribute("role","progressbar");progress.setAttribute("aria-label","Progreso de lectura");progress.setAttribute("aria-valuemin","0");progress.setAttribute("aria-valuemax","100");progress.setAttribute("aria-valuenow","0");
 const progressFill=document.createElement("span");progress.append(progressFill);document.body.prepend(progress);
 const tools=document.createElement("aside");tools.className="mo-tools";tools.setAttribute("aria-label","Herramientas de lectura y accesibilidad");
@@ -67,14 +80,17 @@ let scale=1;
 try{const saved=Number(localStorage.getItem("mo-reading-scale"));if([.9,1,1.1,1.2].includes(saved))scale=saved;}catch(error){}
 const applyScale=()=>{document.documentElement.style.setProperty("--mo-reading-scale",String(scale));try{localStorage.setItem("mo-reading-scale",String(scale));}catch(error){}};
 applyScale();
-makeButton("A−","Reducir el tamaño del texto",()=>{scale=Math.max(.9,Math.round((scale-.1)*10)/10);applyScale();});
-makeButton("A","Restablecer el tamaño del texto",()=>{scale=1;applyScale();});
-makeButton("A+","Aumentar el tamaño del texto",()=>{scale=Math.min(1.2,Math.round((scale+.1)*10)/10);applyScale();});
+const preferenceStatus=document.createElement("span");preferenceStatus.className="mo-tools-status";preferenceStatus.setAttribute("role","status");preferenceStatus.setAttribute("aria-live","polite");tools.append(preferenceStatus);
+const announcePreference=message=>{preferenceStatus.textContent=message;};
+makeButton("A−","Reducir el tamaño del texto",()=>{scale=Math.max(.9,Math.round((scale-.1)*10)/10);applyScale();announcePreference("Tamaño de texto: "+Math.round(scale*100)+" por ciento.");});
+makeButton("A","Tamaño de texto normal",()=>{scale=1;applyScale();announcePreference("Tamaño de texto normal.");});
+makeButton("A+","Aumentar el tamaño del texto",()=>{scale=Math.min(1.2,Math.round((scale+.1)*10)/10);applyScale();announcePreference("Tamaño de texto: "+Math.round(scale*100)+" por ciento.");});
 let contrast=false;
 try{contrast=localStorage.getItem("mo-high-contrast")==="true";}catch(error){}
-const contrastButton=makeButton("◐","Activar o desactivar alto contraste",()=>{contrast=!contrast;applyContrast();});
+const contrastButton=makeButton("◐","Activar o desactivar alto contraste",()=>{contrast=!contrast;applyContrast();announcePreference(contrast?"Alto contraste activado.":"Alto contraste desactivado.");});
 function applyContrast(){document.body.classList.toggle("mo-high-contrast",contrast);contrastButton.setAttribute("aria-pressed",String(contrast));try{localStorage.setItem("mo-high-contrast",String(contrast));}catch(error){}}
 applyContrast();
+makeButton("↺","Restablecer todas las preferencias de lectura y accesibilidad",()=>{scale=1;contrast=false;applyScale();applyContrast();announcePreference("Preferencias restablecidas: texto normal y contraste estándar.");});
 const topButton=makeButton("↑","Volver al comienzo de la página",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
 topButton.classList.add("mo-top-button");topButton.hidden=true;
 let scheduled=false;
