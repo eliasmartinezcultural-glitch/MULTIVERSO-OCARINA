@@ -257,3 +257,10 @@ La versión 7.33 simplifica la lectura de las matrices QR para ampliar compatibi
 - Radiando Ando permanece como señal de escucha independiente, con su reproductor en la sala de radio; no se atribuye su producción a Ocarina.
 - Los QR se ajustaron para representar exactamente el ancho de módulos declarado.
 - Las fotografías originales de Ocarina todavía deben incorporarse desde el archivo propio del productor. No se reutiliza el retrato de la dedicatoria.
+
+
+## Versión 2.20 · Buscador y filtros temáticos
+
+Se incorpora un buscador accesible para localizar las nueve iniciativas por nombre, descripción y palabras visibles, junto con filtros temáticos para cultura, audiovisual, naturaleza, comunidad, herramientas y redes. El recuento informa cuántos resultados permanecen visibles al combinar búsqueda, categoría y favoritos. Se corrige la inicialización del explorador: los favoritos ya no dependen de un contenedor que no estaba presente en la portada y ahora se integran con el filtrado sin perder las preferencias guardadas localmente. No se agregan cuentas, seguimiento ni servicios externos.
+
+La prueba funcional de navegador y la verificación visual en dispositivos reales quedan pendientes de ejecución; la escritura de los archivos y el commit no equivalen a una validación de publicación.
