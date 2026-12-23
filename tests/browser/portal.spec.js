@@ -2,15 +2,15 @@ const { test, expect } = require("@playwright/test");
 
 test("la versión visible ofrece un registro de cambios accesible", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('meta[name="application-version"]')).toHaveAttribute("content", "2.22");
-  await expect(page.locator("#versionHistory summary")).toContainText("2.22");
+  await expect(page.locator('meta[name="application-version"]')).toHaveAttribute("content", "2.23");
+  await expect(page.locator("#versionHistory summary")).toContainText("2.23");
   await page.locator("#versionHistory summary").click();
   const panel = page.locator(".version-history-panel");
   await expect(panel).toBeVisible();
   await expect(panel).toContainText("REGISTRO");
-  await expect(panel).toContainText("Herramientas universales y navegación simplificada");
-  await expect(page.locator(".site-footer")).toContainText("2.22");
-  await expect.poll(() => page.evaluate(() => window.OCARINA_VERSION)).toBe("2.22");
+  await expect(panel).toContainText("Núcleo modular y servicios comunes");
+  await expect(page.locator(".site-footer")).toContainText("2.23");
+  await expect.poll(() => page.evaluate(() => window.OCARINA_VERSION)).toBe("2.23");
 });
 
 const doors = [
@@ -317,4 +317,38 @@ test("el buscador responde a atajos de teclado y Escape en la portada real", asy
   await search.evaluate(element => element.blur());
   await page.keyboard.press("Control+k");
   await expect(search).toBeFocused();
+});
+
+
+test("el núcleo modular registra servicios y valida los nueve mundos", async ({ page }) => {
+  await page.goto("/");
+  const state = await page.evaluate(() => window.OCARINA_RUNTIME.health());
+  expect(state.status).toBe("ok");
+  expect(state.catalogue).toEqual({ projects: 9, doors: 9, valid: true });
+  expect(state.missingFeatures).toEqual([]);
+  expect(state.features).toEqual(["catalog", "link-security", "rooms", "universal-experience", "explorer"]);
+  expect(state.capabilities).toHaveProperty("online", true);
+});
+
+test("el servicio común de almacenamiento conserva datos sin depender de cada módulo", async ({ page }) => {
+  await page.goto("/");
+  const result = await page.evaluate(() => {
+    const storage = window.OCARINA_RUNTIME.storage;
+    const saved = storage.set("ocarina:test:runtime", { language: "es", favorites: ["LIBRITO"] });
+    const value = storage.get("ocarina:test:runtime", null);
+    const removed = storage.remove("ocarina:test:runtime");
+    return { saved, value, removed, after: storage.get("ocarina:test:runtime", "vacío") };
+  });
+  expect(result).toEqual({
+    saved: true,
+    value: { language: "es", favorites: ["LIBRITO"] },
+    removed: true,
+    after: "vacío"
+  });
+});
+
+test("las imágenes de las nueve iniciativas se cargan de forma diferida", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".initiative-image")).toHaveCount(9);
+  await expect(page.locator(".initiative-image[loading='lazy']")).toHaveCount(9);
 });
