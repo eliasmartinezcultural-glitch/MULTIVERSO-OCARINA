@@ -2276,3 +2276,15 @@ body.mo-high-contrast .gift-feature,body.mo-high-contrast .origin-card{
  .version-history-panel{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.version-history>summary,.version-history-chevron{transition:none!important}}
+
+
+/* MULTIVERSO OCARINA 2.22 · accesibilidad universal y controles compactos */
+.world-search-hint{margin:-3px 0 0;color:#706858;font-size:.76rem;line-height:1.5}
+.world-search-hint kbd{display:inline-block;padding:1px 5px;border:1px solid #d6cbb9;border-radius:4px;background:#fffdf8;color:#514633;font:600 .72rem/1.5 ui-monospace,monospace}
+.mo-tools-status{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:420px){
+ .mo-tools{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));justify-content:center;gap:5px;padding:5px;max-width:calc(100vw - 16px)}
+ .mo-tools button{min-width:38px;min-height:38px;padding:6px 8px}
+ .world-search-hint{font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){.mo-reading-progress span{will-change:auto}}
