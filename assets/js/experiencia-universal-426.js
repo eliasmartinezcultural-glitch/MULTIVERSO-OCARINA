@@ -20,56 +20,26 @@ if(grid&&section&&!$(".world-finder",section)){
  input.setAttribute("aria-label","Buscar entre las nueve iniciativas");
  input.setAttribute("aria-describedby","worldResults");
  const clear=document.createElement("button");
- clear.type="button";clear.className="world-clear";clear.textContent="×";clear.setAttribute("aria-label","Borrar búsqueda");clear.hidden=true;
+ clear.type="button";clear.id="worldSearchClear";clear.className="world-clear";clear.textContent="×";clear.setAttribute("aria-label","Borrar búsqueda");clear.hidden=true;
  searchWrap.append(input,clear);label.append(labelText,searchWrap);
  const filters=document.createElement("div");filters.className="world-filters";filters.setAttribute("role","group");filters.setAttribute("aria-label","Filtrar iniciativas");
  const status=document.createElement("p");status.className="world-results";status.id="worldResults";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
- const empty=document.createElement("p");empty.className="world-empty";empty.textContent="No encontramos una iniciativa con esas palabras. Probá otra búsqueda o elegí «Todos».";empty.hidden=true;
+ const empty=document.createElement("p");empty.id="worldEmptyState";empty.className="world-empty";empty.textContent="No encontramos una iniciativa con esas palabras. Probá otra búsqueda o elegí «Todos».";empty.hidden=true;
  const usedCategories=[...new Set(projects.map(project=>project.category).filter(Boolean))];
  const ordered=["cultura","audiovisual","naturaleza","comunidad","herramientas","redes"].filter(category=>usedCategories.includes(category));
  const options=[["todos","Todos"],...ordered.map(category=>[category,categoryNames[category]||category])];
  const buttons=options.map(([category,name],index)=>{
-  const button=document.createElement("button");button.type="button";button.className="world-filter";button.dataset.category=category;button.textContent=name;button.setAttribute("aria-pressed",String(index===0));filters.append(button);return button;
+  const button=document.createElement("button");button.type="button";button.className="world-filter";button.dataset.worldFilter=category;button.textContent=name;button.setAttribute("aria-pressed",String(index===0));filters.append(button);return button;
  });
- finder.append(label,filters,status);grid.before(finder);grid.append(empty);
+ const reset=document.createElement("button");reset.type="button";reset.id="worldResetFilters";reset.className="world-reset";reset.textContent="Restablecer filtros";finder.append(label,filters,reset,status);grid.before(finder);grid.append(empty);
  const projectByName=new Map(projects.map(project=>[project.name,project]));
  cards.forEach(card=>{const project=projectByName.get(card.dataset.roomOpen);card.dataset.category=project?.category||"";card.dataset.search=normalize([project?.name,project?.kind,project?.category,project?.description,card.innerText].join(" "));});
- let activeCategory="todos";
- const update=()=>{
-  const query=normalize(input.value.trim());let visible=0;
-  cards.forEach(card=>{
-   const categoryMatch=activeCategory==="todos"||card.dataset.category===activeCategory;
-   const searchMatch=!query||card.dataset.search.includes(query);
-   const show=categoryMatch&&searchMatch;card.hidden=!show;if(show)visible++;
-  });
-  empty.hidden=visible!==0;clear.hidden=!input.value;
-  status.textContent=visible+" de "+cards.length+" iniciativas visibles"+(query?" para «"+input.value.trim()+"»":".");
- };
- buttons.forEach(button=>button.addEventListener("click",()=>{
-  activeCategory=button.dataset.category;
-  buttons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
-  update();
- }));
- input.addEventListener("input",update);
- clear.addEventListener("click",()=>{input.value="";activeCategory="todos";buttons.forEach(item=>item.setAttribute("aria-pressed",String(item.dataset.category==="todos")));update();input.focus();});
+
  update();
  window.addEventListener("keydown",event=>{
   const target=event.target;const typing=target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
   if((event.key==="/"||((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"))&&!typing&&!event.altKey){event.preventDefault();input.focus();}
-  if(event.key==="Escape"&&document.activeElement===input&&input.value){input.value="";update();}
- });
-}
-const globalSearch=$("#worldSearch");
-if(globalSearch){
- window.addEventListener("keydown",event=>{
-  const target=event.target;
-  const typing=target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-  const shortcut=event.key==="/"||((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k");
-  if(shortcut&&!typing&&!event.altKey){event.preventDefault();globalSearch.focus();globalSearch.select();}
-  if(event.key==="Escape"&&document.activeElement===globalSearch&&globalSearch.value){
-   globalSearch.value="";
-   globalSearch.dispatchEvent(new Event("input",{bubbles:true}));
-  }
+  if(event.key==="Escape"&&document.activeElement===input&&input.value){input.value="";input.dispatchEvent(new Event("input",{bubbles:true}));}
  });
 }
 const progress=document.createElement("div");progress.className="mo-reading-progress";progress.setAttribute("role","progressbar");progress.setAttribute("aria-label","Progreso de lectura");progress.setAttribute("aria-valuemin","0");progress.setAttribute("aria-valuemax","100");progress.setAttribute("aria-valuenow","0");
