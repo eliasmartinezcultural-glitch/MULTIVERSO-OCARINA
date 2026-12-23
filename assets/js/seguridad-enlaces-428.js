@@ -52,3 +52,4 @@ if("MutationObserver"in window){
 }
 window.addEventListener("pageshow",()=>secureTree(document));
 })();
+window.OCARINA_RUNTIME?.registerFeature("link-security");
