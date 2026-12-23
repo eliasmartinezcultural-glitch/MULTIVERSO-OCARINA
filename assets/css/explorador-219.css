@@ -13,3 +13,22 @@
 .initiative-grid.mo-favorites-only .initiative-card-shell.mo-not-favorite{display:none}
 @media(max-width:520px){.mo-favorites-toolbar{align-items:flex-start;gap:7px}.mo-favorites-help{flex-basis:100%}.mo-favorite-button{top:9px;right:9px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.mo-favorites-filter{transition:none}}
+
+/* MULTIVERSO OCARINA · BUSCADOR TEMÁTICO 2.20 */
+.world-finder{display:grid;gap:13px;margin:22px 0 25px;padding:20px 22px;border:1px solid #d9d0c1;border-radius:18px;background:linear-gradient(135deg,#fffdf8,#f4efe5)}
+.world-search-row{display:grid;gap:8px}
+.world-search-row>label{color:#594936;font-size:.9rem;font-weight:800;letter-spacing:.02em}
+.world-search-control{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1px solid #cfc3b0;border-radius:12px;background:#fff;color:#413b31}
+.world-search-control>span{font-size:1.6rem;line-height:1;color:#8d7658}
+.world-search-control input{flex:1;min-width:0;min-height:48px;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:.95rem}
+.world-search-control:focus-within{outline:3px solid #b88b59;outline-offset:2px;border-color:#8e6c43}
+.world-search-clear{width:34px;height:34px;border:0;border-radius:50%;background:#eee6da;color:#594936;font-size:1.35rem;cursor:pointer}
+.world-search-clear[hidden]{display:none}
+.world-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.world-filter{min-height:38px;padding:8px 13px;border:1px solid #d4c9b8;border-radius:999px;background:#fffdf8;color:#625744;font:inherit;font-size:.77rem;font-weight:750;cursor:pointer}
+.world-filter:hover,.world-filter.is-active{border-color:#354b3b;background:#354b3b;color:#fff}
+.world-filter:focus-visible,.world-search-clear:focus-visible{outline:3px solid #b88b59;outline-offset:3px}
+.world-results{margin:0;color:#756b5d;font-size:.76rem;font-variant-numeric:tabular-nums}
+.initiative-card-shell[hidden]{display:none!important}
+@media(max-width:560px){.world-finder{padding:16px;border-radius:15px}.world-filters{gap:6px}.world-filter{min-height:40px;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){.world-filter{transition:none}}
