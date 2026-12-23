@@ -9,3 +9,4 @@ window.OCARINA_PROJECTS=[
 {name:"RADIO ONLINE",image:"https://images.unsplash.com/photo-1734383172782-d57707506342?auto=format&fit=crop&w=1400&h=900&q=85",kind:"Radio",category:"audiovisual",number:"08",symbol:"♫",description:"Escuchar la radio.",url:"https://zeno.fm/radio/radiando-ando/",palette:"sage",roomId:"radio",action:"ESCUCHAR"},
 {name:"OCARINA SOCIAL",image:"https://images.unsplash.com/photo-1651715191764-10bc33bd0c3e?auto=format&fit=crop&w=1400&h=900&q=85",kind:"Redes y publicaciones",category:"redes",number:"09",symbol:"◎",description:"Fotografías, videos y novedades.",url:"https://www.instagram.com/ocarina_producciones.spch/",facebook:"https://www.facebook.com/profile.php?id=61572235945053",palette:"lilac",roomId:"social",action:"EXPLORAR"}
 ];
+window.OCARINA_RUNTIME?.registerFeature("catalog");
