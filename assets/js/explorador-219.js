@@ -42,7 +42,7 @@ function refresh(){
  cards.forEach(card=>{
   const name=card.dataset.roomOpen;
   const shell=shells.get(card);
-  const category=normalize(card.querySelector(".initiative-category")?.textContent||"");
+  const category=normalize(card.dataset.category||"");
   const content=normalize(card.textContent+" "+name);
   const matchesText=!search||normalize(search.value)===""||content.includes(normalize(search.value));
   const matchesCategory=activeFilter==="todos"||category.includes(normalize(activeFilter));
