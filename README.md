@@ -1,7 +1,11 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 2.23**  
+**Versión pública actualizada: 2.24**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
+
+## Registro de cambios · versión 2.24
+
+Se unifica el controlador del explorador para que búsqueda, filtros temáticos y favoritos trabajen sobre el mismo estado visual, sin ocultar tarjetas de manera contradictoria. Se incorporan selectores accesibles compartidos entre módulos y una prueba de navegador que combina búsqueda, categoría y favoritos. Se mantiene el almacenamiento local, sin cuentas ni transmisión de preferencias.
 
 ## Registro de cambios · versión 2.23
 
