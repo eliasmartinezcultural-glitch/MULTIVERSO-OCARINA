@@ -246,3 +246,4 @@ window.addEventListener("popstate",()=>{roomClosePending=false;const match=locat
 const initialMatch=location.hash.match(/^#mundo=(.+)$/);if(initialMatch){let initialName=null;try{initialName=decodeURIComponent(initialMatch[1]);}catch(error){}const initialProject=projects.find(project=>project.name===initialName);if(initialProject)openRoom(initialProject,{push:false,deepLink:true});}
 window.OCARINA_ROOMS=rooms;
 })();
+window.OCARINA_RUNTIME?.registerFeature("rooms");
