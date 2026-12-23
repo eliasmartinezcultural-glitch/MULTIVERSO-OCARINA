@@ -1,7 +1,11 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 2.22**  
+**Versión pública actualizada: 2.23**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
+
+## Registro de cambios · versión 2.23
+
+Se incorpora un núcleo modular común para los servicios transversales del portal. Centraliza almacenamiento local con manejo de errores, un bus de eventos, registro de módulos, capacidades del dispositivo y diagnóstico de integridad del catálogo. Los módulos de catálogo, seguridad de enlaces, salas, experiencia universal y explorador informan su estado al núcleo. Los favoritos y preferencias de lectura utilizan el mismo adaptador de almacenamiento, sin cambiar sus claves existentes ni perder las selecciones guardadas. Las fotografías de las nueve iniciativas pasan a carga diferida y decodificación asíncrona para reducir trabajo inicial y consumo de datos. El núcleo no envía telemetría, no incorpora cuentas y no realiza llamadas externas.
 
 ## Registro de cambios · versión 2.22
 
