@@ -8,7 +8,7 @@ const clear=finder.querySelector("#worldSearchClear");
 const filters=[...finder.querySelectorAll("[data-world-filter]")];
 const key="multiverso-ocarina:favorites:v1";
 let favorites=new Set();
-try{const saved=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(saved))favorites=new Set(saved.filter(value=>typeof value==="string"&&cards.some(card=>card.dataset.roomOpen===value)));}catch(error){}
+const saved=window.OCARINA_RUNTIME?.storage.get(key,[]);if(Array.isArray(saved))favorites=new Set(saved.filter(value=>typeof value==="string"&&cards.some(card=>card.dataset.roomOpen===value)));
 let favoritesOnly=false;
 let activeFilter="todos";
 const status=finder.querySelector(".world-results");
@@ -16,7 +16,7 @@ const emptyState=finder.querySelector("#worldEmptyState");
 const resetButton=finder.querySelector("#worldResetFilters");
 
 const announce=message=>{if(status)status.textContent=message;};
-const save=()=>{try{localStorage.setItem(key,JSON.stringify([...favorites]));}catch(error){announce("No se pudieron guardar los favoritos en este navegador.");}};
+const save=()=>{if(!window.OCARINA_RUNTIME?.storage.set(key,[...favorites]))announce("No se pudieron guardar los favoritos en este navegador.");window.OCARINA_RUNTIME?.events.emit("favorites:change",{items:[...favorites],count:favorites.size});};
 const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const shells=new Map();
 const toolbar=document.createElement("div");
@@ -81,4 +81,5 @@ window.addEventListener("storage",event=>{if(event.key===key){try{favorites=new 
 window.OCARINA_FAVORITES={get:()=>[...favorites],clear:()=>{favorites.clear();save();refresh();},version:1};
 window.OCARINA_EXPLORER={search:value=>{if(search){search.value=String(value||"");refresh();}},filter:value=>{if(filters.some(button=>button.dataset.worldFilter===value)){activeFilter=value;refresh();}},reset:()=>{if(search)search.value="";activeFilter="todos";favoritesOnly=false;refresh();}};
 refresh();
+window.OCARINA_RUNTIME?.registerFeature("explorer");
 })();
