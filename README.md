@@ -1,7 +1,11 @@
 # MULTIVERSO OCARINA
 
-**Versión pública actualizada: 2.19**  
+**Versión pública actualizada: 2.22**  
 **Origen: San Patricio del Chañar · Neuquén · Argentina**
+
+## Registro de cambios · versión 2.22
+
+Se mejora la experiencia transversal del portal con una barra universal de lectura y accesibilidad: ajuste de tamaño de texto, alto contraste y un único control para restablecer las preferencias. Las elecciones se guardan solo en el navegador y no requieren cuenta. Los atajos `/` y `Ctrl + K` llevan al buscador de iniciativas y `Esc` limpia la consulta; ahora funcionan también en la portada real, no únicamente cuando el buscador se crea dinámicamente. Se muestran las combinaciones de teclas junto al campo de búsqueda y se ajustan los controles flotantes para pantallas pequeñas. Se amplía la suite de navegador para cubrir estas funciones.
 
 ## Registro de cambios · versión 2.19
 
