@@ -2291,3 +2291,42 @@ body.mo-high-contrast .gift-feature,body.mo-high-contrast .origin-card{
 
 /* Núcleo 2.23: los diagnósticos y avisos se mantienen fuera de la interfaz visual. */
 .experience-live-region{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+
+/* MULTIVERSO OCARINA 4.26 · Biblioteca futurista, clara y territorial */
+.gift-future{position:relative;isolation:isolate;overflow:hidden;border:1px solid #31566a;background:radial-gradient(ellipse at 8% 0%,#1b5264 0,transparent 42%),radial-gradient(ellipse at 100% 100%,#182f51 0,transparent 44%),linear-gradient(135deg,#071b2b,#0b2435 56%,#102d40);color:#e9f5f6;box-shadow:0 28px 90px #06152235}
+.gift-future:before{position:absolute;z-index:-1;inset:0;content:"";opacity:.18;background-image:linear-gradient(#72c6d51c 1px,transparent 1px),linear-gradient(90deg,#72c6d51c 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(135deg,black,transparent 80%)}
+.gift-future .gift-rebuild-intro{text-align:left;margin-left:0}
+.gift-future .gift-rebuild-kicker,.gift-future .gift-feature-label{color:#77d4df}
+.gift-future .gift-rebuild-intro h2{color:#f2fbff;font-family:system-ui,sans-serif;font-weight:750;letter-spacing:-.055em}
+.gift-future .gift-rebuild-intro p{margin-left:0;color:#b5cbd5}
+.gift-future .gift-feature{grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);border:1px solid #477184;background:#0e2a3b;box-shadow:0 22px 60px #020d1866}
+.gift-future-art{position:relative;display:grid;place-items:center;min-height:470px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#1b6375 0,transparent 54%),linear-gradient(145deg,#0c3044,#102238)}
+.gift-future-orbit{position:absolute;width:420px;height:220px;border:1px solid #7bd7e155;border-radius:50%;transform:rotate(-28deg)}
+.gift-future-orbit.orbit-two{width:340px;height:290px;transform:rotate(46deg);border-color:#a8c6ff55}
+.gift-future-cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;width:min(72%,310px);aspect-ratio:.72;padding:23px 21px;border:1px solid #8ce1e8;background:linear-gradient(155deg,#e8f5ed,#c6dfd7 58%,#9cbeb7);box-shadow:0 25px 65px #020c1a99;color:#153849}
+.gift-future-cover:before{position:absolute;content:"";inset:12px;border:1px solid #2a778355;pointer-events:none}
+.gift-future-cover>span,.gift-future-cover>small{position:relative;z-index:2;font:800 .49rem/1.5 system-ui,sans-serif;letter-spacing:.12em}
+.gift-future-cover strong{position:relative;z-index:2;margin-top:24px;font:800 clamp(2.2rem,4vw,3.3rem)/.87 system-ui,sans-serif;letter-spacing:-.075em}
+.gift-future-cover strong em{font-weight:350;font-size:.7em}
+.gift-future-cover>i{position:relative;z-index:2;margin-top:10px;color:#426b6d;font:italic 1rem Georgia,serif}
+.gift-future-land{position:absolute;left:0;right:0;bottom:52px;height:36%;overflow:hidden;background:linear-gradient(165deg,transparent 0 36%,#a6c4a7 36.2% 100%)}
+.gift-future-land:before{position:absolute;content:"";left:-8%;right:-8%;bottom:20%;height:52%;border-radius:50% 50% 0 0;background:#7fae9a;transform:rotate(-8deg)}
+.gift-future-land:after{position:absolute;content:"";left:-10%;right:-10%;bottom:-8%;height:38%;background:#497f79;transform:rotate(5deg)}
+.gift-future-land b{position:absolute;z-index:1;bottom:22%;width:3px;height:55px;background:#315d4d}
+.gift-future-land b:after{position:absolute;content:"";width:20px;height:30px;left:-9px;top:-12px;border-radius:90% 0 90% 0;background:#3f8064;transform:rotate(-25deg)}
+.gift-future-land b:nth-child(1){left:17%;height:45px}.gift-future-land b:nth-child(2){left:34%;height:65px}.gift-future-land b:nth-child(3){left:61%;height:52px}.gift-future-land b:nth-child(4){left:77%;height:70px}
+.gift-future-index{position:absolute;bottom:17px;left:20px;color:#8bdce3;font:800 .55rem system-ui,sans-serif;letter-spacing:.16em}
+.gift-future .gift-feature-copy h3{color:#f0f9ff;font-family:system-ui,sans-serif;font-weight:760;letter-spacing:-.045em}
+.gift-future .gift-feature-copy p,.gift-future .gift-feature-copy li{color:#b7cbd4}
+.gift-future .gift-feature-copy li:before{color:#73d5df}
+.gift-future .gift-feature-copy li strong{color:#f0fbff}
+.gift-availability{display:flex;gap:13px;align-items:flex-start;margin-top:22px;padding:15px;border:1px solid #477b89;border-radius:14px;background:#12374a}
+.gift-availability-pulse{flex:0 0 9px;width:9px;height:9px;margin-top:5px;border-radius:50%;background:#f0c46e;box-shadow:0 0 0 5px #f0c46e20}
+.gift-availability>div{display:grid;gap:5px}
+.gift-availability strong{color:#f2fbff;font-size:.8rem}
+.gift-availability small{color:#b9d0d8;font-size:.72rem;line-height:1.55}
+.gift-future .gift-feature-note{color:#91aeba}
+.gift-future .gift-rebuild-credit{color:#8faebc}
+@media(max-width:760px){.gift-future{width:calc(100% - 18px);padding:23px 15px}.gift-future .gift-rebuild-intro{margin-bottom:24px}.gift-future .gift-feature{grid-template-columns:1fr}.gift-future-art{min-height:350px}.gift-future-cover{width:min(72%,280px)}.gift-future .gift-feature-copy{padding:23px 19px}}
+@media(prefers-reduced-motion:reduce){.gift-future *{scroll-behavior:auto!important}}
